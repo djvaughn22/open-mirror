@@ -1,12 +1,14 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Homepage portfolio card: left-aligned brand intro (mark, name, description)
-// that's always visible, plus a collapsible feature list for the product's
-// direct sub-links, and one share icon that copies the site's address.
-// Client component (needs useState for the expand toggle and copy status);
-// src/app/page.tsx stays a server component and just maps the registry into
-// these.
+// Homepage portfolio card: left-aligned brand intro (mark, name, one short
+// line) that's always visible, then the site's two or three features, open
+// (owner direction, Nov 28 2026, evening: "make the features visible and easy
+// to scan on a phone"), the Visit link, a collapsible "More" list for the
+// rest of the product's direct sub-links, and one share icon that copies the
+// site's address. Client component (needs useState for the expand toggle and
+// copy status); src/app/page.tsx stays a server component and just maps the
+// registry into these.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import Image from "next/image";
@@ -64,7 +66,11 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
   // status field, never the name.
   const isFoundation = p.status === "foundation";
   const word = p.expandLabel ?? "features";
-  const hasFeatures = !!p.links && p.links.length > 0;
+  // The features shown open on the card; "More" holds the sub-links that
+  // aren't already among them, so nothing is listed twice.
+  const features = p.features ?? [];
+  const shownOpen = new Set(features.map((f) => f.href));
+  const hasFeatures = !!p.links && p.links.some((l) => !shownOpen.has(l.href));
 
   const clearTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(clearTimer.current), []);
@@ -137,7 +143,7 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
             still can't fit, wraps only before ".com" so the domain stays readable.
             The status label sits beside it and drops under it when space runs out. */}
         <div style={{ flex: 1, minWidth: 0, containerType: "inline-size", display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 14, rowGap: 2 }}>
-          <h2
+          <h4
             style={{
               flex: "0 1 auto",
               minWidth: 0,
@@ -151,7 +157,7 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
           >
             {baseName}
             {dot ? <><wbr /><span style={{ color: p.accent, whiteSpace: "nowrap" }}>{dot}</span></> : null}
-          </h2>
+          </h4>
           {badge ? (
             <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: p.accent }}>
               {badge}
@@ -172,8 +178,27 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
 
       <p style={{ fontSize: 14, color: sub, margin: "10px 0 0", lineHeight: 1.5 }}>
         {subtitle && <span style={{ display: "block", color: p.accent, marginBottom: 6 }}>{subtitle}</span>}
-        {p.description}
+        {p.short ?? p.description}
       </p>
+
+      {/* Two or three things to use today, each opening its own page on the
+          site. They sit above the Visit link's card-wide overlay (globals.css,
+          "Homepage showcase"). */}
+      {features.length > 0 ? (
+        <ul className="om-feats" aria-label={`On ${baseName}${dot}`}>
+          {features.map((f) => (
+            <li key={f.href}>
+              <a href={f.href} target="_blank" rel="noopener noreferrer" className="om-feat">
+                <span className="om-feat-body">
+                  <span className="om-feat-name">{f.label}</span>
+                  <span className="om-feat-line">{f.line}</span>
+                </span>
+                <span aria-hidden className="om-arrow">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "4px 16px", marginTop: 10 }}>
         <a
@@ -188,7 +213,9 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
         </a>
         {hasFeatures ? (
           <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)} className="om-expand-btn">
-            <span>{word[0].toUpperCase()}{word.slice(1)}</span>
+            {/* With features open above, the toggle is just "More" (or "More games"), short
+                enough to share a line with "Visit …" on a phone. */}
+            <span>{features.length > 0 ? (p.expandLabel ? `More ${p.expandLabel}` : "More") : `${word[0].toUpperCase()}${word.slice(1)}`}</span>
             <span aria-hidden className={open ? "om-chevron is-open" : "om-chevron"}>⌄</span>
           </button>
         ) : null}
@@ -197,7 +224,7 @@ export default function ProductCard({ p, subtitle, doorKey }: { p: Product; subt
       {hasFeatures && p.links ? (
         <div id={panelId} className={open ? "om-expand is-open" : "om-expand"} inert={!open}>
           <div style={{ marginTop: 14, paddingTop: 2, borderTop: `1px solid ${border}` }}>
-            {p.links.map((l) => (
+            {p.links.map((l) => shownOpen.has(l.href) ? null : (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="om-row">
                 <span>{stripEmoji(l.label)}</span>
                 <span aria-hidden className="om-arrow">→</span>

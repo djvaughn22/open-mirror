@@ -32,6 +32,7 @@ import {
 // services.ts imports ./products without an extension (fine for Next, not for
 // the strip-types test runner), so its locks below scan the source instead.
 import { liveDestinations } from "../src/lib/destinations.ts";
+import { FEATURED_PATHS } from "../src/lib/learning/paths.ts";
 import { EDITION_PROPERTIES } from "../src/lib/editions.ts";
 
 const repoRoot = join(import.meta.dirname, "..");
@@ -885,7 +886,8 @@ test("the homepage header says what Open Mirror is in plain words, with no missi
   assert.doesNotMatch(page, /missionShort|STUDIO\.purpose/);
   // 2026-11-20 night: the welcome line is the meta description; the hero's one sentence is on the page.
   assert.match(page, /description: STUDIO\.welcome/);
-  // Nov 26-27 2026 (owner): the hero is the four lines in AskOpenMirror; the identity line moves to the directory intro.
+  // Nov 28 2026, evening (owner): the Nov 26 hero is back on top; the two questions live in Learning.
+  assert.match(page, /\{hero\.lede\}/);
   assert.match(page, /<AskOpenMirror \/>/);
   assert.match(STUDIO.welcome, /^We make things\. We help people make things\./);
   assert.ok(STUDIO.welcome.length < 240, "two or three short sentences, not a block");
@@ -901,31 +903,109 @@ test("the homepage header says what Open Mirror is in plain words, with no missi
 // life", the website starter link, the PleaseBeReady capture) was rejected in
 // production. The homepage leads with the Open Mirror identity, one plain
 // sentence, and one action into the directory. No sales or service copy.
-// Nov 26-27 2026 (owner direction, replaces the Nov 20 hero test): the homepage
-// is the owner's exact four lines, and the questions work.
-//   Open Mirror / What are you doing? / What do you want to do? / Let us help you.
-test("the homepage: the owner's four lines, two real questions, no long hero, nothing to buy", () => {
+// Nov 26-27 2026 (owner direction): the owner's four lines at the top
+// ("Open Mirror / What are you doing? / What do you want to do? / Let us help
+// you."), shipped Nov 27 (b153c5a) and made compact Nov 28 (253c196).
+// Nov 28 2026, evening (owner direction, replaces the four-lines-first test):
+// bring back the hero from just before that redesign (f2d0791, live Nov 26-27),
+// show every site and its features right under it, and move the two questions
+// and their ideas down into Learning.
+test("the homepage: the Nov 26 hero, then the apps, then Learning with the two questions", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const ask = readFileSync(join(repoRoot, "src/components/AskOpenMirror.tsx"), "utf8");
   const css = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
-  assert.match(ask, />Open Mirror<\/h1>/, "the name is the headline, exactly");
+  const { hero } = STUDIO;
+
+  // 1. The hero, exactly as f2d0791 shipped it: name, the owner's line, the identity line, one action.
+  assert.match(page, /<section className="om-hero" aria-labelledby="om-hero-title">\s*<h1 id="om-hero-title" className="om-hero-title">Open Mirror <span className="om-hero-llc">LLC<\/span><\/h1>\s*<p className="om-hero-lede">\{hero\.lede\}<\/p>\s*<p className="om-hero-note">\{hero\.note\}<\/p>\s*<a href=\{hero\.primary\.href\} className="om-hero-primary">\{hero\.primary\.label\}<\/a>\s*<\/section>/,
+    "the restored hero's markup");
+  assert.equal(hero.lede, "We make things. We help people make things.");
+  assert.equal(hero.note, "A Christian-owned company. Everyone is welcome here.");
+  assert.deepEqual(hero.primary, { label: "Explore the apps", href: "#projects" });
+  assert.equal((page.match(/om-hero-primary/g) ?? []).length, 1, "one action in the hero");
+  assert.equal((page.match(/<h1[\s>]/g) ?? []).length, 1, "the hero holds the page's only h1");
+  assert.doesNotMatch(ask, /<h1[\s>]/, "the question card no longer has its own h1");
+  assert.doesNotMatch(page, /om-hero-secondary|om-hero-feature|om-hero-preview|next\/image/, "no second action and no featured-product capture");
+  assert.doesNotMatch(page, /website starter|get a website built|create websites|stepinthering|\/editions|Ask about an edition|services|hire|quote|\$\d/i,
+    "no website-starter, paid-work or edition pitch on the homepage");
+  const heroCss = css.slice(css.lastIndexOf("/*", css.indexOf("Homepage hero (owner direction 2026-11-20, night)")), css.indexOf("Homepage ask (owner direction")).replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(heroCss, /gradient|box-shadow|backdrop-filter|rgba\(|opacity/, "flat and solid, like the rest of the hub");
+  assert.match(css, /html\[data-om-theme="light"\] \.om-hero-llc/, "LLC stays readable in the light theme");
+
+  // 2 and 3. The order: hero, the apps (which "Explore the apps" lands on), then Learning.
+  const at = (re: RegExp) => { const i = page.search(re); assert.ok(i >= 0, `missing ${re}`); return i; };
+  const order = [at(/className="om-hero"/), at(/id="projects"/), at(/<ProductCard /), at(/id="learning-title"/), at(/<AskOpenMirror \/>/), at(/id="home-paths"/), at(/id="find-work"/), at(/id="home-subjects"/)];
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "hero, apps, then Learning: questions, paths, Find work, subjects");
+  // The apps intro no longer repeats the identity line (it's in the hero, and on About).
+  assert.doesNotMatch(page, /\{hero\.note\} Each site/);
+  assert.match(page, /Each site has its own name and purpose\./);
+
+  // The two questions and their ideas, unchanged, now in Learning.
   assert.match(ask, /htmlFor="om-doing" className="om-ask-q">What are you doing\?<\/label>/);
   assert.match(ask, /htmlFor="om-want" className="om-ask-q">What do you want to do\?<\/label>/);
   assert.match(ask, /type="submit" className="om-ask-go">Let us help you\.<\/button>/);
-  assert.match(ask, /id="om-doing"/);
-  assert.match(ask, /id="om-want"/);
+  assert.match(ask, /doing: \["Fixing up an old computer"/, "the existing ideas stay");
+  assert.match(ask, /want: \["Learn piano", "Fix my car", "Make a website", "Grow my own food", "Start a business"/);
   // Matching happens in the browser; what someone types never leaves it or lands in a URL.
   assert.doesNotMatch(ask, /fetch\(|router\.push|searchParams|localStorage|gtag\(|track\(/);
   assert.match(ask, /Email the owner for more details\./, "a person is one email away");
   assert.doesNotMatch(ask, /\$\d|per month|pricing|buy now|checkout/i, "nothing to buy");
-  // The owner's Nov 25 identity line stays on the page, once, in the directory intro.
-  assert.equal(STUDIO.hero.note, "A Christian-owned company. Everyone is welcome here.");
-  assert.match(page, /\{hero\.note\} Each site has its own name and purpose\./);
-  assert.match(page, /id="projects"/, "the directory stays on the home page");
-  assert.doesNotMatch(page, /om-hero-primary|om-hero-lede|missionShort/, "no long hero");
   const askCss = css.slice(css.indexOf("Homepage ask (owner direction"), css.indexOf("Open Mirror Learning and Marketplace (owner direction"));
   assert.doesNotMatch(askCss.replace(/\/\*[\s\S]*?\*\//g, ""), /gradient|box-shadow|backdrop-filter|rgba\(|opacity/, "flat and solid, like the rest of the hub");
   assert.match(css, /html\[data-om-theme="light"\] button\.om-ask-go/, "the button reads in the light theme");
+});
+
+// Nov 28 2026, evening (owner): "put the short Christian-owned and
+// everyone-is-welcome message on About the studio".
+test("About carries the owner's short identity line, the same words as the hero", () => {
+  const about = readFileSync(join(repoRoot, "src/app/about-open-mirror/page.tsx"), "utf8");
+  assert.match(about, /\{STUDIO\.hero\.note\}/);
+  assert.ok(about.indexOf("{STUDIO.hero.note}") < about.indexOf("STUDIO.purpose.map"), "right under the heading, before the fuller story");
+});
+
+// Nov 28 2026, evening (owner): "For every site, show its name, a short
+// plain-English description, two or three concrete features people can use
+// today, and a clear link to visit it ... Make the features visible and easy
+// to scan on a phone." Each feature is a real page on the site's own domain,
+// opened live (200) on Nov 28 before it was added.
+const EXPECTED_SHOWCASE: Record<string, string[]> = {
+  CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials"],
+  TheDJCares: ["https://thedjcares.com/digital-dj", "https://thedjcares.com/#listen", "https://thedjcares.com/#watch"],
+  iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/games", "https://idontcry.com/jokes"],
+  OpenDoku: ["https://opendoku.com/face-regions/", "https://opendoku.com/face-slide/", "https://opendoku.com/picture-sudoku/"],
+  WatchedNotWatched: ["https://watchednotwatched.com/search", "https://watchednotwatched.com/top", "https://watchednotwatched.com/foryou"],
+  PleaseBeReady: ["https://pleasebeready.com/household-plan", "https://pleasebeready.com/kits", "https://pleasebeready.com/today"],
+  "DontCloneMeTom.com": ["https://dontclonemetom.com/#find", "https://dontclonemetom.com/today", "https://dontclonemetom.com/cards"],
+  WhatAmIAI: ["https://whatamiai.com/discover", "https://whatamiai.com/family", "https://whatamiai.com/ask"],
+  StepInTheRing: ["https://stepinthering.com/start", "https://stepinthering.com/examples", "https://stepinthering.com/tools"],
+};
+
+test("every site in the showcase has a short line and two or three features on its own domain", () => {
+  const shown = homeSections().flatMap((s) => s.items);
+  assert.equal(shown.length, 9, "all nine websites");
+  assert.deepEqual(shown.map((p) => p.name).sort(), Object.keys(EXPECTED_SHOWCASE).sort());
+  for (const p of shown) {
+    assert.ok(p.short && p.short.length <= 110, `${p.name}: one short line`);
+    const f = p.features ?? [];
+    assert.ok(f.length >= 2 && f.length <= 3, `${p.name}: two or three features`);
+    assert.deepEqual(f.map((x) => x.href), EXPECTED_SHOWCASE[p.name],
+      `${p.name}'s features changed: open the new page live and confirm it's real and public before updating this lock`);
+    const host = new URL(p.href).hostname;
+    for (const x of f) {
+      assert.equal(new URL(x.href).hostname, host, `${p.name}: ${x.label} is on the site's own domain`);
+      assert.ok(x.label.length <= 28 && x.line.length <= 95, `${p.name}: ${x.label} stays short enough to scan on a phone`);
+      assert.doesNotMatch(`${x.label} ${x.line}`, /\bfree\b|\$\d|price|buy now|\bbest\b|cheapest|guarantee/i, `${p.name}: ${x.label} has no money or ranking talk`);
+    }
+  }
+  // PleaseBeReady keeps the plan first (owner, Nov 21).
+  assert.match(byName("PleaseBeReady").features?.[0].label ?? "", /emergency plan/);
+  // The card shows the features open, then Visit, then More for the rest.
+  const card = readFileSync(join(repoRoot, "src/components/ProductCard.tsx"), "utf8");
+  assert.match(card, /\{p\.short \?\? p\.description\}/);
+  assert.match(card, /features\.map\(\(f\) =>[\s\S]*?href=\{f\.href\}/);
+  assert.match(card, /shownOpen\.has\(l\.href\) \? null/, "More never repeats a feature shown open");
+  const css = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
+  assert.match(css, /\.om-product-card \.om-feats \{ position: relative; z-index: 1; \}/, "features sit above the card's Visit overlay");
 });
 
 // 2026-10-17: the whole card opens its site as a normal link, hover no longer
@@ -1022,12 +1102,43 @@ test("CrossHeartPray leads the homepage and sits nowhere near a conversion path"
 });
 
 test("registry copy carries no unproven claims, and no AI positioning outside Step In The Ring", () => {
-  const all = products.map((p) => p.description).join(" ");
+  // Nov 28 2026, evening: the showcase's short lines and feature lines are held to the same rule.
+  const copy = (p: (typeof products)[number]) => [p.description, p.short ?? "", ...(p.features ?? []).flatMap((f) => [f.label, f.line])].join(" ");
+  const all = products.map(copy).join(" ");
   assert.doesNotMatch(all, /cheapest|thousands of|best in|guaranteed/i);
   // Step In The Ring is the one exception (owner brief, 2026-11-05): making things
   // with AI is the product. Every other site keeps the 2026-10-07 rule.
-  const others = products.filter((p) => p.name !== "StepInTheRing").map((p) => p.description).join(" ");
+  const others = products.filter((p) => p.name !== "StepInTheRing").map(copy).join(" ");
   assert.doesNotMatch(others, /\bAI\b|artificial intelligence/i);
+});
+
+// Nov 28 2026, evening (owner): Learning sits below the apps. "Make the paths
+// feel like a professional course catalog people can use": clear groups, the
+// real titles and step counts, one sentence on what you'll be able to do, a
+// Start path link, Find work and Work that lasts easy to find, and links to
+// the full catalog with totals taken from the catalog itself.
+test("homepage Learning: grouped paths with real step counts, Find work, and the full catalog", () => {
+  const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
+  const row = readFileSync(join(repoRoot, "src/components/learning/CourseRow.tsx"), "utf8");
+  assert.match(page, /FEATURED_PATHS/, "the featured paths come from the catalog's own list");
+  assert.match(page, /pathsInArea\(area\.slug\)\.length/, "each group's total is counted, not typed");
+  assert.match(page, /href=\{`\/learn\/area\/\$\{area\.slug\}`\}/, "each group opens its area");
+  assert.match(page, /All \{PATHS\.length\} paths/);
+  assert.match(page, /Browse \{subjectCount\(\)\} subjects/);
+  assert.match(page, /href="\/learn\/paths"/);
+  assert.match(page, /href="\/learn#subjects"/);
+  assert.match(page, /href="\/learn\/work"[\s\S]*?Work that lasts/, "Work that lasts stays on the homepage");
+  assert.match(page, /const FIND_WORK = "find-work"/);
+  assert.match(page, /href="#find-work"/, "the Learning intro points straight to Find work");
+  assert.doesNotMatch(page, /All 18|102 subjects|18 paths|nine areas/i, "no totals typed in by hand");
+  assert.match(row, /\{p\.steps\.length\} steps/, "the real step count");
+  assert.match(row, /levelSpan\(p\)/, "the level range comes from the path's own steps");
+  assert.match(row, /\{p\.outcome \?\? p\.line\}/);
+  assert.match(row, />Start path </);
+  assert.match(row, /href=\{`\/learn\/paths\/\$\{p\.slug\}`\}/, "Start path opens the path itself");
+  // The owner's examples are all featured, in that order.
+  const examples = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business"];
+  assert.deepEqual(FEATURED_PATHS.filter((s) => examples.includes(s)), examples);
 });
 
 test("homepage card clicks are counted by site key only, and never from Do Not Track browsers", () => {

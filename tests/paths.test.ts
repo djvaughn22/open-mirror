@@ -11,7 +11,7 @@ import test from "node:test";
 import { interpret } from "../src/lib/discovery/intent.ts";
 import { AREAS, areaOfDiscipline } from "../src/lib/learning/areas.ts";
 import { OCCUPATIONS } from "../src/lib/learning/careers.ts";
-import { FEATURED_PATHS, PATHS, pathsForSubject } from "../src/lib/learning/paths.ts";
+import { FEATURED_PATHS, PATHS, levelSpan, pathsForSubject } from "../src/lib/learning/paths.ts";
 import { COST_LABEL, RESOURCES } from "../src/lib/learning/resources.ts";
 import { DISCIPLINES, SUBJECTS } from "../src/lib/learning/taxonomy.ts";
 import {
@@ -58,6 +58,24 @@ test("paths make no promises: no prices, no 'best', no school or credential clai
     assert.doesNotMatch(text, /\bbest\b|#1|award-winning|guarantee|University|accredit|degree from|certified by Open Mirror/i, `${p.slug}: no claims we can't back`);
     assert.doesNotMatch(text, /amazon\.|amzn|[?&](tag|utm_[a-z]+|ref)=/i, `${p.slug}: no affiliate or tracking links`);
   }
+});
+
+// Nov 28 2026, evening (owner): the homepage catalog gives each featured path
+// one sentence on what you'll be able to do, and its real level range.
+test("every featured path says what you'll be able to do, in one short sentence", () => {
+  for (const slug of FEATURED_PATHS) {
+    const p = PATHS.find((x) => x.slug === slug)!;
+    assert.ok(p.outcome, `${slug} has an outcome`);
+    assert.match(p.outcome!, /^You'll [a-z]/, `${slug}: starts with what you'll do`);
+    assert.ok(p.outcome!.length <= 125, `${slug}: one short sentence`);
+    assert.equal((p.outcome!.match(/\.\s/g) ?? []).length, 0, `${slug}: a single sentence`);
+    assert.match(p.outcome!, /\.$/);
+  }
+  const byLevels = (levels: string[]) => levelSpan({ steps: levels.map((level, i) => ({ id: `s${i}`, title: "", level, learn: "", practice: "", done: "", res: [] })) } as Parameters<typeof levelSpan>[0]);
+  assert.equal(byLevels(["beginner", "intermediate", "advanced"]), "Beginner to advanced");
+  assert.equal(byLevels(["beginner", "intermediate", "beginner"]), "Beginner to intermediate");
+  assert.equal(byLevels(["beginner", "beginner"]), "Beginner");
+  assert.equal(levelSpan(PATHS.find((x) => x.slug === "restore-old-computer")!), "Beginner to intermediate");
 });
 
 test("work that can hurt someone carries a safety note", () => {

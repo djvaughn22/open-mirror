@@ -120,6 +120,11 @@ export default function AboutOpenMirror() {
           Open Mirror LLC
         </h1>
 
+        {/* The owner's short identity line (Nov 28 2026, evening: "put the short
+            Christian-owned and everyone-is-welcome message on About the studio").
+            The same words as the homepage hero's note; the fuller story follows. */}
+        <p className="mt-3 text-pretty text-lg font-bold leading-7 text-[#e8edf5]">{STUDIO.hero.note}</p>
+
         {STUDIO.purpose.map((line) => (
           <p key={line} className="mt-4 text-pretty text-base font-semibold leading-8 text-[#94a3b8]">
             {line}

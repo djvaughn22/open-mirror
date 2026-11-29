@@ -2338,10 +2338,12 @@ html[data-chp-visual-theme="light"] a.om-hero-primary:hover { background: #07598
    travel site's search card), one scrolling row of ideas, then the button.
    16px inputs so iPhones don't zoom; 40px+ touch targets; nothing wider than
    the screen. Flat and solid; colors from the --om-* tokens so the light
-   theme follows. */
+   theme follows.
+   Nov 28, evening (owner): the restored hero is back on top and this card
+   moved into the Learning section below the apps, inside .om-home-body, so
+   it adds no padding or heading of its own. */
 .om-home { min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.om-ask { max-width: 720px; margin: 0 auto; padding: 18px 16px 4px; }
-.om-ask-title { margin: 0 0 12px; font-size: 1.75rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; color: var(--om-text); }
+.om-ask { margin: 4px 0 0; }
 .om-ask-form { display: flex; flex-direction: column; gap: 10px; }
 .om-ask-box { border: 1px solid var(--om-border); border-radius: 14px; background: var(--om-surface); overflow: hidden; }
 .om-ask-field { display: block; padding: 9px 14px 7px 11px; border-left: 3px solid transparent; }
@@ -2366,7 +2368,7 @@ button.om-ask-go:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px
 .om-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .om-results-title { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.25; color: var(--om-text); }
 .om-results-title:focus { outline: none; }
-.om-results h3 { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--om-sub); }
+.om-results h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--om-sub); }
 .om-hits { list-style: none; margin: 0; padding: 0; border: 1px solid var(--om-border); border-radius: 12px; background: var(--om-surface); overflow: hidden; }
 .om-hit + .om-hit { border-top: 1px solid var(--om-border); }
 .om-hit > a { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; color: inherit; text-decoration: none; }
@@ -2432,8 +2434,57 @@ button.om-ask-go:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px
 .om-cards { display: flex; flex-direction: column; gap: 12px; }
 .om-quiet-link { color: var(--om-sub); text-decoration: underline; text-underline-offset: 3px; }
 .om-home .om-projects-head { margin: 0 0 18px; }
-.om-home .om-projects-title { margin: 0 0 4px; font-size: 1.1rem; font-weight: 800; }
-.om-home .om-projects-intro { font-size: 14px; font-weight: 600; }
+/* Nov 28, evening: "The apps" and "Learning" are the page's two sections
+   under the restored hero, at the Nov 26 directory title size. */
+.om-home .om-projects-title { margin: 0 0 6px; font-size: 1.35rem; font-weight: 900; }
+.om-home .om-projects-intro { font-size: 15px; font-weight: 600; line-height: 1.55; }
+
+/* ── Homepage showcase (owner direction, Nov 28 2026, evening) ─────────────────
+   The apps are the main showcase, right under the restored hero. Each card
+   shows its short line, then two or three features open, then Visit. A
+   feature row reads like the Learning lists (bold name, one plain line, an
+   arrow) and sits above the card's stretched Visit link. Flat; tokens only. */
+.om-feats { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--om-border); }
+.om-feats > li { border-bottom: 1px solid var(--om-border); }
+.om-product-card .om-feats { position: relative; z-index: 1; }
+.om-feat { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 -8px; padding: 8px; border-radius: 10px; color: var(--om-text); text-decoration: none; }
+.om-feat:hover { background: var(--om-surface-2); }
+.om-feat:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+.om-feat-body { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.om-feat-name { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--om-text); }
+.om-feat-line { font-size: 13.5px; line-height: 1.4; color: var(--om-sub); }
+.om-feat .om-arrow { flex-shrink: 0; color: var(--om-sub); transition: transform .15s ease, color .15s ease; }
+.om-feat:hover .om-arrow, .om-feat:focus-visible .om-arrow { transform: translateX(3px); color: var(--om-text); }
+
+/* Learning, below the apps (Nov 28, evening): the two questions, then the
+   featured paths as a catalog grouped by area (title, real step count and
+   level range, what you'll be able to do, Start path), Find work, and the
+   subject directory. */
+.om-learning { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--om-border); }
+.om-sec-sub { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--om-sub); }
+.om-catalog-group { margin-top: 18px; }
+.om-sec-sub + .om-catalog-group { margin-top: 0; }
+.om-catalog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--om-border); }
+.om-catalog-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--om-sub); }
+.om-catalog-more { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.om-course { align-items: flex-start; }
+.om-course .om-item-icon { margin-top: 2px; }
+.om-course-outcome { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--om-text); }
+.om-course-start { margin-top: 6px; font-size: 14px; font-weight: 800; color: #7dd3fc; }
+.om-course-start .om-arrow { display: inline-block; transition: transform .15s ease; }
+.om-course:hover .om-course-start { text-decoration: underline; text-underline-offset: 3px; }
+.om-course:hover .om-course-start .om-arrow, .om-course:focus-visible .om-course-start .om-arrow { transform: translateX(3px); }
+.om-anchor { scroll-margin-top: 76px; }
+.om-learn-foot { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14.5px; font-weight: 700; }
+.om-learn-foot a { display: inline-flex; align-items: center; min-height: 36px; color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .om-feat .om-arrow, .om-course-start .om-arrow { transition: none !important; }
+  .om-feat:hover .om-arrow, .om-feat:focus-visible .om-arrow,
+  .om-course:hover .om-course-start .om-arrow, .om-course:focus-visible .om-course-start .om-arrow { transform: none !important; }
+}
+html[data-om-theme="light"] .om-catalog-more,
+html[data-om-theme="light"] .om-course-start,
+html[data-om-theme="light"] .om-learn-foot a { color: #0369a1; }
 
 html[data-om-theme="light"] .om-hit-title,
 html[data-om-theme="light"] .om-res-none a,

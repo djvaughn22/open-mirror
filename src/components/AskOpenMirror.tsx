@@ -3,6 +3,10 @@
 // The homepage question box (owner direction: the four lines "Open Mirror /
 // What are you doing? / What do you want to do? / Let us help you." are
 // approved; Nov 27-28 2026: make them compact, optional, quick and enjoyable).
+// Nov 28 2026, evening (owner): the Nov 26 hero is back at the top of the
+// homepage, and this box, with its ideas, moved down into the Learning
+// section below the apps. The page gives it its heading, so it has no h1 of
+// its own; its answers use h3 and h4 under the section's h2.
 //
 // Two real questions in one compact box, like a travel site's search card.
 // Answer either, both, or neither and just browse below. Ideas under the box
@@ -77,13 +81,13 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
   return (
     <div className="om-results">
       <div className="om-results-head">
-        <h2 ref={headingRef} tabIndex={-1} className="om-results-title">{nothing ? "Nothing matched yet" : "Here's where to start"}</h2>
+        <h3 ref={headingRef} tabIndex={-1} className="om-results-title">{nothing ? "Nothing matched yet" : "Here's where to start"}</h3>
         <button type="button" className="om-linkbtn" onClick={onClear}>Clear</button>
       </div>
 
       {r.urgent && crisis && (
         <section className="om-res-urgent" aria-label="Help right now">
-          <h3>Help right now</h3>
+          <h4>Help right now</h4>
           <ul className="om-hits"><PlaceLink p={crisis} /></ul>
         </section>
       )}
@@ -96,7 +100,7 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
 
       {paths.length > 0 && (
         <section aria-label="Learning paths">
-          <h3>Start here</h3>
+          <h4>Start here</h4>
           <ul className="om-hits">
             {paths.map((p, i) => (
               <li key={p.slug} className="om-hit om-hit-path">
@@ -116,14 +120,14 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
 
       {ours.length > 0 && (
         <section aria-label="On Open Mirror">
-          <h3>Try this</h3>
+          <h4>Try this</h4>
           <ul className="om-hits">{ours.map((p) => <PlaceLink key={p.id} p={p} />)}</ul>
         </section>
       )}
 
       {subjects.length > 0 && (
         <section aria-label="Subjects">
-          <h3>Learn more</h3>
+          <h4>Learn more</h4>
           <ul className="om-chips-list">
             {subjects.map((s) => (
               <li key={s.slug}>
@@ -136,7 +140,7 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
 
       {wantsWork && (
         <section aria-label="Work">
-          <h3>Work</h3>
+          <h4>Work</h4>
           <ul className="om-hits">
             {jobs.map((o) => (
               <li key={o.id} className="om-hit">
@@ -158,7 +162,7 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
 
       {market.length > 0 && (
         <section aria-label="Marketplace">
-          <h3>Marketplace</h3>
+          <h4>Marketplace</h4>
           <ul className="om-hits">{market.map((p) => <PlaceLink key={p.id} p={p} />)}</ul>
         </section>
       )}
@@ -217,8 +221,7 @@ export default function AskOpenMirror() {
   };
 
   return (
-    <section className="om-ask" aria-labelledby="om-ask-title">
-      <h1 id="om-ask-title" className="om-ask-title">Open Mirror</h1>
+    <div className="om-ask">
       <form
         className="om-ask-form"
         onSubmit={(e) => {
@@ -264,11 +267,11 @@ export default function AskOpenMirror() {
         <button type="submit" className="om-ask-go">Let us help you.</button>
       </form>
       <noscript>
-        <p className="om-res-none">Browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or the apps below, or email {EMAIL}.</p>
+        <p className="om-res-none">Browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or <a href="#projects">the apps</a>, or email {EMAIL}.</p>
       </noscript>
       <div ref={resultsRef} className="om-results-wrap">
         {answer && <Results r={answer} onClear={clear} headingRef={headingRef} />}
       </div>
-    </section>
+    </div>
   );
 }

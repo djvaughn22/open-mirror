@@ -98,7 +98,22 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   deploys by CLI (`npx vercel --prod`), not on push.
 
 ## Hub-specific
-- **Homepage (owner, Nov 26-28 2026; wins over older hero notes):** the owner's
+- **Homepage (owner, Nov 28 2026 evening; wins over the Nov 26-28 note
+  below):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
+  shipped it ("Open Mirror LLC / We make things. We help people make things. /
+  A Christian-owned company. Everyone is welcome here. / Explore the apps");
+  (2) "The apps" as the main showcase, all nine sites in the four
+  `HOME_SECTIONS` groups, each card with its `short` line, two or three
+  `features` shown open (real pages, opened live before adding; locked in
+  `tests/hub.test.ts`), Visit, and "More" for the remaining `links`; (3)
+  Learning: the two questions and their ideas (`AskOpenMirror.tsx`, no h1 of
+  its own), the featured paths as a catalog grouped by area (`CourseRow`: real
+  step count, `levelSpan`, `outcome`, Start path), Find work with Work that
+  lasts, and the subject directory. Totals are computed, never typed. The
+  short identity line is also on About. Preview branch
+  `preview/home-showcase-20261128`; production stays on the four-lines home
+  until the owner ships it.
+- **Homepage (owner, Nov 26-28 2026; superseded above for layout):** the owner's
   exact four lines, "Open Mirror / What are you doing? / What do you want to
   do? / Let us help you." Nov 28 (shipped on the owner's yes): the two
   questions sit in one compact card, both optional, with one scrolling row of

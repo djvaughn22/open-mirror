@@ -49,6 +49,20 @@ export type Product = {
   emoji: string;
   /** short factual description — homepage card */
   description: string;
+  /**
+   * The homepage showcase's one short line (owner direction, Nov 28 2026,
+   * evening), trimmed from the description above; the features under it
+   * carry the details. Falls back to `description`.
+   */
+  short?: string;
+  /**
+   * Two or three things a visitor can use today, shown open on the homepage
+   * card (owner direction, Nov 28 2026, evening): a name, one plain line, and
+   * the real page on the product's own site. Every href answered 200 live on
+   * Nov 28 before it was added, and each line says only what that page says
+   * it does. The rest of `links` stays under the card's "More" control.
+   */
+  features?: { label: string; line: string; href: string }[];
   /** one short sentence — the compact About entry. Falls back to `description`. */
   aboutLine?: string;
   /** what the visitor does next from the About entry */
@@ -134,6 +148,9 @@ export const STUDIO = {
    * the studio's name as the headline, one plain sentence saying what Open Mirror
    * makes, and one action into the directory. No website-starter or paid-work
    * link, no featured-product capture, no business copy on the homepage.
+   * Nov 28 2026, evening (owner): this hero, as it shipped in f2d0791 on
+   * Nov 26, is back at the top of the homepage; the two questions moved down
+   * into the Learning section, below the apps.
    */
   hero: {
     lede: "We make things. We help people make things.",
@@ -176,6 +193,13 @@ export const products: Product[] = [
     emoji: "✝️",
     description:
       "Daily Bible reading and prayer: Daily Hope, a Bible reading plan, Gene Getz's Life Essentials, and Bible Bingo 7.",
+    short: "Daily Bible reading and prayer.",
+    // In the owner's order from the description; Bible Bingo 7 stays under More.
+    features: [
+      { label: "Daily Hope", line: "A daily prayer and Scripture routine.", href: "https://crossheartpray.com/daily-hope" },
+      { label: "Bible Reading Plan", line: "Read through the Bible in a year and keep track of where you are.", href: "https://crossheartpray.com/bible-reading-plan" },
+      { label: "Life Essentials", line: "Gene Getz's Life Essentials, with his video teaching.", href: "https://crossheartpray.com/life-essentials" },
+    ],
     aboutLine:
       "Daily Bible reading and prayer: Daily Hope, a Bible reading plan, Life Essentials, and Bible Bingo.",
     aboutAction: "Open CrossHeartPray",
@@ -197,6 +221,13 @@ export const products: Product[] = [
     emoji: "🎵",
     description:
       "Hand-picked music, sermons, podcasts, and encouragement — Gospel first.",
+    short: "Hand-picked music, sermons, podcasts, and encouragement — Gospel first.",
+    // Listen and Watch are sections of the home page (#listen, #watch), checked Nov 28.
+    features: [
+      { label: "Digital DJ", line: "Say how much time you have and what you need, and get a song, sermon, podcast or video.", href: "https://thedjcares.com/digital-dj" },
+      { label: "Listen", line: "Playlists and podcasts you can play right there.", href: "https://thedjcares.com/#listen" },
+      { label: "Watch", line: "Music videos and sermons from official channels.", href: "https://thedjcares.com/#watch" },
+    ],
     aboutLine:
       "Christian music, sermons, and podcasts, picked by hand.",
     aboutAction: "Listen",
@@ -217,6 +248,12 @@ export const products: Product[] = [
     // 2026-11-14: iDontCry leads with sports, then games and jokes (its own new tagline).
     description:
       "Local high school scores, college and pro teams, games you can play right in the browser, and jokes worth sending.",
+    short: "Local high school scores, college and pro teams, browser games, and jokes worth sending.",
+    features: [
+      { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
+      { label: "Family Arcade", line: "Football, baseball, skiing, track and more, played in the browser.", href: "https://idontcry.com/games" },
+      { label: "Jokes", line: "Family-friendly dad jokes, easy to send to somebody.", href: "https://idontcry.com/jokes" },
+    ],
     aboutLine:
       "Family entertainment: local high-school scores, dad jokes, and games.",
     aboutAction: "Play",
@@ -253,6 +290,12 @@ export const products: Product[] = [
     // The About page never mentions AI, prompts or build tooling (owner copy
     // rule, 2026-07-19), so this line says what you can do and stops there.
     // 2026-11-14: updated to the website starter the site now leads with.
+    short: "A website builder for small businesses: start from an example, make it yours, and download files you own.",
+    features: [
+      { label: "Website starter", line: "Pick the example closest to your business, add your details, and download the files.", href: "https://stepinthering.com/start" },
+      { label: "Examples", line: "Example sites, from food trucks and potters to walking clubs and family reunions.", href: "https://stepinthering.com/examples" },
+      { label: "Tools", line: "Cut an idea down, plan a work session, and test it with a real person.", href: "https://stepinthering.com/tools" },
+    ],
     aboutLine:
       "A website starter for small businesses: start from an example, keep changing it until it's right, and download the files.",
     aboutAction: "Make something",
@@ -278,6 +321,13 @@ export const products: Product[] = [
     emoji: "🐶",
     description:
       "Find real adoptable dogs near your ZIP code. Each one links to the rescue or shelter caring for it.",
+    short: "Find real adoptable dogs near your ZIP code.",
+    // #find is the ZIP search on the home page (checked Nov 28).
+    features: [
+      { label: "Dogs near you", line: "Enter your ZIP code to see adoptable dogs, each linked to its rescue.", href: "https://dontclonemetom.com/#find" },
+      { label: "Dog of the Day", line: "One adoptable dog to meet each day.", href: "https://dontclonemetom.com/today" },
+      { label: "Make a Dog Card", line: "Add your dog's photo and make a trading card to share.", href: "https://dontclonemetom.com/cards" },
+    ],
     // Rescue-first, inspired by the cloned-dog headline. NOT "a dog named Tom" —
     // the name speaks for the rescue dog: "Don't clone me, Tom. I'm already here."
     aboutLine:
@@ -303,6 +353,12 @@ export const products: Product[] = [
       // 2026-10-17 (owner): the photo puzzles lead after OpenDoku's redesign;
       // the five original games follow in OpenDoku's own order.
       "Puzzles starring your people: add a photo and a name, then play Face Regions or Face Slide. The original puzzle games are there too: Picture Sudoku, Mega Slide, SlopeDoku, SurfDoku, and MineDoku.",
+    short: "Puzzles starring your people, plus the original puzzle games.",
+    features: [
+      { label: "Face Regions", line: "Add someone's photo, then place them once in every row, column and color.", href: "https://opendoku.com/face-regions/" },
+      { label: "Face Slide", line: "Slide the tiles until their picture is whole again.", href: "https://opendoku.com/face-slide/" },
+      { label: "Picture Sudoku", line: "Sudoku with pictures instead of numbers, from 4×4 to 6×6.", href: "https://opendoku.com/picture-sudoku/" },
+    ],
     aboutLine:
       "Photo puzzles made from your own pictures, Face Regions and Face Slide, plus the original puzzle games: Picture Sudoku, Mega Slide, SlopeDoku, SurfDoku, and MineDoku.",
     aboutAction: "Play",
@@ -331,6 +387,12 @@ export const products: Product[] = [
     // read "Thumb movies and shows or , sort…".
     description:
       "Mark the movies and shows you've seen, browse the Top 222 by decade or genre, and get picks based on what you liked. Your list is saved on your device.",
+    short: "Keep track of the movies, shows and books you've finished, and get picks based on what you liked.",
+    features: [
+      { label: "Search & Track", line: "Search movies, shows and books, and mark what you've watched or read.", href: "https://watchednotwatched.com/search" },
+      { label: "Top 222", line: "The top movies and shows of all time, by decade and by genre.", href: "https://watchednotwatched.com/top" },
+      { label: "For You", line: "Picks based on what you watched, skipped and liked.", href: "https://watchednotwatched.com/foryou" },
+    ],
     aboutLine:
       "Keep track of the movies and shows you've watched and get picks based on what you liked. No account needed.",
     aboutAction: "Start a list",
@@ -358,6 +420,12 @@ export const products: Product[] = [
     // stay in the browser; family history pages carry no analytics.
     description:
       "Short tap-to-answer tools for a decision, your money or a habit. For family history, see where an ancestor's records are likely kept and build a tree that shows its sources. Everything is saved on your device.",
+    short: "Family history, plus short tools for a decision, your money or a habit.",
+    features: [
+      { label: "Discover", line: "Type a name, a rough year and a place to see which records fit that person.", href: "https://whatamiai.com/discover" },
+      { label: "My Family", line: "Build your family tree with the evidence showing.", href: "https://whatamiai.com/family" },
+      { label: "Ask a relative", line: "Questions that bring out a relative's stories, ready to print.", href: "https://whatamiai.com/ask" },
+    ],
     aboutLine:
       "Short tools for thinking through decisions and habits. For family history, see where an ancestor's records are likely kept and build a tree that shows its sources.",
     aboutAction: "Take a look",
@@ -384,6 +452,13 @@ export const products: Product[] = [
     // 2026-11-21 (owner): the directory card leads with the emergency plan, not the store.
     description:
       "Make a household emergency plan for outages, storms, and water shutoffs.",
+    short: "Make a household emergency plan for outages, storms, and water shutoffs.",
+    // The plan leads (owner, Nov 21); the shopping pages follow it.
+    features: [
+      { label: "Household emergency plan", line: "Who to call, where to meet, and key medical details, on one printed page.", href: "https://pleasebeready.com/household-plan" },
+      { label: "Ready-made kits", line: "Kits with amounts for your group: outages, winter storms, a new puppy and more.", href: "https://pleasebeready.com/kits" },
+      { label: "Daily Readiness Check", line: "A 60-second test of your kit, new each day.", href: "https://pleasebeready.com/today" },
+    ],
     aboutLine:
       "Make a household emergency plan for outages, storms, and water shutoffs.",
     aboutAction: "Get ready",
