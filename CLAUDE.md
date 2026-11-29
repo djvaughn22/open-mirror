@@ -110,9 +110,9 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   deploys by CLI (`npx vercel --prod`), not on push.
 
 ## Hub-specific
-- **Homepage (owner, Nov 28 2026, late; PREVIEW on branch
-  `preview/editorial-20261128`, not shipped; wins over the notes below once
-  shipped):** (1) a short introduction: "Open Mirror" (the page's h1), "An
+- **Homepage (owner, Nov 28 2026, late; SHIPPED the same night on the owner's
+  "Ship it", `6bb4fc9` plus this note in one deploy; rollback tag
+  `live-before-editorial-20261128` = `d9c0a9a`; wins over the notes below):** (1) a short introduction: "Open Mirror" (the page's h1), "An
   independent studio in St. Louis, Missouri." (`STUDIO.intro`) and four
   section links; (2) "Websites": every public site as a compact tile
   (`ProductCard`) with the site's own icon (`mark`, the live site's
@@ -126,8 +126,7 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   Open Mirror": four plain lines and the email, no prices; (5) "About": the
   Christian ownership, said once. Copy follows the editorial standards
   above; `tests/hub.test.ts` locks the structure and the retired phrases.
-- **Homepage (owner, Nov 28 2026 evening; superseded by the note above once
-  it ships):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
+- **Homepage (owner, Nov 28 2026 evening; superseded by the note above):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
   shipped it ("Open Mirror LLC / We make things. We help people make things. /
   A Christian-owned company. Everyone is welcome here. / Explore the apps");
   (2) "The apps" as the main showcase, all nine sites in the four
