@@ -110,9 +110,9 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   its own), the featured paths as a catalog grouped by area (`CourseRow`: real
   step count, `levelSpan`, `outcome`, Start path), Find work with Work that
   lasts, and the subject directory. Totals are computed, never typed. The
-  short identity line is also on About. Preview branch
-  `preview/home-showcase-20261128`; production stays on the four-lines home
-  until the owner ships it.
+  short identity line is also on About. Shipped Nov 28 2026 on the owner's
+  "Ship it" (`a8ad663` plus this note, one deploy); rollback tag
+  `live-before-home-showcase-20261128` = `253c196`.
 - **Homepage (owner, Nov 26-28 2026; superseded above for layout):** the owner's
   exact four lines, "Open Mirror / What are you doing? / What do you want to
   do? / Let us help you." Nov 28 (shipped on the owner's yes): the two
