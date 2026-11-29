@@ -1,9 +1,9 @@
-// One learning path as a catalog entry (owner direction, Nov 28 2026,
-// evening: "make the paths feel like a professional course catalog people can
-// use"): title, its real step count and level range, one sentence on what
-// you'll be able to do, and a Start path link. The whole row is one plain
-// link to the path, so it works without JavaScript and is one tab stop.
-
+// One learning path as a catalog entry on the homepage (owner direction,
+// Nov 28 2026): its title, real step count and level range. Nov 28, late
+// ("eliminate unnecessary copy"; "information density"): the title says what
+// the path is, so the row carries no extra sentence and no separate "Start
+// path" label; the whole row opens the path. One plain link, so it works
+// without JavaScript and is one tab stop.
 import Link from "next/link";
 import { levelSpan, type LearningPath } from "../../lib/learning/paths.ts";
 import PathBadge from "./PathBadge";
@@ -21,9 +21,8 @@ export default function CourseRow({ p }: { p: LearningPath }) {
             <span>{levelSpan(p)}</span>
             <PathBadge slug={p.slug} />
           </span>
-          <span className="om-course-outcome">{p.outcome ?? p.line}</span>
-          <span className="om-course-start">Start path <span aria-hidden className="om-arrow">→</span></span>
         </span>
+        <span aria-hidden className="om-arrow">→</span>
       </Link>
     </li>
   );

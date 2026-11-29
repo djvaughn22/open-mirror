@@ -7,6 +7,10 @@
 // homepage, and this box, with its ideas, moved down into the Learning
 // section below the apps. The page gives it its heading, so it has no h1 of
 // its own; its answers use h3 and h4 under the section's h2.
+// Nov 28 2026, late (owner: "describe, don't pitch"; no generic
+// inspirational questions): the same two fields and ideas, labeled plainly
+// ("Your situation", "What you want to do"), and the button says what it
+// does ("Search").
 //
 // Two real questions in one compact box, like a travel site's search card.
 // Answer either, both, or neither and just browse below. Ideas under the box
@@ -94,7 +98,7 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
 
       {nothing && (
         <p className="om-res-none">
-          Try other words, or browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or <a href="#projects">the apps</a>.
+          Try other words, or browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or <a href="#websites">the websites</a>.
         </p>
       )}
 
@@ -168,7 +172,7 @@ function Results({ r, onClear, headingRef }: { r: Interpretation; onClear: () =>
       )}
 
       <p className="om-res-owner">
-        Want a person to help? <a href={MAILTO}>Email the owner for more details.</a>
+        To ask a person, <a href={MAILTO}>email the owner</a>.
       </p>
     </div>
   );
@@ -231,7 +235,7 @@ export default function AskOpenMirror() {
       >
         <div className="om-ask-box">
           <div className="om-ask-field">
-            <label htmlFor="om-doing" className="om-ask-q">What are you doing?</label>
+            <label htmlFor="om-doing" className="om-ask-q">Your situation</label>
             <input
               id="om-doing"
               className="om-ask-input"
@@ -245,7 +249,7 @@ export default function AskOpenMirror() {
             />
           </div>
           <div className="om-ask-field">
-            <label htmlFor="om-want" className="om-ask-q">What do you want to do?</label>
+            <label htmlFor="om-want" className="om-ask-q">What you want to do</label>
             <input
               id="om-want"
               className="om-ask-input"
@@ -259,15 +263,15 @@ export default function AskOpenMirror() {
             />
           </div>
         </div>
-        <div className="om-ask-ideas" role="group" aria-label={focus === "doing" ? "Ideas for what you're doing" : "Ideas for what you want to do"}>
+        <div className="om-ask-ideas" role="group" aria-label={focus === "doing" ? "Ideas for your situation" : "Ideas for what you want to do"}>
           {IDEAS[focus].map((idea) => (
             <button key={idea} type="button" className="om-idea" onClick={() => pick(focus, idea)}>{idea}</button>
           ))}
         </div>
-        <button type="submit" className="om-ask-go">Let us help you.</button>
+        <button type="submit" className="om-ask-go">Search</button>
       </form>
       <noscript>
-        <p className="om-res-none">Browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or <a href="#projects">the apps</a>, or email {EMAIL}.</p>
+        <p className="om-res-none">Browse <Link href="/learn/paths">learning paths</Link>, <Link href="/learn">subjects</Link> or <a href="#websites">the websites</a>, or email {EMAIL}.</p>
       </noscript>
       <div ref={resultsRef} className="om-results-wrap">
         {answer && <Results r={answer} onClear={clear} headingRef={headingRef} />}

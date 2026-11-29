@@ -5,99 +5,92 @@ import DoorMeasure from "../components/DoorMeasure";
 import ProductCard from "../components/ProductCard";
 import ContinueLearning from "../components/learning/ContinueLearning";
 import CourseRow from "../components/learning/CourseRow";
-import { AREAS, areaBySlug, type Area } from "../lib/learning/areas";
-import { FEATURED_PATHS, PATHS, pathBySlug, pathsInArea, type LearningPath } from "../lib/learning/paths";
+import { AREAS } from "../lib/learning/areas";
+import { FEATURED_PATHS, PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
 import { subjectCount } from "../lib/learning/directory";
 import { homeSections, siteKey, STUDIO } from "../lib/products";
+import { CONTACT_MAILTO, SERVICE_EMAIL } from "../lib/services";
 
 export const metadata: Metadata = {
   description: STUDIO.welcome,
   alternates: { canonical: "/" },
 };
 
-function GroupLabel({ id, children }: { id: string; children: React.ReactNode }) {
-  return <h3 id={id} className="om-group-label">{children}</h3>;
-}
-
-// Find work has its own block, so the catalog groups leave it out.
+// Find work has its own block, so the featured list leaves it out.
 const FIND_WORK = "find-work";
 
-/** The featured paths, grouped by their area, in the order the owner's examples run (FEATURED_PATHS). */
-function catalogGroups(): { area: Area; paths: LearningPath[]; total: number }[] {
-  const groups: { area: Area; paths: LearningPath[]; total: number }[] = [];
-  for (const slug of FEATURED_PATHS) {
-    if (slug === FIND_WORK) continue;
-    const p = pathBySlug(slug);
-    const area = p ? areaBySlug(p.area) : undefined;
-    if (!p || !area) continue;
-    const group = groups.find((g) => g.area.slug === area.slug);
-    if (group) group.paths.push(p);
-    else groups.push({ area, paths: [p], total: pathsInArea(area.slug).length });
-  }
-  return groups;
+/**
+ * The featured paths in the order the owner's examples run (FEATURED_PATHS),
+ * as one compact list (Nov 28 2026, late: the area headings over one or two
+ * paths each are gone; the areas are one tap away in Subjects below).
+ */
+function featuredPaths(): LearningPath[] {
+  return FEATURED_PATHS.filter((slug) => slug !== FIND_WORK)
+    .map((slug) => pathBySlug(slug))
+    .filter((p): p is LearningPath => Boolean(p));
 }
 
-// The homepage (owner direction, Nov 28 2026, evening; replaces the Nov 26-28
-// four-lines-first layout):
-//   1. The Nov 26 hero (f2d0791), restored as it shipped: the name, the
-//      owner's line, the identity line, and one action into the apps.
-//   2. The apps, the main showcase: every site by what people use it for,
-//      each with a short line, two or three features and a Visit link.
-//   3. Learning: the two questions and their ideas, the featured paths as a
-//      catalog grouped by area, Find work, and the full catalog.
-// Classes in globals.css ("Homepage hero", "Homepage showcase", "Homepage, Nov 28").
+// What Open Mirror does with people directly (the owner's list, Nov 28 2026,
+// late). Understated on purpose: no prices, no promises beyond what the
+// websites above already show, and the way in is the existing email.
+const WORK_WITH = [
+  "help you build a website or digital product",
+  "teach you to build your own",
+  "help you learn practical technology and development skills",
+  "take on a personal, family or independent business project when it's a good fit",
+];
+const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
+
+// The homepage (owner direction, Nov 28 2026, late; replaces the hero-first
+// layout of the same evening). The products establish the identity:
+//   1. A short introduction: the name, one plain line, and links to the
+//      sections below.
+//   2. The websites: every public site as a compact tile, CrossHeartPray as
+//      the wide lead tile, then the rest in the registry's order.
+//   3. Learning: the path finder, the featured paths, Find work, and the
+//      subject areas.
+//   4. Work with Open Mirror: what Open Mirror does with people, and the email.
+//   5. About: the Christian ownership, said once, plainly, and the About page.
+// Copy follows the editorial standards in docs/MESSAGING.md: describe, don't
+// pitch; no slogans, rhetorical questions or explanations of what's below.
+// Classes in globals.css ("Homepage, Nov 28 2026, late").
 export default function OpenMirrorHub() {
-  const sections = homeSections();
-  const { hero } = STUDIO;
-  const groups = catalogGroups();
+  const sites = homeSections().flatMap((s) => s.items);
+  // The Foundation leads, as it always has; picked by the registry's own
+  // status, never by name.
+  const lead = sites.find((p) => p.status === "foundation");
+  const rest = sites.filter((p) => p !== lead);
+  const paths = featuredPaths();
   const findWork = pathBySlug(FIND_WORK);
 
   return (
     <main className="om-home">
-      {/* 1. Hero (owner direction 2026-11-20, night; restored Nov 28 2026, evening): the Open
-          Mirror identity, one plain sentence about what the studio makes, and one action into
-          the directory. No sales copy here; the fuller story is on About. */}
-      <section className="om-hero" aria-labelledby="om-hero-title">
-        <h1 id="om-hero-title" className="om-hero-title">Open Mirror <span className="om-hero-llc">LLC</span></h1>
-        <p className="om-hero-lede">{hero.lede}</p>
-        <p className="om-hero-note">{hero.note}</p>
-        <a href={hero.primary.href} className="om-hero-primary">{hero.primary.label}</a>
-      </section>
-
       <div className="om-home-body">
-        {/* 2. The apps. "Explore the apps" lands here. Four groups named for what a visitor
-            comes to do; CrossHeartPray leads the first group, as it always has. */}
-        <section className="om-showcase" aria-labelledby="projects-title">
-          <header id="projects" className="om-projects-head">
-            <h2 id="projects-title" className="om-projects-title">The apps</h2>
-            <p className="om-projects-intro">
-              Each site has its own name and purpose. Here are a few things you can do on each one.{" "}
-              <a href="/about-open-mirror" className="om-quiet-link">About the studio</a>
-            </p>
-          </header>
+        <header className="om-intro">
+          <h1 className="om-intro-title">Open Mirror</h1>
+          <p className="om-intro-line">{STUDIO.intro}</p>
+          <nav className="om-jump" aria-label="On this page">
+            <a href="#websites">Websites</a>
+            <a href="#learning">Learning</a>
+            <a href="#work">Work with us</a>
+            <a href="#about">About</a>
+          </nav>
+        </header>
 
+        <section id="websites" className="om-block om-anchor" aria-labelledby="websites-title">
+          <h2 id="websites-title" className="om-block-title">Websites</h2>
           <DoorMeasure />
-          {sections.map((s, i) => (
-            <section key={s.key} aria-labelledby={`apps-${s.key}`} className={i === 0 ? "om-group om-group-first" : "om-group"}>
-              <GroupLabel id={`apps-${s.key}`}>{s.label}</GroupLabel>
-              <div className="om-cards">
-                {s.items.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} />)}
-              </div>
-            </section>
-          ))}
+          <ul className="om-site-grid">
+            {lead ? <ProductCard key={lead.name} p={lead} doorKey={siteKey(lead)} lead /> : null}
+            {rest.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} />)}
+          </ul>
         </section>
 
-        {/* 3. Learning, below the apps: the owner's two questions and their ideas first, then
-            the featured paths by area, Find work, and every subject. Totals come from the
-            catalog itself, never typed in. */}
-        <section className="om-learning" aria-labelledby="learning-title">
-          <header className="om-projects-head">
-            <h2 id="learning-title" className="om-projects-title">Learning</h2>
-            <p className="om-projects-intro">
-              Learn a practical skill step by step, with courses, books and videos from trusted sources.
-              Looking for a job? <a href="#find-work" className="om-quiet-link">Find work</a>
-            </p>
-          </header>
+        <section id="learning" className="om-block om-anchor" aria-labelledby="learning-title">
+          <h2 id="learning-title" className="om-block-title">Learning</h2>
+          <p className="om-block-sub">
+            Step-by-step paths that link to courses, books and videos on other sites, and help to <a href="#find-work">find work</a>.
+          </p>
 
           <AskOpenMirror />
 
@@ -108,18 +101,9 @@ export default function OpenMirrorHub() {
               <h3 id="home-paths" className="om-sec-title">Learning paths</h3>
               <Link href="/learn/paths" className="om-sec-more">All {PATHS.length} paths</Link>
             </div>
-            <p className="om-sec-sub">What you need, what to learn first, what to practice, and how to know you&apos;re ready for the next step.</p>
-            {groups.map(({ area, paths, total }) => (
-              <div key={area.slug} className="om-catalog-group">
-                <div className="om-catalog-head">
-                  <h4 className="om-catalog-label">{area.name}</h4>
-                  <Link href={`/learn/area/${area.slug}`} className="om-catalog-more" aria-label={`All ${total} ${area.name} paths`}>All {total}</Link>
-                </div>
-                <ul className="om-items">
-                  {paths.map((p) => <CourseRow key={p.slug} p={p} />)}
-                </ul>
-              </div>
-            ))}
+            <ul className="om-items">
+              {paths.map((p) => <CourseRow key={p.slug} p={p} />)}
+            </ul>
           </section>
 
           <section className="om-sec om-anchor" id="find-work" aria-labelledby="find-work-title">
@@ -133,6 +117,7 @@ export default function OpenMirrorHub() {
                     <span className="om-item-title">Work that lasts</span>
                     <span className="om-item-line">Jobs that meet needs like food, shelter, health and repair, with official pay and training.</span>
                   </span>
+                  <span aria-hidden className="om-arrow">→</span>
                 </Link>
               </li>
             </ul>
@@ -140,8 +125,8 @@ export default function OpenMirrorHub() {
 
           <section className="om-sec" aria-labelledby="home-subjects">
             <div className="om-sec-head">
-              <h3 id="home-subjects" className="om-sec-title">Browse {subjectCount()} subjects</h3>
-              <Link href="/learn#subjects" className="om-sec-more">Subject directory</Link>
+              <h3 id="home-subjects" className="om-sec-title">Subjects</h3>
+              <Link href="/learn#subjects" className="om-sec-more">All {subjectCount()} subjects</Link>
             </div>
             <ul className="om-area-grid">
               {AREAS.map((a) => (
@@ -153,12 +138,33 @@ export default function OpenMirrorHub() {
                 </li>
               ))}
             </ul>
-            <ul className="om-learn-foot">
-              <li><Link href="/learn/paths">See all {PATHS.length} learning paths</Link></li>
-              <li><Link href="/learn#subjects">See all {subjectCount()} subjects in {AREAS.length} areas</Link></li>
-            </ul>
           </section>
         </section>
+
+        <div className="om-close">
+          <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
+            <h2 id="work-title" className="om-block-title">Work with Open Mirror</h2>
+            <p className="om-block-text">Open Mirror can:</p>
+            <ul className="om-work-list">
+              {WORK_WITH.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <p className="om-block-text">
+              Email <a href={WORK_MAILTO}>{SERVICE_EMAIL}</a> to talk it over.
+            </p>
+          </section>
+
+          <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
+            <h2 id="about-title" className="om-block-title">About</h2>
+            <p className="om-block-text">
+              Open Mirror LLC is a Christian-owned company.
+              {lead ? ` ${lead.name} came first and remains its own faith-based project.` : null}
+            </p>
+            <p className="om-about-links">
+              <Link href="/about-open-mirror">More about Open Mirror</Link>
+              <a href={CONTACT_MAILTO}>Contact</a>
+            </p>
+          </section>
+        </div>
       </div>
     </main>
   );

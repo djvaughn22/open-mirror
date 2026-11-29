@@ -50,17 +50,26 @@ export type Product = {
   /** short factual description — homepage card */
   description: string;
   /**
-   * The homepage showcase's one short line (owner direction, Nov 28 2026,
-   * evening), trimmed from the description above; the features under it
-   * carry the details. Falls back to `description`.
+   * The homepage tile's one short line (owner direction, Nov 28 2026, late:
+   * "describe, don't pitch"), cut down from the description above so a
+   * two-column phone tile reads in two or three lines. Falls back to
+   * `description`.
    */
   short?: string;
   /**
-   * Two or three things a visitor can use today, shown open on the homepage
-   * card (owner direction, Nov 28 2026, evening): a name, one plain line, and
-   * the real page on the product's own site. Every href answered 200 live on
-   * Nov 28 before it was added, and each line says only what that page says
-   * it does. The rest of `links` stays under the card's "More" control.
+   * The site's own icon, as the site itself ships it (its home-screen
+   * apple-touch-icon, copied from the live site on Nov 28 2026 and resized
+   * for the tile), under /public. Never an invented or generic glyph: the
+   * owner's rule is "use actual product branding".
+   */
+  mark?: string;
+  /**
+   * Two or three things a visitor can use today, linked by name on the
+   * homepage tile (owner direction, Nov 28 2026): the real page on the
+   * product's own site. Every href answered 200 live on Nov 28 before it was
+   * added. `line` says only what that page says it does; the tile shows the
+   * name alone (Nov 28, late: no repeated descriptions on the homepage), and
+   * the rest of `links` stays under the tile's "more" control.
    */
   features?: { label: string; line: string; href: string }[];
   /** one short sentence — the compact About entry. Falls back to `description`. */
@@ -126,7 +135,9 @@ export function siteName(p: Pick<Product, "name" | "href">): { base: string; dot
 
 export const STUDIO = {
   name: "Open Mirror LLC",
-  label: "Independent Creative Studio",
+  // The share title's second half (Nov 28 2026, late: plain words, no
+  // "creative studio" personality).
+  label: "Independent studio in St. Louis, Missouri",
   // The homepage's one welcoming line (and its meta description). Quiet on
   // purpose: the fuller purpose lives on About.
   // The owner's homepage line (2026-10-22); also the homepage description.
@@ -139,40 +150,40 @@ export const STUDIO = {
   // product categories, and preparedness ("getting ready") belongs to
   // PleaseBeReady alone, never to Open Mirror's identity.
   // 2026-11-26 (owner direction, Nov 25): Jesus first, said plainly on Open
-  // Mirror itself. "We make things. We help people make things." is the
-  // owner's own line. Product sites stay as they are.
-  welcome: "We make things. We help people make things. Open Mirror is a Christian-owned company, and everyone is welcome here.",
+  // Mirror itself. Product sites stay as they are.
+  // 2026-11-28, late (owner, editorial standards in docs/MESSAGING.md):
+  // "Describe, don't pitch." The homepage leads with the websites themselves.
+  // The earlier lines ("We make things. We help people make things.",
+  // "Everyone is welcome here.") are retired, and the Christian ownership is
+  // said plainly in the About content, not as a tagline or a disclaimer.
+  // `welcome` is now only the homepage's search description.
+  welcome: "The websites and learning paths of Open Mirror LLC, an independent studio in St. Louis, Missouri.",
   /**
-   * The homepage hero (owner direction 2026-11-20, night; replaces the Nov 19-20
-   * "Useful websites for everyday life" hero, which was rejected in production):
-   * the studio's name as the headline, one plain sentence saying what Open Mirror
-   * makes, and one action into the directory. No website-starter or paid-work
-   * link, no featured-product capture, no business copy on the homepage.
-   * Nov 28 2026, evening (owner): this hero, as it shipped in f2d0791 on
-   * Nov 26, is back at the top of the homepage; the two questions moved down
-   * into the Learning section, below the apps.
+   * The homepage's one line under the name (owner's suggestion, Nov 28 2026,
+   * late: "An independent, family-inspired digital studio in St. Louis,
+   * Missouri", offered as a starting point; "less may be better").
    */
-  hero: {
-    lede: "We make things. We help people make things.",
-    note: "A Christian-owned company. Everyone is welcome here.",
-    primary: { label: "Explore the apps", href: "#projects" },
-  },
-  // The default description and share text for hub pages (2026-11-24: the
-  // same plain identity as the homepage, no list of product categories).
+  intro: "An independent studio in St. Louis, Missouri.",
+  // The default description and share text for hub pages (2026-11-24: no list
+  // of the sites' topics; Nov 28, late: plain facts, no pitch).
   mission:
-    "Open Mirror LLC is a Christian-owned company building websites, applications, games and digital products. We create our own ideas and help others bring theirs to life.",
+    "Open Mirror LLC is an independent studio in St. Louis, Missouri, making websites, applications, games and learning resources.",
   /**
    * The About page's opening, in the owner's direction (2026-10-08, second
    * pass): plain, warm, direct. About only — never a homepage block, never on
    * a satellite site. PleaseBeReady is deliberately not named here.
+   * Nov 28 2026, late (owner): Christian-owned is said here, once, plainly;
+   * "Everyone is welcome here", "You don't have to share our faith" and the
+   * pitch and slogan sentences are gone ("Customers and users do not need to
+   * share my beliefs. We do not need to repeatedly announce that.").
    */
   purpose: [
-    "Open Mirror LLC is a Christian-owned company building websites, applications, games and digital products. We create our own ideas and help others bring theirs to life. Each project has its own name, audience, and purpose.",
+    "Open Mirror LLC is a Christian-owned company in St. Louis, Missouri, building websites, applications, games and digital products. Each project has its own name, audience, and purpose.",
     "Jesus Christ comes first, and people come before technology. That shapes what we build, how we treat people, how we protect what they share with us, and how we earn and give. Some projects are established; others are still being tested or developed.",
-    "Everyone is welcome here. You don't have to share our faith to use anything we make, and we are always happy to talk about Jesus with anyone who wants to know more.",
-    // The owner's blank-canvas line (decision 18, Nov 22 draft; "preserve the
-    // living blank canvas concept", Nov 25 direction). Preview only.
-    "Anyone can start with an idea. We start from a blank canvas and make it a little better every day.",
+    "We are always happy to talk about Jesus with anyone who wants to know more.",
+    // The owner's blank-canvas line (decision 18, Nov 22; "preserve the living
+    // blank canvas concept", Nov 25), without its slogan opener.
+    "We start from a blank canvas and make it a little better every day.",
   ],
   missionShort:
     "Creating useful, original products across\nfaith, family, creativity, and play.",
@@ -194,6 +205,8 @@ export const products: Product[] = [
     description:
       "Daily Bible reading and prayer: Daily Hope, a Bible reading plan, Gene Getz's Life Essentials, and Bible Bingo 7.",
     short: "Daily Bible reading and prayer.",
+    // Its own header mark (✝️ ❤️ 🙏), already in public/ from its brand work.
+    mark: "/crossheartpray-icon.svg",
     // In the owner's order from the description; Bible Bingo 7 stays under More.
     features: [
       { label: "Daily Hope", line: "A daily prayer and Scripture routine.", href: "https://crossheartpray.com/daily-hope" },
@@ -221,7 +234,8 @@ export const products: Product[] = [
     emoji: "🎵",
     description:
       "Hand-picked music, sermons, podcasts, and encouragement — Gospel first.",
-    short: "Hand-picked music, sermons, podcasts, and encouragement — Gospel first.",
+    short: "Christian music, sermons, and podcasts, picked by hand.",
+    mark: "/sites/thedjcares.webp",
     // Listen and Watch are sections of the home page (#listen, #watch), checked Nov 28.
     features: [
       { label: "Digital DJ", line: "Say how much time you have and what you need, and get a song, sermon, podcast or video.", href: "https://thedjcares.com/digital-dj" },
@@ -248,7 +262,8 @@ export const products: Product[] = [
     // 2026-11-14: iDontCry leads with sports, then games and jokes (its own new tagline).
     description:
       "Local high school scores, college and pro teams, games you can play right in the browser, and jokes worth sending.",
-    short: "Local high school scores, college and pro teams, browser games, and jokes worth sending.",
+    short: "Local sports scores, browser games and dad jokes.",
+    mark: "/sites/idontcry.webp",
     features: [
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
       { label: "Family Arcade", line: "Football, baseball, skiing, track and more, played in the browser.", href: "https://idontcry.com/games" },
@@ -290,7 +305,8 @@ export const products: Product[] = [
     // The About page never mentions AI, prompts or build tooling (owner copy
     // rule, 2026-07-19), so this line says what you can do and stops there.
     // 2026-11-14: updated to the website starter the site now leads with.
-    short: "A website builder for small businesses: start from an example, make it yours, and download files you own.",
+    short: "A website builder for small businesses.",
+    mark: "/sites/stepinthering.webp",
     features: [
       { label: "Website starter", line: "Pick the example closest to your business, add your details, and download the files.", href: "https://stepinthering.com/start" },
       { label: "Examples", line: "Example sites, from food trucks and potters to walking clubs and family reunions.", href: "https://stepinthering.com/examples" },
@@ -322,6 +338,7 @@ export const products: Product[] = [
     description:
       "Find real adoptable dogs near your ZIP code. Each one links to the rescue or shelter caring for it.",
     short: "Find real adoptable dogs near your ZIP code.",
+    mark: "/sites/dontclonemetom.webp",
     // #find is the ZIP search on the home page (checked Nov 28).
     features: [
       { label: "Dogs near you", line: "Enter your ZIP code to see adoptable dogs, each linked to its rescue.", href: "https://dontclonemetom.com/#find" },
@@ -353,7 +370,8 @@ export const products: Product[] = [
       // 2026-10-17 (owner): the photo puzzles lead after OpenDoku's redesign;
       // the five original games follow in OpenDoku's own order.
       "Puzzles starring your people: add a photo and a name, then play Face Regions or Face Slide. The original puzzle games are there too: Picture Sudoku, Mega Slide, SlopeDoku, SurfDoku, and MineDoku.",
-    short: "Puzzles starring your people, plus the original puzzle games.",
+    short: "Photo puzzles and Sudoku-style games.",
+    mark: "/sites/opendoku.webp",
     features: [
       { label: "Face Regions", line: "Add someone's photo, then place them once in every row, column and color.", href: "https://opendoku.com/face-regions/" },
       { label: "Face Slide", line: "Slide the tiles until their picture is whole again.", href: "https://opendoku.com/face-slide/" },
@@ -387,7 +405,8 @@ export const products: Product[] = [
     // read "Thumb movies and shows or , sort…".
     description:
       "Mark the movies and shows you've seen, browse the Top 222 by decade or genre, and get picks based on what you liked. Your list is saved on your device.",
-    short: "Keep track of the movies, shows and books you've finished, and get picks based on what you liked.",
+    short: "Track the movies, shows and books you've finished.",
+    mark: "/sites/watchednotwatched.webp",
     features: [
       { label: "Search & Track", line: "Search movies, shows and books, and mark what you've watched or read.", href: "https://watchednotwatched.com/search" },
       { label: "Top 222", line: "The top movies and shows of all time, by decade and by genre.", href: "https://watchednotwatched.com/top" },
@@ -420,7 +439,8 @@ export const products: Product[] = [
     // stay in the browser; family history pages carry no analytics.
     description:
       "Short tap-to-answer tools for a decision, your money or a habit. For family history, see where an ancestor's records are likely kept and build a tree that shows its sources. Everything is saved on your device.",
-    short: "Family history, plus short tools for a decision, your money or a habit.",
+    short: "Family history, plus tools for decisions, money and habits.",
+    mark: "/sites/whatamiai.webp",
     features: [
       { label: "Discover", line: "Type a name, a rough year and a place to see which records fit that person.", href: "https://whatamiai.com/discover" },
       { label: "My Family", line: "Build your family tree with the evidence showing.", href: "https://whatamiai.com/family" },
@@ -452,7 +472,8 @@ export const products: Product[] = [
     // 2026-11-21 (owner): the directory card leads with the emergency plan, not the store.
     description:
       "Make a household emergency plan for outages, storms, and water shutoffs.",
-    short: "Make a household emergency plan for outages, storms, and water shutoffs.",
+    short: "A household plan for outages, storms and water shutoffs.",
+    mark: "/sites/pleasebeready.webp",
     // The plan leads (owner, Nov 21); the shopping pages follow it.
     features: [
       { label: "Household emergency plan", line: "Who to call, where to meet, and key medical details, on one printed page.", href: "https://pleasebeready.com/household-plan" },
@@ -463,7 +484,9 @@ export const products: Product[] = [
       "Make a household emergency plan for outages, storms, and water shutoffs.",
     aboutAction: "Get ready",
     access: "Free",
-    accent: "#34D399",
+    // Its own brand color (the live site's --om-accent and icon, orange since
+    // Nov 2026), so the hub tile matches the site it opens.
+    accent: "#F97316",
     href: "https://pleasebeready.com",
     status: "live",
     category: "family",
@@ -508,6 +531,8 @@ export const products: Product[] = [
 // doors, status sections, PleaseBeReady pinned last): every public site sits
 // in one of four groups named for what a visitor comes to do, CrossHeartPray
 // first and on its own terms. About and the menu keep their own order.
+// Nov 28 2026, late: the homepage no longer prints the group names (the tiles
+// sit in one compact grid), but the groups still set the tiles' order.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type HomeSectionKey = "faith" | "play" | "everyday" | "build";

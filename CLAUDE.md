@@ -10,11 +10,23 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   feature, ask whether it helps someone live, learn, create, connect,
   prepare, persevere or serve. Jesus first; people before technology;
   technology in service of life. Each product stays independent and simple.
-- **Open Mirror's identity (owner, Nov 25 direction; preview 2026-11-26):**
-  "We make things. We help people make things." Open Mirror is a
-  Christian-owned company; Jesus Christ comes first; everyone is welcome. Say
-  it plainly on the hub (home line and About), never as a slogan on product
-  sites. CrossHeartPray and TheDJCares are the openly Christian products.
+- **Editorial standards (owner, Nov 28 2026; permanent, every site; wins over
+  older copy notes):** describe, don't pitch; demonstrate, don't promise;
+  plain, specific language; cut unnecessary copy; no motivational slogans or
+  rhetorical questions; never manufacture a personality for the company; show
+  working products and real results; don't call everything an app; respect
+  each product's own identity and audience; let the work earn the
+  credibility. Full text, the retired lines and a pre-ship grep:
+  `docs/MESSAGING.md`.
+- **Open Mirror's identity (owner, Nov 28 2026; replaces the Nov 25-26 "We
+  make things. We help people make things." line):** the independent home of
+  the owner's websites, applications, games, educational resources,
+  ministries and developing businesses; the products establish the identity.
+  The hub's one line: "An independent studio in St. Louis, Missouri." Jesus
+  comes first; Open Mirror is Christian-owned, said plainly in About content
+  on the hub, once, never as a tagline, slogan or disclaimer, and never on
+  product sites. "Everyone is welcome here" is retired. CrossHeartPray and
+  TheDJCares are the openly Christian products.
 - **Messaging independence (owner, 2026-11-24; wins over any older bullet
   below that disagrees):** Open Mirror is an independent studio that makes
   things, and each site stands on its own, in its own voice. Preparedness
@@ -43,7 +55,7 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   list in `src/app/page.tsx` Project arrays): CrossHeartPray #C4B5FD ·
   TheDJCares #A78BFA · WhatAmIAI #E879F9 · Reflect #93C5FD · DontCloneMeTom
   #2DD4BF · iDontCry #38BDF8 · StepInTheRing #60A5FA · WatchedNotWatched
-  #22D3EE · PleaseBeReady #34D399.
+  #22D3EE · PleaseBeReady #F97316 (its own orange since Nov 2026; was #34D399).
 - **Shared chrome is canonical here:** `packages/openmirror-ui/`
   (OpenMirrorNav, OpenMirrorFooter, OpenMirrorTheme = ☀️/🌙 toggle + light CSS).
   Edit those files ONLY here, then run `./scripts/sync-ui.sh` to copy into
@@ -98,8 +110,24 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   deploys by CLI (`npx vercel --prod`), not on push.
 
 ## Hub-specific
-- **Homepage (owner, Nov 28 2026 evening; wins over the Nov 26-28 note
-  below):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
+- **Homepage (owner, Nov 28 2026, late; PREVIEW on branch
+  `preview/editorial-20261128`, not shipped; wins over the notes below once
+  shipped):** (1) a short introduction: "Open Mirror" (the page's h1), "An
+  independent studio in St. Louis, Missouri." (`STUDIO.intro`) and four
+  section links; (2) "Websites": every public site as a compact tile
+  (`ProductCard`) with the site's own icon (`mark`, the live site's
+  home-screen icon in `public/sites/`), its ".com" name as an h3, a `short`
+  line of 60 characters or less, its `features` linked by name, and "N more"
+  for the rest of its `links`; two columns on phones (one under 360px), four
+  when wide, CrossHeartPray as the wide lead tile with every link open; (3)
+  Learning: the search box with plain labels ("Your situation", "What you
+  want to do", "Search"), the featured paths as one compact list (title,
+  step count, `levelSpan`), Find work, and the subject areas; (4) "Work with
+  Open Mirror": four plain lines and the email, no prices; (5) "About": the
+  Christian ownership, said once. Copy follows the editorial standards
+  above; `tests/hub.test.ts` locks the structure and the retired phrases.
+- **Homepage (owner, Nov 28 2026 evening; superseded by the note above once
+  it ships):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
   shipped it ("Open Mirror LLC / We make things. We help people make things. /
   A Christian-owned company. Everyone is welcome here. / Explore the apps");
   (2) "The apps" as the main showcase, all nine sites in the four

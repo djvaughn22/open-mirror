@@ -4,7 +4,8 @@
 
 import { ImageResponse } from "next/og";
 
-export const alt = "Open Mirror LLC: we make things. We help people make things. A Christian-owned company.";
+// Nov 28 2026, late (owner): the homepage's one plain line, not a slogan.
+export const alt = "Open Mirror LLC: an independent studio in St. Louis, Missouri.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,7 +37,7 @@ export default function OpengraphImage() {
           <span style={{ color: BRAND }}>LLC</span>
         </div>
         <div style={{ marginTop: 28, fontSize: 36, color: SUB, lineHeight: 1.35, display: "flex" }}>
-          We make things. We help people make things. A Christian-owned company.
+          An independent studio in St. Louis, Missouri.
         </div>
       </div>
     ),

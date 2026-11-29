@@ -92,7 +92,7 @@ export default function OpenMirrorNav() {
 
   return (
     <header className="om-bar sticky top-0 z-50 border-b border-[#26324c] bg-[#0b1220]">
-      <div ref={containerRef} className="relative mx-auto flex max-w-3xl items-center justify-between gap-3 px-5 py-3.5">
+      <div ref={containerRef} className="relative mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         {/* The only visible top-level item: Open Mirror Home */}
         <Link href="/" className="inline-flex items-baseline gap-2 text-base font-black tracking-tight text-[#e8edf5]">
           <span>Open Mirror <span style={{ color: "#38BDF8" }}>LLC</span></span>
@@ -119,7 +119,7 @@ export default function OpenMirrorNav() {
               id={menuId}
               ref={menuRef}
               aria-label="Open Mirror"
-              className="absolute right-5 top-[calc(100%+8px)] z-[60] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overflow-x-hidden rounded-2xl border border-[#26324c] bg-[#141d2e] p-2 shadow-2xl shadow-black/50"
+              className="absolute right-4 top-[calc(100%+8px)] sm:right-5 z-[60] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overflow-x-hidden rounded-2xl border border-[#26324c] bg-[#141d2e] p-2 shadow-2xl shadow-black/50"
               style={{ maxHeight: "min(80vh, 34rem)" }}
             >
               {MENU.map((item, i) =>

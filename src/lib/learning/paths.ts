@@ -47,12 +47,6 @@ export type LearningPath = {
   subjects: string[];
   /** One line for lists. */
   line: string;
-  /**
-   * What you'll be able to do by the end, in one sentence, for the homepage
-   * catalog (owner direction, Nov 28 2026, evening). Written from the path's
-   * own steps; every featured path has one (tests/paths.test.ts).
-   */
-  outcome?: string;
   /** What people type when they're looking for this. */
   terms: string[];
   /** What it is, in two or three sentences. */
@@ -104,7 +98,6 @@ export const PATHS: LearningPath[] = [
     area: "tech",
     subjects: ["computer-repair", "linux", "computer-basics"],
     line: "Check what you have, save your files, test the parts, and give it a system it can run.",
-    outcome: "You'll check what an old computer has, save its files, upgrade only what helps, and install a system it can run.",
     terms: ["old computer", "old laptop", "used computer", "used laptop", "slow computer", "slow laptop", "refurbish", "restore a computer", "restore an old computer", "fix my computer", "fix my laptop", "fix a laptop", "fix up a computer", "computer restoration", "old pc", "windows 10", "hand me down", "old dell", "old hp", "old lenovo", "old thinkpad", "old macbook", "old chromebook", "old desktop", "cant afford a new"],
     about: "A computer that feels too slow is often not broken. The usual causes are a worn hard drive, too little memory, or a system that has outgrown the hardware. Each one can be checked, and often fixed for little or nothing.",
     need: [
@@ -206,7 +199,6 @@ export const PATHS: LearningPath[] = [
     area: "tech",
     subjects: ["web-development", "programming"],
     line: "Start from an example today, then learn HTML and CSS and publish your own.",
-    outcome: "You'll make a first site today, then write your own HTML and CSS and publish a site that works on phones.",
     terms: ["website", "web site", "web page", "make a website", "build a website", "create a website", "html", "css", "web design", "site for my business", "landing page", "portfolio site", "web developer"],
     about: "A website is a set of text files a browser reads: HTML for the content, CSS for how it looks, and sometimes JavaScript for what it does. You can have a simple site online quickly and learn to build anything after that.",
     need: ["A computer that runs a current web browser", "A text editor (every computer has one)"],
@@ -292,7 +284,6 @@ export const PATHS: LearningPath[] = [
     area: "work-money",
     subjects: ["starting-a-business", "marketing", "accounting"],
     line: "Test the idea with real people, plan it on one page, then do the paperwork right.",
-    outcome: "You'll test an idea with real customers, write a one-page plan, do the paperwork right and track your profit.",
     terms: ["start a business", "start my own business", "own business", "small business", "small shop", "my shop", "my store", "running a business", "run a business", "business", "sell", "selling", "side hustle", "entrepreneur", "self employed", "llc", "business plan", "start a company", "my own boss", "make money", "sell my"],
     about: "A small business starts with a problem people will pay to have solved. Before money or paperwork, check that real customers want it. Free advisors can help at every step.",
     need: ["An idea, even a rough one", "A notebook", "Time to talk with possible customers"],
@@ -323,7 +314,6 @@ export const PATHS: LearningPath[] = [
     area: "work-money",
     subjects: ["career-planning"],
     line: "What you care about, careers that use it, the training it takes, and real help finding a job.",
-    outcome: "You'll find careers that fit your interests and skills, try one up close, and find the training and help to get hired.",
     terms: ["career", "careers", "job", "jobs", "find work", "find a job", "career that helps people", "help people", "helping people", "what job", "career change", "change careers", "new career", "laid off", "back to work", "first job", "retired", "meaningful work", "steady work", "find steady work", "looking for work"],
     about: "Good work fits what you care about, what you're good at, and what people need. Official tools can show you careers you haven't heard of, what they pay, and how to get in.",
     need: ["An hour for the first steps", "Honest answers about what you enjoy"],
@@ -358,7 +348,6 @@ export const PATHS: LearningPath[] = [
     area: "hands-on",
     subjects: ["automotive-repair"],
     line: "Work safely, know your car's schedule, do the basic checks, then oil, brakes and diagnosis.",
-    outcome: "You'll work on your car safely, do the regular checks, change the oil and filters, and read check-engine codes.",
     terms: ["car", "cars", "truck", "fix cars", "fix my car", "fix a car", "car repair", "auto repair", "mechanic", "oil change", "brakes", "check engine light", "automotive", "car maintenance"],
     about: "Much of car care is regular maintenance you can learn: fluids, tires, filters, brakes. Doing it yourself saves money, and knowing how a car works helps you catch problems early and talk with a mechanic as an equal.",
     need: ["Your car's owner's manual (often on the maker's website)", "Basic hand tools: a socket set and screwdrivers", "Jack stands, if you'll work under the car"],
@@ -444,7 +433,6 @@ export const PATHS: LearningPath[] = [
     area: "home-food",
     subjects: ["gardening", "farming", "food-preservation"],
     line: "Start small: know your zone, build good soil, grow a few easy crops, and keep what you harvest.",
-    outcome: "You'll plan a small garden for your area, build good soil, grow a few easy crops and keep what you harvest.",
     terms: ["garden", "gardening", "grow food", "grow my own food", "grow vegetables", "vegetable", "vegetables", "vegetable garden", "tomato", "tomatoes", "seeds", "compost", "raised bed", "homestead", "plants"],
     about: "A small garden can grow a real amount of food. It comes down to a few basics: enough sun, good soil, steady water, and plants that suit your climate.",
     need: ["A spot with six or more hours of direct sun, or a few containers", "Seeds or small plants", "Water within reach"],
@@ -563,7 +551,6 @@ export const PATHS: LearningPath[] = [
     area: "science-math",
     subjects: ["electronics", "physics", "electrical-work"],
     line: "Voltage, current and circuits, safely: simulations first, then small projects, then how a house is wired.",
-    outcome: "You'll build and measure simple circuits, use Ohm's law, and understand how a house is wired, safely.",
     terms: ["electricity", "understand electricity", "electric", "electrical", "circuit", "circuits", "voltage", "current", "ohms law", "wiring", "electronics", "arduino", "solder", "soldering", "become an electrician"],
     about: "Electricity is the flow of charge around a circuit. Three ideas explain most of it: voltage (the push), current (the flow) and resistance (what slows it). You can learn them safely with simulations and batteries, long before touching household wiring.",
     need: ["A phone or computer for the simulations", "Later: batteries, wire, small bulbs or LEDs, and a multimeter"],
@@ -592,7 +579,6 @@ export const PATHS: LearningPath[] = [
     area: "arts",
     subjects: ["piano", "music-theory"],
     line: "Find the notes, read music, play with both hands, then chords and the songs you love.",
-    outcome: "You'll find any note, read music, and play simple pieces with both hands and songs from a chord chart.",
     terms: ["piano", "keyboard", "learn piano", "play piano", "piano lessons", "keys", "sheet music", "read music", "chords"],
     about: "On a piano, every note sits in order where you can see it, which makes it a good place to learn how music works. A few focused minutes most days do more than one long session a week.",
     need: ["A piano or keyboard (a browser piano works to start)", "10 to 20 minutes most days"],

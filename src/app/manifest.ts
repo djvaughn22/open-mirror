@@ -6,8 +6,9 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Open Mirror LLC",
     short_name: "Open Mirror",
-    // 2026-11-24 (owner): the same plain studio line as the homepage.
-    description: "We make things. We help people make things. A Christian-owned company.",
+    // 2026-11-24 (owner): the same plain studio line as the homepage
+    // (Nov 28 2026, late: the homepage's one plain line).
+    description: "An independent studio in St. Louis, Missouri.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",

@@ -12,8 +12,9 @@ import {
 } from "../../lib/products";
 import { MAILTO_SUBJECT, SERVICE_EMAIL } from "../../lib/services";
 
+// Nov 28 2026, late (owner's editorial standards): plain facts, no pitch.
 const META_DESCRIPTION =
-  "Open Mirror LLC is an independent company behind a group of separate websites: prayer and Christian media, family entertainment, turning ideas into real projects, and supporting dog rescue.";
+  "Open Mirror LLC is an independent company in St. Louis, Missouri. Each of its websites has its own name, audience and purpose.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -120,11 +121,9 @@ export default function AboutOpenMirror() {
           Open Mirror LLC
         </h1>
 
-        {/* The owner's short identity line (Nov 28 2026, evening: "put the short
-            Christian-owned and everyone-is-welcome message on About the studio").
-            The same words as the homepage hero's note; the fuller story follows. */}
-        <p className="mt-3 text-pretty text-lg font-bold leading-7 text-[#e8edf5]">{STUDIO.hero.note}</p>
-
+        {/* Nov 28 2026, late (owner): the short "Christian-owned. Everyone is
+            welcome here." line that sat here is gone; the opening below says
+            Christian-owned once, plainly, as part of what the company is. */}
         {STUDIO.purpose.map((line) => (
           <p key={line} className="mt-4 text-pretty text-base font-semibold leading-8 text-[#94a3b8]">
             {line}
