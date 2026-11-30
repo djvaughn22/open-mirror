@@ -333,6 +333,33 @@ export const products: Product[] = [
     ],
   },
   {
+    // 2026-11-30: new product, owner brief "WhyHaiku.com MVP1". Its own identity.
+    name: "WhyHaiku",
+    emoji: "🖋️",
+    description:
+      "Read historical haiku, write your own in three lines of five, seven and five syllables, send one to someone, and play Human or AI.",
+    short: "Read, write and send haiku.",
+    mark: "/sites/whyhaiku.svg",
+    features: [
+      { label: "Read", line: "Haiku by Bashō, Buson, Issa and their circles, in public-domain translations.", href: "https://whyhaiku.com/read" },
+      { label: "Write", line: "Three lines with live syllable counts, kept on your device.", href: "https://whyhaiku.com/write" },
+      { label: "Human or AI", line: "Two haiku on one subject. Guess which one a person wrote.", href: "https://whyhaiku.com/play" },
+    ],
+    aboutLine: "Read historical haiku, write your own, and send one to someone.",
+    aboutAction: "Write a haiku",
+    access: "Free",
+    accent: "#E07A6E",
+    href: "https://whyhaiku.com",
+    status: "live",
+    category: "creativity",
+    links: [
+      { label: "📖 Read", href: "https://whyhaiku.com/read" },
+      { label: "✍️ Write", href: "https://whyhaiku.com/write" },
+      { label: "💬 Communicate", href: "https://whyhaiku.com/communicate" },
+      { label: "🎲 Human or AI", href: "https://whyhaiku.com/play" },
+    ],
+  },
+  {
     name: "DontCloneMeTom.com",
     emoji: "🐶",
     description:
@@ -546,7 +573,7 @@ export const HOME_SECTIONS: { key: HomeSectionKey; label: string; names: string[
   { key: "faith", label: "Faith and encouragement", names: ["CrossHeartPray", "TheDJCares"] },
   { key: "play", label: "Sports, games and entertainment", names: ["iDontCry", "OpenDoku", "WatchedNotWatched"] },
   { key: "everyday", label: "Everyday life", names: ["PleaseBeReady", "DontCloneMeTom.com", "WhatAmIAI"] },
-  { key: "build", label: "Create and build", names: ["StepInTheRing"] },
+  { key: "build", label: "Create and build", names: ["StepInTheRing", "WhyHaiku"] },
 ];
 
 /** Which homepage group a product belongs to, or undefined when it is kept off the homepage. */
