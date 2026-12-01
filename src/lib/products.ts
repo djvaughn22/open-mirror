@@ -142,7 +142,7 @@ export const STUDIO = {
   name: "Open Mirror LLC",
   // The share title's second half (Nov 28 2026, late: plain words, no
   // "creative studio" personality).
-  label: "Independent studio in St. Louis, Missouri",
+  label: "Independent studio",
   // The homepage's one welcoming line (and its meta description). Quiet on
   // purpose: the fuller purpose lives on About.
   // The owner's homepage line (2026-10-22); also the homepage description.
@@ -162,17 +162,17 @@ export const STUDIO = {
   // "Everyone is welcome here.") are retired, and the Christian ownership is
   // said plainly in the About content, not as a tagline or a disclaimer.
   // `welcome` is now only the homepage's search description.
-  welcome: "The websites and learning paths of Open Mirror LLC, an independent studio in St. Louis, Missouri.",
+  welcome: "The websites and learning paths of Open Mirror LLC, an independent studio creating websites, apps and opportunities for everyone.",
   /**
    * The homepage's one line under the name (owner's suggestion, Nov 28 2026,
    * late: "An independent, family-inspired digital studio in St. Louis,
    * Missouri", offered as a starting point; "less may be better").
    */
-  intro: "An independent studio in St. Louis, Missouri.",
+  intro: "An independent studio creating websites, apps and opportunities for everyone.",
   // The default description and share text for hub pages (2026-11-24: no list
   // of the sites' topics; Nov 28, late: plain facts, no pitch).
   mission:
-    "Open Mirror LLC is an independent studio in St. Louis, Missouri, making websites, applications, games and learning resources.",
+    "Open Mirror LLC is an independent studio making websites, applications, games and learning resources for people everywhere.",
   /**
    * The About page's opening, in the owner's direction (2026-10-08, second
    * pass): plain, warm, direct. About only — never a homepage block, never on

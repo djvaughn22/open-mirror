@@ -140,7 +140,7 @@ export default function OpenMirrorHub() {
           <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
             <h2 id="about-title" className="om-block-title">About</h2>
             <p className="om-block-text">
-              Open Mirror LLC is an independent company in St. Louis, Missouri, founded on faith in Jesus Christ and open to everyone.
+              Open Mirror LLC is an independent company founded on faith in Jesus Christ and open to everyone.
             </p>
             <p className="om-block-text">{lead ? `${lead.name} is where our journey began.` : null}</p>
             <p className="om-block-text">

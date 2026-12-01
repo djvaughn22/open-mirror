@@ -882,13 +882,13 @@ test("the homepage introduction is the name and one plain line, with no mission 
   assert.match(page, /description: STUDIO\.welcome/, "the search description comes from the registry");
   assert.match(page, /<h1 className="om-intro-title">\{STUDIO\.name\}<\/h1>\s*<p className="om-intro-line">\{STUDIO\.intro\}<\/p>/);
   assert.equal(STUDIO.name, "Open Mirror LLC");
-  assert.equal(STUDIO.intro, "An independent studio in St. Louis, Missouri.");
+  assert.equal(STUDIO.intro, "An independent studio creating websites, apps and opportunities for everyone.");
   assert.equal((page.match(/<h1[\s>]/g) ?? []).length, 1, "one h1");
   assert.ok(STUDIO.welcome.length <= 160, "a search description, not a block");
   for (const line of [STUDIO.intro, STUDIO.welcome, STUDIO.mission, STUDIO.label]) {
     assert.doesNotMatch(line, /Christian|faith|welcome|\bfree\b|journey|empower|innovative/i, "no tagline: the faith line lives in About content");
   }
-  assert.match(readFileSync(join(repoRoot, "src/app/opengraph-image.tsx"), "utf8"), /An independent studio in St\. Louis, Missouri\./, "the share image says the same plain line");
+  assert.match(readFileSync(join(repoRoot, "src/app/opengraph-image.tsx"), "utf8"), /An independent studio creating websites, apps and opportunities for everyone\./, "the share image says the same plain line");
   assert.match(page, /href="\/about-open-mirror"/);
 });
 
@@ -1105,7 +1105,7 @@ test("homepage tiles open their site as a normal link and share by copying their
 test("the studio's identity lines never present preparedness as what Open Mirror is", () => {
   const og = readFileSync(join(repoRoot, "src/app/opengraph-image.tsx"), "utf8");
   const manifest = readFileSync(join(repoRoot, "src/app/manifest.ts"), "utf8").replace(/\/\/.*$/gm, "");
-  assert.match(manifest, /description: "An independent studio in St\. Louis, Missouri\."/, "the install description is the homepage's plain line");
+  assert.match(manifest, /description: "An independent studio creating websites, apps and opportunities for everyone\."/, "the install description is the homepage's plain line");
   const lines = [STUDIO.intro, STUDIO.welcome, STUDIO.mission, STUDIO.label, ...STUDIO.purpose, og, manifest];
   for (const line of lines) {
     assert.doesNotMatch(line, /\bready\b|readiness|getting ready|prepar|emergenc|PleaseBeReady/i, "no preparedness in the studio's identity");

@@ -5,7 +5,7 @@
 import { ImageResponse } from "next/og";
 
 // Nov 28 2026, late (owner): the homepage's one plain line, not a slogan.
-export const alt = "Open Mirror LLC: an independent studio in St. Louis, Missouri.";
+export const alt = "Open Mirror LLC: an independent studio creating websites, apps and opportunities for everyone.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
           <span style={{ color: BRAND }}>LLC</span>
         </div>
         <div style={{ marginTop: 28, fontSize: 36, color: SUB, lineHeight: 1.35, display: "flex" }}>
-          An independent studio in St. Louis, Missouri.
+          An independent studio creating websites, apps and opportunities for everyone.
         </div>
       </div>
     ),
