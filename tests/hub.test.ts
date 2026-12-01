@@ -868,7 +868,7 @@ test("the homepage groups every public site once, by what a visitor comes to do"
   assert.deepEqual(sections[0].items.map((p) => p.name), ["CrossHeartPray", "TheDJCares"], "CrossHeartPray leads the page");
   assert.deepEqual(sections[1].items.map((p) => p.name), ["iDontCry", "OpenDoku", "WatchedNotWatched"]);
   assert.deepEqual(sections[2].items.map((p) => p.name), ["PleaseBeReady", "DontCloneMeTom.com", "WhatAmIAI"]);
-  assert.deepEqual(sections[3].items.map((p) => p.name), ["StepInTheRing"]);
+  assert.deepEqual(sections[3].items.map((p) => p.name), ["StepInTheRing", "WhyHaiku"]);
   const shown = sections.flatMap((s) => s.items.map((p) => p.name));
   const publicNames = products.filter((p) => p.showInPortfolio !== false).map((p) => p.name);
   assert.deepEqual([...shown].sort(), [...publicNames].sort(), "every public product appears exactly once");
@@ -1036,6 +1036,8 @@ test("every homepage tile shows the site's own icon, not a stand-in", () => {
 // to scan on a phone." Each feature is a real page on the site's own domain,
 // opened live (200) on Nov 28 before it was added.
 const EXPECTED_SHOWCASE: Record<string, string[]> = {
+  // Nov 30 2026: WhyHaiku, each page 200 live on whyhaiku.com before it was added.
+  WhyHaiku: ["https://whyhaiku.com/read", "https://whyhaiku.com/write", "https://whyhaiku.com/communicate"],
   CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials"],
   TheDJCares: ["https://thedjcares.com/digital-dj", "https://thedjcares.com/#listen", "https://thedjcares.com/#watch"],
   iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/games", "https://idontcry.com/jokes"],
@@ -1049,7 +1051,7 @@ const EXPECTED_SHOWCASE: Record<string, string[]> = {
 
 test("every website tile has a short line and two or three features on its own domain", () => {
   const shown = homeSections().flatMap((s) => s.items);
-  assert.equal(shown.length, 9, "all nine websites");
+  assert.equal(shown.length, 10, "all ten websites");
   assert.deepEqual(shown.map((p) => p.name).sort(), Object.keys(EXPECTED_SHOWCASE).sort());
   for (const p of shown) {
     assert.ok(p.short && p.short.length <= 60, `${p.name}: one short line that fits a phone tile`);

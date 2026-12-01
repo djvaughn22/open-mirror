@@ -106,6 +106,11 @@ export type Product = {
    * "Betas and experiments" everywhere, with a Beta badge while it is live.
    */
   experiment?: boolean;
+  /**
+   * In development and not a website yet (OpenRecord, Nov 30 2026): listed in
+   * the homepage's "In development" row, linking to its overview on the hub.
+   */
+  inDevelopment?: boolean;
   /** pulled out of the status groups and pinned to the very bottom of the homepage and About page */
   pinBottom?: boolean;
   /**
@@ -337,15 +342,15 @@ export const products: Product[] = [
     name: "WhyHaiku",
     emoji: "🖋️",
     description:
-      "Read historical haiku, write your own in three lines of five, seven and five syllables, send one to someone, and play Human or AI.",
-    short: "Read, write and send haiku.",
-    mark: "/sites/whyhaiku.svg",
+      "Read, write and share haiku. Seventeen syllables to slow down, think and communicate.",
+    short: "Read, write and share haiku.",
+    mark: "/sites/whyhaiku.webp",
     features: [
       { label: "Read", line: "Haiku by Bashō, Buson, Issa and their circles, in public-domain translations.", href: "https://whyhaiku.com/read" },
       { label: "Write", line: "Three lines with live syllable counts, kept on your device.", href: "https://whyhaiku.com/write" },
-      { label: "Human or AI", line: "Two haiku on one subject. Guess which one a person wrote.", href: "https://whyhaiku.com/play" },
+      { label: "Communicate", line: "Prompts for saying something to someone in seventeen syllables.", href: "https://whyhaiku.com/communicate" },
     ],
-    aboutLine: "Read historical haiku, write your own, and send one to someone.",
+    aboutLine: "Read, write and share haiku. Seventeen syllables to slow down, think and communicate.",
     aboutAction: "Write a haiku",
     access: "Free",
     accent: "#E07A6E",
@@ -356,8 +361,32 @@ export const products: Product[] = [
       { label: "📖 Read", href: "https://whyhaiku.com/read" },
       { label: "✍️ Write", href: "https://whyhaiku.com/write" },
       { label: "💬 Communicate", href: "https://whyhaiku.com/communicate" },
-      { label: "🎲 Human or AI", href: "https://whyhaiku.com/play" },
     ],
+  },
+  {
+    // 2026-11-30 (owner brief "Consolidated Portfolio Release"): in
+    // development, not released. The hub shows a plain overview page only:
+    // no download, no purchase, no upload, no domain (the name is not yet
+    // reviewed). The app itself runs on the owner's computer only.
+    name: "OpenRecord",
+    emoji: "🗂️",
+    description:
+      "Keep your records. Find what matters. Organize and export your own messages, conversations and documents.",
+    short: "Organize and export your own messages and documents. In development.",
+    aboutLine:
+      "Keep your records. Find what matters. Organize and export your own messages, conversations and documents. In development; not available yet.",
+    aboutAction: "Read the overview",
+    access: "Exploring",
+    accessNote: "In development",
+    accent: "#A5B4FC",
+    href: "/openrecord",
+    status: "building",
+    category: "family",
+    showInNav: false,
+    // Not a website: kept out of the homepage's website grid and listed
+    // under "In development" there instead (and on About with its chip).
+    showInPortfolio: false,
+    inDevelopment: true,
   },
   {
     name: "DontCloneMeTom.com",
@@ -731,4 +760,9 @@ export function navGroups(): NavGroup[] {
 /** The flat shared-navigation order — what a visitor reads top to bottom. */
 export function navProductOrder(): Product[] {
   return navGroups().flatMap((g) => g.items);
+}
+
+/** Products in development that are not websites yet: the homepage's "In development" row. */
+export function inDevelopmentProducts(): Product[] {
+  return products.filter((p) => p.inDevelopment);
 }

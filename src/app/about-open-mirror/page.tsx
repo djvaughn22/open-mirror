@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 // line is a short factual description from the registry. No slogans, no
 // sentimental reminders, no haiku sequence, no repeated taglines.
 
-const PROJECTS_INTRO = "Each name links to the project's own website.";
+const PROJECTS_INTRO = "Each name links to the project's own website, or to an overview while it is in development.";
 
 const WORK_WITH = [
   "Questions, corrections, or notes about one of the sites? Send an email.",

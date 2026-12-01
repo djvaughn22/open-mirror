@@ -79,7 +79,7 @@ test("every resource is honest: https, a checked date, a cost, a license, no aff
   const paths = new Set(PATHWAYS.map((p) => p.id));
   const ids = RESOURCES.map((r) => r.id);
   assert.equal(new Set(ids).size, ids.length, "no duplicate resources");
-  const OURS = /crossheartpray\.com|stepinthering\.com|idontcry\.com|whatamiai\.com|pleasebeready\.com|watchednotwatched\.com|opendoku\.com|dontclonemetom\.com|thedjcares\.com|openmirrorllc\.com/;
+  const OURS = /crossheartpray\.com|stepinthering\.com|idontcry\.com|whatamiai\.com|pleasebeready\.com|watchednotwatched\.com|opendoku\.com|dontclonemetom\.com|thedjcares\.com|openmirrorllc\.com|whyhaiku\.com/;
   for (const r of RESOURCES) {
     assert.match(r.url, /^https:\/\//, r.id);
     assert.doesNotMatch(r.url, /[?&](tag|ref|aff|affiliate|utm_[a-z]+)=|amazon\.|amzn\./i, `${r.id}: no affiliate or tracking links in Learning`);

@@ -8,7 +8,7 @@ import CourseRow from "../components/learning/CourseRow";
 import { AREAS } from "../lib/learning/areas";
 import { FEATURED_PATHS, PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
 import { subjectCount } from "../lib/learning/directory";
-import { homeSections, siteKey, STUDIO } from "../lib/products";
+import { homeSections, inDevelopmentProducts, siteKey, STUDIO } from "../lib/products";
 import { CONTACT_MAILTO, SERVICE_EMAIL } from "../lib/services";
 
 export const metadata: Metadata = {
@@ -60,6 +60,7 @@ export default function OpenMirrorHub() {
   // status, never by name.
   const lead = sites.find((p) => p.status === "foundation");
   const rest = sites.filter((p) => p !== lead);
+  const developing = inDevelopmentProducts();
   const paths = featuredPaths();
   const findWork = pathBySlug(FIND_WORK);
 
@@ -84,6 +85,25 @@ export default function OpenMirrorHub() {
             {lead ? <ProductCard key={lead.name} p={lead} doorKey={siteKey(lead)} lead /> : null}
             {rest.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} />)}
           </ul>
+          {developing.length > 0 && (
+            <section className="om-sec" aria-labelledby="in-development">
+              <h3 id="in-development" className="om-sec-title">In development</h3>
+              <ul className="om-items">
+                {developing.map((p) => (
+                  <li key={p.name}>
+                    <Link className="om-item" href={p.href}>
+                      <span className="om-item-icon" aria-hidden>{p.emoji}</span>
+                      <span className="om-item-body">
+                        <span className="om-item-title">{p.name}</span>
+                        <span className="om-item-line">{p.short ?? p.description}</span>
+                      </span>
+                      <span aria-hidden className="om-arrow">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </section>
 
         <section id="learning" className="om-block om-anchor" aria-labelledby="learning-title">
