@@ -323,13 +323,10 @@ test("About is the plain business page in the owner's structure", () => {
   // Nov 28 2026, late (owner): said once and plainly, with the location; the
   // "Everyone is welcome here" and "You don't have to share our faith" lines,
   // the pitch sentence and the slogan opener are retired.
-  // Nov 30 2026 (owner, final): the About text is the owner's exact wording.
-  assert.equal(STUDIO.purpose[0], "Open Mirror LLC is an independent company in St. Louis, Missouri, founded on faith in Jesus Christ and open to everyone.");
-  assert.match(STUDIO.purpose[1], /^CrossHeartPray is where our journey began\. Since then, we have built websites, applications, games and learning resources\./);
-  assert.equal(STUDIO.purpose[3], "Jesus Christ comes first in our lives. You do not have to share our faith to use our products or work with us. Everyone is welcome.");
-  assert.equal(STUDIO.purpose[4], "Everyone is welcome here. We want to create a place where people can learn, explore, create and enjoy life without being drawn away from Jesus Christ or the goodness of God. You do not have to share our faith. Come as you are.");
-  assert.equal(STUDIO.purpose[5], "If you ever want to talk about Jesus, we would love to.");
-  assert.equal(STUDIO.purpose[6], "We start from a blank canvas and make it a little better every day.");
+  // Dec 1 2026 (owner): simple About; no belief qualifications, no invitations.
+  assert.equal(STUDIO.purpose[0], "Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.");
+  assert.match(STUDIO.purpose[1], /^CrossHeartPray is where our journey began\./);
+  assert.equal(STUDIO.purpose[3], "We start from a blank canvas and make it a little better every day.");
 });
 
 test("About derives every project from the registry", () => {
@@ -958,18 +955,15 @@ test("Work with Open Mirror is understated: three plain lines and the email", ()
 // strategy, sales funnel or corporate disclaimer." Said plainly in About
 // content (the homepage's About section and the About page's opening), once
 // each, and never as a tagline; "Everyone is welcome here" is retired.
-test("faith is said plainly and as a welcome, never as an eligibility test", () => {
+test("About is simple: Christian-owned, everyone welcome, no belief qualifications or invitations", () => {
   const page = visibleSource("src/app/page.tsx");
   const about = visibleSource("src/app/about-open-mirror/page.tsx");
-  const section = page.slice(page.indexOf('id="about"'));
-  assert.match(section, /founded on faith in Jesus Christ and open to everyone\./);
-  assert.match(section, /You do not have to share our faith to use our products or work with us\. Everyone is welcome\./);
-  assert.ok(page.indexOf("founded on faith") > page.indexOf('id="websites"'), "after the websites, not as a headline");
-  assert.match(STUDIO.purpose.join(" "), /Jesus Christ comes first in our lives/);
-  assert.doesNotMatch(about, /STUDIO\.hero/, "the old hero line is gone from About");
-  const restrictive = /Christian-owned|consistent with our Christian faith|support or (are consistent|do not contradict)|contradicts? Scripture|blasphem|We create our own ideas and help others|Anyone can start with an idea/i;
-  const everything = [STUDIO.purpose.join(" "), page, about, visibleSource("src/lib/services.ts")].join("\n");
-  assert.doesNotMatch(everything, restrictive, "no eligibility test or exclusionary religious wording");
+  assert.match(page.slice(page.indexOf('id="about"')), /independent, Christian-owned company\. Everyone is welcome\./);
+  assert.ok(page.indexOf("Christian-owned") > page.indexOf('id="websites"'), "after the websites, not as a headline");
+  const banned = /share our faith|talk about Jesus|Come as you are|drawn away|consistent with our Christian faith|contradicts? Scripture|blasphem|St\. Louis, Missouri/i;
+  const everything = [STUDIO.purpose.join(" "), STUDIO.intro, STUDIO.welcome, STUDIO.mission, page, visibleSource("src/lib/services.ts")].join("\n");
+  assert.doesNotMatch(everything, banned);
+  assert.doesNotMatch(about, /STUDIO\.hero/);
 });
 
 // Nov 28 2026, late (owner's permanent editorial standards, docs/MESSAGING.md):
@@ -1118,7 +1112,7 @@ test("the studio's identity lines never present preparedness as what Open Mirror
 
 test("the About opening is the owner's, and stays free of sales and AI language", () => {
   const text = STUDIO.purpose.join(" ");
-  assert.match(text, /Jesus Christ comes first/);
+  assert.match(text, /Christian-owned/);
   assert.doesNotMatch(text, /\bAI\b|buy|sale|revenue|partner|guarantee/i);
 });
 

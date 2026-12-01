@@ -14,7 +14,7 @@ import { MAILTO_SUBJECT, SERVICE_EMAIL } from "../../lib/services";
 
 // Nov 28 2026, late (owner's editorial standards): plain facts, no pitch.
 const META_DESCRIPTION =
-  "Open Mirror LLC is an independent company. Each of its websites has its own name, audience and purpose.";
+  "Open Mirror LLC is an independent, Christian-owned company. Each of its websites has its own name, audience and purpose.";
 
 export const metadata: Metadata = {
   title: "About",

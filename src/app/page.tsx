@@ -32,7 +32,7 @@ const WORK_WITH = [
   "teach you to build your own",
   "help you learn practical technology skills",
 ];
-const WORK_WELCOME = "We welcome personal, family, creative and independent business projects. You do not have to share our faith to work with us.";
+const WORK_WELCOME = "We welcome personal, family, creative and independent business projects.";
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
 // The homepage (owner direction, Nov 28 2026, late; replaces the hero-first
@@ -140,12 +140,9 @@ export default function OpenMirrorHub() {
           <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
             <h2 id="about-title" className="om-block-title">About</h2>
             <p className="om-block-text">
-              Open Mirror LLC is an independent company founded on faith in Jesus Christ and open to everyone.
+              Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.
             </p>
             <p className="om-block-text">{lead ? `${lead.name} is where our journey began.` : null}</p>
-            <p className="om-block-text">
-              You do not have to share our faith to use our products or work with us. Everyone is welcome.
-            </p>
             <p className="om-about-links">
               <Link href="/about-open-mirror">More about Open Mirror</Link>
               <a href={CONTACT_MAILTO}>Contact</a>
