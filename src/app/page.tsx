@@ -5,8 +5,7 @@ import DoorMeasure from "../components/DoorMeasure";
 import ProductCard from "../components/ProductCard";
 import ContinueLearning from "../components/learning/ContinueLearning";
 import CourseRow from "../components/learning/CourseRow";
-import { AREAS } from "../lib/learning/areas";
-import { FEATURED_PATHS, PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
+import { PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
 import { subjectCount } from "../lib/learning/directory";
 import { homeSections, inDevelopmentProducts, siteKey, STUDIO } from "../lib/products";
 import { CONTACT_MAILTO, SERVICE_EMAIL } from "../lib/services";
@@ -16,18 +15,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Find work has its own block, so the featured list leaves it out.
+// Compact selection of popular paths on the homepage (owner, Nov 30 2026: the
+// Learning block was too long). Everything else lives under /learn.
 const FIND_WORK = "find-work";
+const HOME_PATHS = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", FIND_WORK];
 
-/**
- * The featured paths in the order the owner's examples run (FEATURED_PATHS),
- * as one compact list (Nov 28 2026, late: the area headings over one or two
- * paths each are gone; the areas are one tap away in Subjects below).
- */
 function featuredPaths(): LearningPath[] {
-  return FEATURED_PATHS.filter((slug) => slug !== FIND_WORK)
-    .map((slug) => pathBySlug(slug))
-    .filter((p): p is LearningPath => Boolean(p));
+  return HOME_PATHS.map((slug) => pathBySlug(slug)).filter((p): p is LearningPath => Boolean(p));
 }
 
 // What Open Mirror does with people directly (the owner's list, Nov 28 2026,
@@ -36,8 +30,7 @@ function featuredPaths(): LearningPath[] {
 const WORK_WITH = [
   "help you build a website or digital product",
   "teach you to build your own",
-  "help you learn practical technology and development skills",
-  "take on a personal, family or independent business project when it's a good fit",
+  "help you learn practical technology skills",
 ];
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
@@ -62,16 +55,16 @@ export default function OpenMirrorHub() {
   const rest = sites.filter((p) => p !== lead);
   const developing = inDevelopmentProducts();
   const paths = featuredPaths();
-  const findWork = pathBySlug(FIND_WORK);
-
+  
   return (
     <main className="om-home">
       <div className="om-home-body">
         <header className="om-intro">
-          <h1 className="om-intro-title">Open Mirror</h1>
+          <h1 className="om-intro-title">{STUDIO.name}</h1>
           <p className="om-intro-line">{STUDIO.intro}</p>
           <nav className="om-jump" aria-label="On this page">
             <a href="#websites">Websites</a>
+            <a href="#in-development">In development</a>
             <a href="#learning">Learning</a>
             <a href="#work">Work with us</a>
             <a href="#about">About</a>
@@ -85,86 +78,55 @@ export default function OpenMirrorHub() {
             {lead ? <ProductCard key={lead.name} p={lead} doorKey={siteKey(lead)} lead /> : null}
             {rest.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} />)}
           </ul>
-          {developing.length > 0 && (
-            <section className="om-sec" aria-labelledby="in-development">
-              <h3 id="in-development" className="om-sec-title">In development</h3>
-              <ul className="om-items">
-                {developing.map((p) => (
-                  <li key={p.name}>
-                    <Link className="om-item" href={p.href}>
-                      <span className="om-item-icon" aria-hidden>{p.emoji}</span>
-                      <span className="om-item-body">
-                        <span className="om-item-title">{p.name}</span>
-                        <span className="om-item-line">{p.short ?? p.description}</span>
-                      </span>
-                      <span aria-hidden className="om-arrow">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </section>
+
+        {developing.length > 0 && (
+          <section id="in-development" className="om-block om-anchor" aria-labelledby="in-development-title">
+            <h2 id="in-development-title" className="om-block-title">In development</h2>
+            <ul className="om-dev-grid">
+              {developing.map((p) => (
+                <li key={p.name} className="om-dev" style={{ "--site-accent": p.accent } as React.CSSProperties}>
+                  <Link className="om-dev-link" href={p.href}>
+                    <span className="om-site-mark om-site-emoji om-dev-mark" aria-hidden>{p.emoji}</span>
+                    <span className="om-dev-body">
+                      <span className="om-dev-name">{p.name} <span className="om-site-badge" style={{ color: p.accent }}>In development</span></span>
+                      <span className="om-dev-line">{p.short ?? p.description}</span>
+                    </span>
+                    <span aria-hidden className="om-arrow">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section id="learning" className="om-block om-anchor" aria-labelledby="learning-title">
           <h2 id="learning-title" className="om-block-title">Learning</h2>
-          <p className="om-block-sub">
-            Step-by-step paths that link to courses, books and videos on other sites, and help to <a href="#find-work">find work</a>.
-          </p>
+          <p className="om-block-sub">What would you like to learn? Step-by-step paths link to courses, books and videos on other sites.</p>
 
           <AskOpenMirror />
 
           <ContinueLearning where="home" />
 
           <section className="om-sec" aria-labelledby="home-paths">
-            <div className="om-sec-head">
-              <h3 id="home-paths" className="om-sec-title">Learning paths</h3>
-              <Link href="/learn/paths" className="om-sec-more">All {PATHS.length} paths</Link>
-            </div>
-            <ul className="om-items">
+            <h3 id="home-paths" className="om-sec-title">Popular paths</h3>
+            <ul className="om-items om-path-grid">
               {paths.map((p) => <CourseRow key={p.slug} p={p} />)}
             </ul>
           </section>
 
-          <section className="om-sec om-anchor" id="find-work" aria-labelledby="find-work-title">
-            <h3 id="find-work-title" className="om-sec-title">Find work</h3>
-            <ul className="om-items">
-              {findWork && <CourseRow p={findWork} />}
-              <li>
-                <Link className="om-item" href="/learn/work">
-                  <span className="om-item-icon" aria-hidden>🛠️</span>
-                  <span className="om-item-body">
-                    <span className="om-item-title">Work that lasts</span>
-                    <span className="om-item-line">Jobs that meet needs like food, shelter, health and repair, with official pay and training.</span>
-                  </span>
-                  <span aria-hidden className="om-arrow">→</span>
-                </Link>
-              </li>
-            </ul>
-          </section>
-
-          <section className="om-sec" aria-labelledby="home-subjects">
-            <div className="om-sec-head">
-              <h3 id="home-subjects" className="om-sec-title">Subjects</h3>
-              <Link href="/learn#subjects" className="om-sec-more">All {subjectCount()} subjects</Link>
-            </div>
-            <ul className="om-area-grid">
-              {AREAS.map((a) => (
-                <li key={a.slug}>
-                  <Link className="om-area" href={`/learn/area/${a.slug}`}>
-                    <span className="om-item-icon" aria-hidden>{a.icon}</span>
-                    <span className="om-area-name">{a.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <p className="om-learn-links">
+            <Link href="/learn/paths">All {PATHS.length} paths</Link>
+            <Link href="/learn#subjects">All {subjectCount()} subjects</Link>
+            <Link href="/learn/work">Find work</Link>
+            <Link href="/learn">Learning home</Link>
+          </p>
         </section>
 
         <div className="om-close">
           <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
-            <h2 id="work-title" className="om-block-title">Work with Open Mirror</h2>
-            <p className="om-block-text">Open Mirror can:</p>
+            <h2 id="work-title" className="om-block-title">Work with us</h2>
+            <p className="om-block-text">Open Mirror LLC can:</p>
             <ul className="om-work-list">
               {WORK_WITH.map((line) => <li key={line}>{line}</li>)}
             </ul>
@@ -177,7 +139,8 @@ export default function OpenMirrorHub() {
             <h2 id="about-title" className="om-block-title">About</h2>
             <p className="om-block-text">
               Open Mirror LLC is a Christian-owned company.
-              {lead ? ` ${lead.name} came first and remains its own faith-based project.` : null}
+              {lead ? ` ${lead.name} came first and remains independent in its faith-based mission.` : null}
+              {" "}Jesus Christ comes first for the owner, and our products welcome everyone.
             </p>
             <p className="om-about-links">
               <Link href="/about-open-mirror">More about Open Mirror</Link>

@@ -894,7 +894,8 @@ test("the homepage introduction is the name and one plain line, with no mission 
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   assert.doesNotMatch(page, /missionShort|STUDIO\.purpose|om-hero/);
   assert.match(page, /description: STUDIO\.welcome/, "the search description comes from the registry");
-  assert.match(page, /<h1 className="om-intro-title">Open Mirror<\/h1>\s*<p className="om-intro-line">\{STUDIO\.intro\}<\/p>/);
+  assert.match(page, /<h1 className="om-intro-title">\{STUDIO\.name\}<\/h1>\s*<p className="om-intro-line">\{STUDIO\.intro\}<\/p>/);
+  assert.equal(STUDIO.name, "Open Mirror LLC");
   assert.equal(STUDIO.intro, "An independent studio in St. Louis, Missouri.");
   assert.equal((page.match(/<h1[\s>]/g) ?? []).length, 1, "one h1");
   assert.ok(STUDIO.welcome.length <= 160, "a search description, not a block");
@@ -924,8 +925,8 @@ test("the homepage: introduction, websites, Learning, Work with Open Mirror, Abo
   const ask = readFileSync(join(repoRoot, "src/components/AskOpenMirror.tsx"), "utf8");
   const css = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
   const at = (re: RegExp) => { const i = page.search(re); assert.ok(i >= 0, `missing ${re}`); return i; };
-  const order = [at(/className="om-intro"/), at(/id="websites"/), at(/<ProductCard /), at(/id="learning"/), at(/<AskOpenMirror \/>/), at(/id="home-paths"/), at(/id="find-work"/), at(/id="home-subjects"/), at(/id="work"/), at(/id="about"/)];
-  assert.deepEqual([...order].sort((a, b) => a - b), order, "intro, websites, Learning (search, paths, Find work, subjects), work, About");
+  const order = [at(/className="om-intro"/), at(/id="websites"/), at(/<ProductCard /), at(/id="learning"/), at(/<AskOpenMirror \/>/), at(/id="home-paths"/), at(/href="\/learn\/work"/), at(/id="work"/), at(/id="about"/)];
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "intro, websites, Learning (search, popular paths, links), work, About");
   // The section links under the name land on real sections.
   for (const id of ["websites", "learning", "work", "about"]) {
     assert.match(page, new RegExp(`<a href="#${id}">`), `the introduction links to #${id}`);
@@ -955,7 +956,7 @@ test("the homepage: introduction, websites, Learning, Work with Open Mirror, Abo
 test("Work with Open Mirror is understated: four plain lines and the email", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const list = page.slice(page.indexOf("const WORK_WITH"), page.indexOf("const WORK_MAILTO"));
-  for (const line of ["help you build a website or digital product", "teach you to build your own", "help you learn practical technology and development skills", "take on a personal, family or independent business project when it's a good fit"]) {
+  for (const line of ["help you build a website or digital product", "teach you to build your own", "help you learn practical technology skills"]) {
     assert.ok(list.includes(`"${line}"`), line);
   }
   assert.match(page, /const WORK_MAILTO = `mailto:\$\{SERVICE_EMAIL\}\?subject=\$\{encodeURIComponent\("Working with Open Mirror"\)\}`/);
@@ -1184,22 +1185,20 @@ test("registry copy carries no unproven claims, and no AI positioning outside St
 test("homepage Learning: featured paths with real step counts, Find work, and the full catalog", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const row = visibleSource("src/components/learning/CourseRow.tsx");
-  assert.match(page, /FEATURED_PATHS\.filter\(\(slug\) => slug !== FIND_WORK\)/, "the featured paths come from the catalog's own list");
+  assert.match(page, /const HOME_PATHS = \["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", FIND_WORK\]/, "a compact selection of popular paths");
   assert.match(page, /All \{PATHS\.length\} paths/);
   assert.match(page, /All \{subjectCount\(\)\} subjects/);
   assert.match(page, /href="\/learn\/paths"/);
   assert.match(page, /href="\/learn#subjects"/);
-  assert.match(page, /href=\{`\/learn\/area\/\$\{a\.slug\}`\}/, "every area opens its own page");
-  assert.match(page, /href="\/learn\/work"[\s\S]*?Work that lasts/, "Work that lasts stays on the homepage");
+  assert.match(page, /href="\/learn\/work">Find work</, "Find work stays on the homepage");
   assert.match(page, /const FIND_WORK = "find-work"/);
-  assert.match(page, /href="#find-work"/, "the Learning line points straight to Find work");
   assert.doesNotMatch(page, /All 18|102 subjects|18 paths|nine areas/i, "no totals typed in by hand");
   assert.match(row, /\{p\.steps\.length\} steps/, "the real step count");
   assert.match(row, /levelSpan\(p\)/, "the level range comes from the path's own steps");
   assert.doesNotMatch(row, /p\.line|p\.about|Start path/, "the title says what it is; no extra sentence or label");
   assert.match(row, /href=\{`\/learn\/paths\/\$\{p\.slug\}`\}/, "the row opens the path itself");
   // The owner's examples are all featured, in that order.
-  const examples = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business"];
+  const examples = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business"]; // the catalog's own list keeps them all
   assert.deepEqual(FEATURED_PATHS.filter((s) => examples.includes(s)), examples);
 });
 
