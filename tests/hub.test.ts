@@ -323,11 +323,11 @@ test("About is the plain business page in the owner's structure", () => {
   // Nov 28 2026, late (owner): said once and plainly, with the location; the
   // "Everyone is welcome here" and "You don't have to share our faith" lines,
   // the pitch sentence and the slogan opener are retired.
-  assert.match(STUDIO.purpose[0], /^Open Mirror LLC is a Christian-owned company in St\. Louis, Missouri, building websites, applications, games and digital products\./);
-  assert.match(STUDIO.purpose[1], /^Jesus Christ comes first, and people come before technology\./, "the owner's Nov 25 purpose: Jesus first, people before technology");
+  assert.match(STUDIO.purpose[0], /^Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ\. We welcome everyone/);
+  assert.match(STUDIO.purpose[2], /^Jesus Christ comes first, and people come before technology\./, "the owner's Nov 25 purpose: Jesus first, people before technology");
   assert.match(STUDIO.purpose[1], /Some projects are established; others are still being tested or developed\.$/);
-  assert.equal(STUDIO.purpose[2], "We are always happy to talk about Jesus with anyone who wants to know more.");
-  assert.equal(STUDIO.purpose[3], "We start from a blank canvas and make it a little better every day.", "the owner's blank-canvas line, without its slogan opener");
+  assert.equal(STUDIO.purpose[3], "We are always happy to talk about Jesus with anyone who wants to know more.");
+  assert.equal(STUDIO.purpose[4], "We start from a blank canvas and make it a little better every day.", "the owner's blank-canvas line, without its slogan opener");
   assert.match(about, /Betas and experiments/, "experiments are named as such on About");
   // Footer landing sections (family standard, 2026-08-02): Contact and
   // Disclaimer live ON About — no services pitch, no availability line.
@@ -701,7 +701,7 @@ test("Contact is the simple email-me page", () => {
   const services = readFileSync(join(repoRoot, "src/lib/services.ts"), "utf8");
   const contact = readFileSync(join(repoRoot, "src/app/contact/page.tsx"), "utf8");
   assert.match(services, /Contact Open Mirror/, "the plain headline");
-  assert.match(services, /Questions or corrections about one of the sites\? Email me\./, "the one-line message");
+  assert.match(services, /Questions or corrections about one of the sites, or a personal, family, creative or independent business project/, "the one-line message");
   assert.match(services, /EMAIL_BUTTON = "Email me"/, "the plain button label");
   // Retired 2026-07-20 (owner: too much, too personal-salesy). Never restore.
   const retired = [
@@ -953,7 +953,7 @@ test("the homepage: introduction, websites, Learning, Work with Open Mirror, Abo
 // Nov 28 2026, late (owner): people who want to work with Open Mirror should
 // find what it does, understated: no prices, funnels or promises beyond the
 // work shown, and the existing reach-out-and-discuss email.
-test("Work with Open Mirror is understated: four plain lines and the email", () => {
+test("Work with Open Mirror is understated: three plain lines and the email", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const list = page.slice(page.indexOf("const WORK_WITH"), page.indexOf("const WORK_MAILTO"));
   for (const line of ["help you build a website or digital product", "teach you to build your own", "help you learn practical technology skills"]) {
@@ -975,7 +975,7 @@ test("Work with Open Mirror is understated: four plain lines and the email", () 
 test("Christian ownership is said plainly in About content, once, and never as a tagline", () => {
   const page = visibleSource("src/app/page.tsx");
   const about = visibleSource("src/app/about-open-mirror/page.tsx");
-  assert.match(page.slice(page.indexOf('id="about"')), /Open Mirror LLC is a Christian-owned company\./);
+  assert.match(page.slice(page.indexOf('id="about"')), /Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ\. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith\./);
   assert.equal((page.match(/Christian-owned/g) ?? []).length, 1, "once on the homepage");
   assert.ok(page.indexOf("Christian-owned") > page.indexOf('id="websites"'), "after the websites, not as a headline");
   assert.match(STUDIO.purpose[0], /^Open Mirror LLC is a Christian-owned company/);
@@ -998,7 +998,7 @@ test("homepage copy follows the editorial standards: no slogans, pitches or rhet
   const banned = [
     /We make things/i, /help people make things/i, /What would you create/i, /Everyone is welcome/i,
     /Let us help you/i, /What are you doing\?/i, /What do you want to do\?/i, /Explore the apps/i, /\bThe apps\b/,
-    /\bjourney\b/i, /\bempower/i, /\bunlock\b/i, /seamless/i, /cutting-edge/i, /world-class/i, /\bpassionate\b/i,
+    /\bjourney\b(?! began)/i, /\bempower/i, /\bunlock\b/i, /seamless/i, /cutting-edge/i, /world-class/i, /\bpassionate\b/i,
     /\binnovati/i, /bring (your|their) ideas? to life/i, /\bdreams? (big|come true)/i,
     /Here are a few things you can do/i, /Each site has its own name and purpose/i, /Want a person to help\?/i,
   ];

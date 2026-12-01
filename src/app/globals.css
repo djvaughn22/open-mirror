@@ -2580,3 +2580,7 @@ html[data-om-theme="light"] .om-learn-links a { color: #0369a1; }
 @media (min-width: 800px) { .om-close { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .om-work-list, .om-about-links { font-size: 16.5px; }
 .om-work-list { line-height: 1.55; }
+
+/* Work with us and About headings sit on the same line (Nov 30 2026): the
+   later "+ .om-block" spacing no longer applies inside the two-column close. */
+.om-close > .om-block, .om-close > .om-block + .om-block { margin: 0; padding: 0; border: 0; }

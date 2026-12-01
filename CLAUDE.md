@@ -272,3 +272,11 @@ and change `src/lib/sports/team.ts` to cover a real team.
 **Tests:** `tests/sportsDesk.test.ts` locks the arithmetic and the
 hallucination boundary (including the spec's own case: "186 rushing yards"
 must never become "186 rushing yards on 24 carries").
+
+## Company principles (owner, Nov 30 2026, permanent)
+
+- Jesus Christ comes first. Open Mirror LLC is Christian-owned. Everyone is welcome, regardless of their beliefs.
+- Welcome ideas, projects and business opportunities that support or do not contradict our Christian faith; products need not be explicitly Christian.
+- Never knowingly create or promote content that contradicts Scripture, mocks Jesus Christ or promotes blasphemy.
+- Express faith naturally: no repetitive religious branding, defensive language or corporate filler.
+- The full company position lives on openmirrorllc.com (About, Work with us, contact). Do not paste it onto product sites: each page says what the product does first and names Open Mirror LLC quietly and accurately.

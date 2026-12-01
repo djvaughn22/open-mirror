@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const PROJECTS_INTRO = "Each name links to the project's own website, or to an overview while it is in development.";
 
 const WORK_WITH = [
-  "Questions, corrections, or notes about one of the sites? Send an email.",
+  "Questions, corrections, or a project or business idea you would like to talk about? Send an email.",
 ];
 
 const heading2 = "text-2xl font-black tracking-tight";

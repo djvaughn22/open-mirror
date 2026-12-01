@@ -134,3 +134,5 @@ retired lines go (editorial standards, 2026-11-28). On the hub,
 ```bash
 grep -rniE "we make things|help people make things|everyone is welcome|what would you create|let us help you|explore the apps|journey|empower|unlock|seamless|cutting-edge|world-class|passionate|innovat|bring (your|their) ideas? to life|you'll be able to" app src --include=*.tsx --include=*.ts --include=*.html
 ```
+
+**Company principles (owner, Nov 30 2026; amends "said once" above).** The hub's homepage About section, About page and Work with us / contact pages carry the full position: "Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith. CrossHeartPray is where our journey began." Projects welcome: personal, family, creative, independent business. Content never contradicts Scripture, mocks Jesus Christ or promotes blasphemy. Product sites do not repeat it.

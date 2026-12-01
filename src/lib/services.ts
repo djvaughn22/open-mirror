@@ -23,7 +23,7 @@ export const META_DESCRIPTION =
 
 /** The whole message. One line. */
 export const BODY_LINE =
-  "Questions or corrections about one of the sites? Email me.";
+  "Questions or corrections about one of the sites, or a personal, family, creative or independent business project you would like to talk about? Email me.";
 
 export const EMAIL_BUTTON = "Email me";
 
@@ -62,7 +62,7 @@ const AVAILABILITY_LINES: Record<ConsultingAvailability, string> = {
   "not-accepting":
     "Open Mirror is not taking outside projects right now, but you can still email.",
   "notes-welcome":
-    "Notes are welcome too: what helped, what didn't work, and what was confusing.",
+    "We welcome ideas and projects that support or are consistent with our Christian faith. Notes are welcome too: what helped, what didn't work, and what was confusing.",
 };
 
 export const AVAILABILITY_LINE = AVAILABILITY_LINES[AVAILABILITY];

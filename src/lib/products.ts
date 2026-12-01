@@ -183,8 +183,9 @@ export const STUDIO = {
    * share my beliefs. We do not need to repeatedly announce that.").
    */
   purpose: [
-    "Open Mirror LLC is a Christian-owned company in St. Louis, Missouri, building websites, applications, games and digital products. Each project has its own name, audience, and purpose.",
-    "Jesus Christ comes first, and people come before technology. That shapes what we build, how we treat people, how we protect what they share with us, and how we earn and give. Some projects are established; others are still being tested or developed.",
+    "Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith.",
+    "CrossHeartPray is where our journey began. Since then we have built websites, applications, games and learning resources in St. Louis, Missouri. Each project has its own name, audience and purpose. Some projects are established; others are still being tested or developed.",
+    "Jesus Christ comes first, and people come before technology. We welcome personal, family, creative and independent business projects. A project does not need to be explicitly Christian. We do not knowingly create or promote content that contradicts Scripture, mocks Jesus Christ or promotes blasphemy.",
     "We are always happy to talk about Jesus with anyone who wants to know more.",
     // The owner's blank-canvas line (decision 18, Nov 22; "preserve the living
     // blank canvas concept", Nov 25), without its slogan opener.

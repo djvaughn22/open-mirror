@@ -32,6 +32,7 @@ const WORK_WITH = [
   "teach you to build your own",
   "help you learn practical technology skills",
 ];
+const WORK_WELCOME = "We welcome personal, family, creative and independent business projects.";
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
 // The homepage (owner direction, Nov 28 2026, late; replaces the hero-first
@@ -130,6 +131,7 @@ export default function OpenMirrorHub() {
             <ul className="om-work-list">
               {WORK_WITH.map((line) => <li key={line}>{line}</li>)}
             </ul>
+            <p className="om-block-text">{WORK_WELCOME}</p>
             <p className="om-block-text">
               Email <a href={WORK_MAILTO}>{SERVICE_EMAIL}</a> to talk it over.
             </p>
@@ -138,10 +140,9 @@ export default function OpenMirrorHub() {
           <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
             <h2 id="about-title" className="om-block-title">About</h2>
             <p className="om-block-text">
-              Open Mirror LLC is a Christian-owned company.
-              {lead ? ` ${lead.name} came first and remains independent in its faith-based mission.` : null}
-              {" "}Jesus Christ comes first for the owner, and our products welcome everyone.
+              Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith.
             </p>
+            <p className="om-block-text">{lead ? `${lead.name} is where our journey began.` : null}</p>
             <p className="om-about-links">
               <Link href="/about-open-mirror">More about Open Mirror</Link>
               <a href={CONTACT_MAILTO}>Contact</a>
