@@ -372,7 +372,7 @@ export const products: Product[] = [
     emoji: "🗂️",
     description:
       "Keep your records. Find what matters. Organize and export your own messages, conversations and documents.",
-    short: "Organize and export your own messages and documents. In development.",
+    short: "Organize and export your own messages and documents.",
     aboutLine:
       "Keep your records. Find what matters. Organize and export your own messages, conversations and documents. In development; not available yet.",
     aboutAction: "Read the overview",
