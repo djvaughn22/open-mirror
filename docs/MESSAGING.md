@@ -32,7 +32,7 @@ In practice:
 - Prefer removing a line to rewriting it.
 
 **Faith and ownership.** Jesus comes first for the owner. Open Mirror is
-Christian-owned, and that is not hidden or apologized for. Faith is not a
+founded on faith in Jesus Christ and open to everyone, and that is not hidden or apologized for. Faith is not a
 marketing strategy, a sales funnel or a corporate disclaimer. It shows in the
 products, the decisions and the conduct, and it is said plainly in About
 content on openmirrorllc.com, once. It is never a tagline, and the sites don't
@@ -132,7 +132,7 @@ retired lines go (editorial standards, 2026-11-28). On the hub,
 `tests/hub.test.ts` enforces the same list for the homepage.
 
 ```bash
-grep -rniE "we make things|help people make things|everyone is welcome|what would you create|let us help you|explore the apps|journey|empower|unlock|seamless|cutting-edge|world-class|passionate|innovat|bring (your|their) ideas? to life|you'll be able to" app src --include=*.tsx --include=*.ts --include=*.html
+grep -rniE "we make things|help people make things|everyone is welcome|what would you create|let us help you|explore the apps|journey|empower|unlock|seamless|cutting-edge|world-class|passionate|innovat|you'll be able to" app src --include=*.tsx --include=*.ts --include=*.html
 ```
 
-**Company principles (owner, Nov 30 2026; amends "said once" above).** The hub's homepage About section, About page and Work with us / contact pages carry the full position: "Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith. CrossHeartPray is where our journey began." Projects welcome: personal, family, creative, independent business. Content never contradicts Scripture, mocks Jesus Christ or promotes blasphemy. Product sites do not repeat it.
+**Company messaging standard (owner, Nov 30 2026 final; supersedes everything above that conflicts).** The hub's About text is the owner's exact wording ("Open Mirror LLC is an independent company in St. Louis, Missouri, founded on faith in Jesus Christ and open to everyone. ... You do not have to share our faith to use our products or work with us. Everyone is welcome."). The "Everyone is welcome" retirement above is reversed. No eligibility tests: never "Christian-owned" as a qualifier, never "ideas that support or are consistent with our Christian faith", never a Scripture/blasphemy screen on users or their ideas. We keep discretion over what we ourselves create, publish, endorse or accept as commissioned work. Product sites say what they do; they do not repeat the company position.

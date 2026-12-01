@@ -23,10 +23,10 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   the owner's websites, applications, games, educational resources,
   ministries and developing businesses; the products establish the identity.
   The hub's one line: "An independent studio in St. Louis, Missouri." Jesus
-  comes first; Open Mirror is Christian-owned, said plainly in About content
-  on the hub, once, never as a tagline, slogan or disclaimer, and never on
-  product sites. "Everyone is welcome here" is retired. CrossHeartPray and
-  TheDJCares are the openly Christian products.
+  comes first, said plainly and as a welcome in the About content on the hub
+  (the owner's exact text, Nov 30 2026 final), never as a tagline or an
+  eligibility test. CrossHeartPray and TheDJCares are the openly Christian
+  products. See "Company messaging standard" below.
 - **Messaging independence (owner, 2026-11-24; wins over any older bullet
   below that disagrees):** Open Mirror is an independent studio that makes
   things, and each site stands on its own, in its own voice. Preparedness
@@ -124,11 +124,11 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
   want to do", "Search"), the featured paths as one compact list (title,
   step count, `levelSpan`), Find work, and the subject areas; (4) "Work with
   Open Mirror": four plain lines and the email, no prices; (5) "About": the
-  Christian ownership, said once. Copy follows the editorial standards
+  the owner's About text. Copy follows the editorial standards
   above; `tests/hub.test.ts` locks the structure and the retired phrases.
 - **Homepage (owner, Nov 28 2026 evening; superseded by the note above):** in this order: (1) the Nov 26 hero restored exactly as `f2d0791`
   shipped it ("Open Mirror LLC / We make things. We help people make things. /
-  A Christian-owned company. Everyone is welcome here. / Explore the apps");
+  (superseded line) / Explore the apps");
   (2) "The apps" as the main showcase, all nine sites in the four
   `HOME_SECTIONS` groups, each card with its `short` line, two or three
   `features` shown open (real pages, opened live before adding; locked in
@@ -187,7 +187,7 @@ Vercel). DJ (djvaughn22) owns everything. Baseline tag: `mvp-1`.
 
 ## Partnership (`/partnership`, owner brief 2026-10-08)
 
-A quiet invitation for Christian investors and experienced operators. One
+A quiet invitation for investors and experienced operators. One
 entry point only: the Partnership section on About. Never in the nav, the
 homepage, /contact, or a satellite. `noindex` on purpose.
 
@@ -273,10 +273,12 @@ and change `src/lib/sports/team.ts` to cover a real team.
 hallucination boundary (including the spec's own case: "186 rushing yards"
 must never become "186 rushing yards on 24 carries").
 
-## Company principles (owner, Nov 30 2026, permanent)
+## Company messaging standard (owner, Nov 30 2026, final and PERMANENT)
 
-- Jesus Christ comes first. Open Mirror LLC is Christian-owned. Everyone is welcome, regardless of their beliefs.
-- Welcome ideas, projects and business opportunities that support or do not contradict our Christian faith; products need not be explicitly Christian.
-- Never knowingly create or promote content that contradicts Scripture, mocks Jesus Christ or promotes blasphemy.
-- Express faith naturally: no repetitive religious branding, defensive language or corporate filler.
-- The full company position lives on openmirrorllc.com (About, Work with us, contact). Do not paste it onto product sites: each page says what the product does first and names Open Mirror LLC quietly and accurately.
+- Open Mirror LLC is founded on faith in Jesus Christ. Everyone is welcome, especially people who have never heard of Jesus, who have questions, who doubt or who believe differently.
+- Our faith guides how we live, create and serve. It is never a qualification for using our products or working with us. No eligibility tests, no defensive, judgmental or exclusionary religious wording, no lists of what we oppose.
+- We keep discretion over what we ourselves create, publish, endorse or accept as commissioned work. Say that plainly when it matters; never as a screen on users or their ideas.
+- Christian identity shows in actions, generosity, honesty, integrity and how people are treated, not in repeated declarations.
+- CrossHeartPray and TheDJCares stay explicitly Christian ministries with Scripture integrity protected. Every other product explains what it does in simple, natural language. No company philosophy forced into products, no sermons on general-purpose pages.
+- Keep legitimate safety, privacy, legal and employer-independence disclaimers.
+- Never reintroduce: "Christian-owned" as a qualifier; "ideas that support or are consistent with our Christian faith"; "never contradict Scripture / mock Jesus / blasphemy" as a test for users or their ideas. Full standard: docs/strategy/COMPANY-PRINCIPLES.md on the owner's computer.

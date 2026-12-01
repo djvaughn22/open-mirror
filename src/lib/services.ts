@@ -62,7 +62,7 @@ const AVAILABILITY_LINES: Record<ConsultingAvailability, string> = {
   "not-accepting":
     "Open Mirror is not taking outside projects right now, but you can still email.",
   "notes-welcome":
-    "We welcome ideas and projects that support or are consistent with our Christian faith. Notes are welcome too: what helped, what didn't work, and what was confusing.",
+    "Everyone is welcome to write, and you do not have to share our faith. Notes are welcome too: what helped, what didn't work, and what was confusing.",
 };
 
 export const AVAILABILITY_LINE = AVAILABILITY_LINES[AVAILABILITY];

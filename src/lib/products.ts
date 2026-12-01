@@ -177,18 +177,16 @@ export const STUDIO = {
    * The About page's opening, in the owner's direction (2026-10-08, second
    * pass): plain, warm, direct. About only — never a homepage block, never on
    * a satellite site. PleaseBeReady is deliberately not named here.
-   * Nov 28 2026, late (owner): Christian-owned is said here, once, plainly;
-   * "Everyone is welcome here", "You don't have to share our faith" and the
-   * pitch and slogan sentences are gone ("Customers and users do not need to
-   * share my beliefs. We do not need to repeatedly announce that.").
+   * Nov 30 2026, final (owner): this is the owner's exact About text. Faith
+   * is said plainly and as welcome, never as an eligibility test. See
+   * docs/strategy/COMPANY-PRINCIPLES.md ("Permanent messaging standard").
    */
   purpose: [
-    "Open Mirror LLC is a Christian-owned company founded on faith in Jesus Christ. We welcome everyone and enjoy working together on ideas that support or are consistent with our Christian faith.",
-    "CrossHeartPray is where our journey began. Since then we have built websites, applications, games and learning resources in St. Louis, Missouri. Each project has its own name, audience and purpose. Some projects are established; others are still being tested or developed.",
-    "Jesus Christ comes first, and people come before technology. We welcome personal, family, creative and independent business projects. A project does not need to be explicitly Christian. We do not knowingly create or promote content that contradicts Scripture, mocks Jesus Christ or promotes blasphemy.",
-    "We are always happy to talk about Jesus with anyone who wants to know more.",
-    // The owner's blank-canvas line (decision 18, Nov 22; "preserve the living
-    // blank canvas concept", Nov 25), without its slogan opener.
+    "Open Mirror LLC is an independent company in St. Louis, Missouri, founded on faith in Jesus Christ and open to everyone.",
+    "CrossHeartPray is where our journey began. Since then, we have built websites, applications, games and learning resources. Each has its own name, audience and purpose.",
+    "We enjoy creating things, exploring ideas, learning together and helping people bring their ideas to life.",
+    "Jesus Christ comes first in our lives. You do not have to share our faith to use our products or work with us. Everyone is welcome.",
+    "If you ever want to talk about Jesus, we would love to.",
     "We start from a blank canvas and make it a little better every day.",
   ],
   missionShort:
