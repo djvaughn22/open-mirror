@@ -327,8 +327,9 @@ test("About is the plain business page in the owner's structure", () => {
   assert.equal(STUDIO.purpose[0], "Open Mirror LLC is an independent company in St. Louis, Missouri, founded on faith in Jesus Christ and open to everyone.");
   assert.match(STUDIO.purpose[1], /^CrossHeartPray is where our journey began\. Since then, we have built websites, applications, games and learning resources\./);
   assert.equal(STUDIO.purpose[3], "Jesus Christ comes first in our lives. You do not have to share our faith to use our products or work with us. Everyone is welcome.");
-  assert.equal(STUDIO.purpose[4], "If you ever want to talk about Jesus, we would love to.");
-  assert.equal(STUDIO.purpose[5], "We start from a blank canvas and make it a little better every day.");
+  assert.equal(STUDIO.purpose[4], "Everyone is welcome here. We want to create a place where people can learn, explore, create and enjoy life without being drawn away from Jesus Christ or the goodness of God. You do not have to share our faith. Come as you are.");
+  assert.equal(STUDIO.purpose[5], "If you ever want to talk about Jesus, we would love to.");
+  assert.equal(STUDIO.purpose[6], "We start from a blank canvas and make it a little better every day.");
 });
 
 test("About derives every project from the registry", () => {

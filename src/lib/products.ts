@@ -186,6 +186,7 @@ export const STUDIO = {
     "CrossHeartPray is where our journey began. Since then, we have built websites, applications, games and learning resources. Each has its own name, audience and purpose.",
     "We enjoy creating things, exploring ideas, learning together and helping people bring their ideas to life.",
     "Jesus Christ comes first in our lives. You do not have to share our faith to use our products or work with us. Everyone is welcome.",
+    "Everyone is welcome here. We want to create a place where people can learn, explore, create and enjoy life without being drawn away from Jesus Christ or the goodness of God. You do not have to share our faith. Come as you are.",
     "If you ever want to talk about Jesus, we would love to.",
     "We start from a blank canvas and make it a little better every day.",
   ],
