@@ -958,8 +958,12 @@ test("Work with Open Mirror is understated: three plain lines and the email", ()
 test("About is simple: Christian-owned, everyone welcome, no belief qualifications or invitations", () => {
   const page = visibleSource("src/app/page.tsx");
   const about = visibleSource("src/app/about-open-mirror/page.tsx");
-  assert.match(page.slice(page.indexOf('id="about"')), /independent, Christian-owned company\. Everyone is welcome\./);
-  assert.ok(page.indexOf("Christian-owned") > page.indexOf('id="websites"'), "after the websites, not as a headline");
+  // Dec 2 2026 (owner): the homepage About says what the company does; the
+  // Christian ownership and the CrossHeartPray origin are on the About page.
+  assert.match(page.slice(page.indexOf('id="about"')), /independent company that builds websites, develops digital products and helps people bring their ideas to life\./);
+  assert.doesNotMatch(page, /Christian-owned/, "said on the About page, not the homepage");
+  assert.equal(STUDIO.purpose[0], "Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.");
+  assert.match(STUDIO.purpose[1], /^CrossHeartPray is where our journey began\./);
   const banned = /share our faith|talk about Jesus|Come as you are|drawn away|consistent with our Christian faith|contradicts? Scripture|blasphem|St\. Louis, Missouri/i;
   const everything = [STUDIO.purpose.join(" "), STUDIO.intro, STUDIO.welcome, STUDIO.mission, page, visibleSource("src/lib/services.ts")].join("\n");
   assert.doesNotMatch(everything, banned);

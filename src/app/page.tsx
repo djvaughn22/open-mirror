@@ -32,7 +32,7 @@ const WORK_WITH = [
   "teach you to build your own",
   "help you learn practical technology skills",
 ];
-const WORK_WELCOME = "We welcome personal, family, creative and independent business projects.";
+const WORK_WELCOME = "We work with individuals, families, creatives and businesses of all sizes.";
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
 // The homepage (owner direction, Nov 28 2026, late; replaces the hero-first
@@ -44,7 +44,8 @@ const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Worki
 //   3. Learning: the path finder, the featured paths, Find work, and the
 //      subject areas.
 //   4. Work with Open Mirror: what Open Mirror does with people, and the email.
-//   5. About: the Christian ownership, said once, plainly, and the About page.
+//   5. About: one plain line on what the company does; the Christian ownership
+//      and the CrossHeartPray origin live on the About page (owner, Dec 2 2026).
 // Copy follows the editorial standards in docs/MESSAGING.md: describe, don't
 // pitch; no slogans, rhetorical questions or explanations of what's below.
 // Classes in globals.css ("Homepage, Nov 28 2026, late").
@@ -140,9 +141,8 @@ export default function OpenMirrorHub() {
           <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
             <h2 id="about-title" className="om-block-title">About</h2>
             <p className="om-block-text">
-              Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.
+              Open Mirror LLC is an independent company that builds websites, develops digital products and helps people bring their ideas to life.
             </p>
-            <p className="om-block-text">{lead ? `${lead.name} is where our journey began.` : null}</p>
             <p className="om-about-links">
               <Link href="/about-open-mirror">More about Open Mirror</Link>
               <a href={CONTACT_MAILTO}>Contact</a>
