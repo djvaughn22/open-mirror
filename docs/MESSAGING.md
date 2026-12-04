@@ -67,7 +67,7 @@ ideas into useful websites and apps." from Nov 24.)
 | PleaseBeReady | Preparedness, emergency planning, supplies and shopping |
 | WhatAmIAI | Family history, ancestry and personal discovery |
 | Step In The Ring | Helping people turn ideas into websites and real businesses |
-| iDontCry | Sports, games, challenges and family entertainment |
+| iDontCry | Family sports and entertainment, daily Lock In habits and the Family Playbook for parent-child conversations and activities |
 | TheDJCares | Encouragement, faith and giving |
 | WatchedNotWatched | Finding and tracking movies, shows and books |
 | OpenDoku | Sudoku and puzzles |

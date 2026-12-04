@@ -263,13 +263,13 @@ export const products: Product[] = [
     emoji: "😂",
     // 2026-12-04: iDontCry leads with personal development (Lock In), then sports, games and jokes.
     description:
-      "Personal development, athletic performance, sports and family entertainment. Set goals, track daily habits and training, record personal bests, and follow local teams.",
+      "Personal development, athletic performance, sports and family entertainment. Follow local teams, play games, build daily habits and try practical challenges together.",
     short: "Daily habits, training records, sports and family games.",
     mark: "/sites/idontcry.webp",
     features: [
       { label: "Lock In", line: "Daily habits, workouts, personal records and milestones, stored on your device.", href: "https://idontcry.com/start" },
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
-      { label: "Family Arcade", line: "Football, baseball, skiing, track and more, played in the browser.", href: "https://idontcry.com/games" },
+      { label: "Family Playbook", line: "Parent-child conversation starters, practical activities and challenges to try together.", href: "https://idontcry.com/family-playbook" },
     ],
     aboutLine:
       "Personal development, athletic performance, sports and family entertainment.",
@@ -287,6 +287,7 @@ export const products: Product[] = [
     links: [
       { label: "🎯 Start here", href: "https://idontcry.com/start" },
       { label: "⚡ Lock In", href: "https://idontcry.com/athlete" },
+      { label: "Family Playbook", href: "https://idontcry.com/family-playbook" },
       { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
       { label: "🔀 CircuitSwitchGame", href: "https://idontcry.com/games/circuit" },
       { label: "🏈 Football", href: "https://idontcry.com/games/football" },
