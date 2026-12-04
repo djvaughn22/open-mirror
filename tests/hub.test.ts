@@ -582,6 +582,7 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
   iDontCry: [
     "https://idontcry.com/start",
     "https://idontcry.com/athlete",
+    "https://idontcry.com/family-playbook",
     "https://idontcry.com/sports",
     "https://idontcry.com/games/circuit",
     "https://idontcry.com/games/football",
