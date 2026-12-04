@@ -291,7 +291,7 @@ export const products: Product[] = [
       { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
       { label: "🕹️ Family Arcade", href: "https://idontcry.com/games" },
       { label: "😂 Jokes", href: "https://idontcry.com/jokes" },
-      { label: "🔀 CircuitSwitchGame", href: "https://idontcry.com/games/circuit" },
+      { label: "🔀 Circuit Switch", href: "https://idontcry.com/games/circuit" },
       { label: "🏈 Football", href: "https://idontcry.com/games/football" },
       { label: "⚾ Baseball", href: "https://idontcry.com/games/baseball" },
       { label: "🎿 Skiing", href: "https://idontcry.com/games/skiing" },
