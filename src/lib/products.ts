@@ -269,7 +269,7 @@ export const products: Product[] = [
     features: [
       { label: "Lock In", line: "Daily habits, workouts, personal records and milestones, stored on your device.", href: "https://idontcry.com/start" },
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
-      { label: "Family Playbook", line: "Parent-child conversation starters, practical activities and challenges to try together.", href: "https://idontcry.com/family-playbook" },
+      { label: "Family Playbook", line: "Parent-child conversations, family challenges and a hands-on compound growth activity.", href: "https://idontcry.com/family-playbook" },
     ],
     aboutLine:
       "Personal development, athletic performance, sports and family entertainment.",
