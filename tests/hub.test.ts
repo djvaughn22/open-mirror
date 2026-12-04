@@ -579,11 +579,14 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
   // 2026-09-30: Sports Desk (iDontCry's lead product) and Dream Shop added;
   // both returned 200 live before this lock changed.
   // 2026-12-04: Start here and Lock In lead (both 200 live after the iDontCry release).
+  // 2026-12-04 (Clubhouse R4): Family Arcade (/games) and Jokes (/jokes), both 200 live.
   iDontCry: [
     "https://idontcry.com/start",
     "https://idontcry.com/athlete",
     "https://idontcry.com/family-playbook",
     "https://idontcry.com/sports",
+    "https://idontcry.com/games",
+    "https://idontcry.com/jokes",
     "https://idontcry.com/games/circuit",
     "https://idontcry.com/games/football",
     "https://idontcry.com/games/baseball",

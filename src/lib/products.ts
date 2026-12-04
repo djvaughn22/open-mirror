@@ -263,13 +263,13 @@ export const products: Product[] = [
     emoji: "😂",
     // 2026-12-04: iDontCry leads with personal development (Lock In), then sports, games and jokes.
     description:
-      "Personal development, athletic performance, sports and family entertainment. Follow local teams, play games, build daily habits and try practical challenges together.",
+      "Personal development, athletic performance, sports and family entertainment. Follow local teams, play arcade games and clean jokes on the homepage, build daily habits, track personal records and try practical challenges together.",
     short: "Daily habits, training records, sports and family games.",
     mark: "/sites/idontcry.webp",
     features: [
-      { label: "Lock In", line: "Daily habits, workouts, personal records and milestones, stored on your device.", href: "https://idontcry.com/start" },
+      { label: "Lock In", line: "Habits, workouts, milestones and records for 100+ sport and life metrics, on your device.", href: "https://idontcry.com/start" },
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
-      { label: "Family Playbook", line: "Parent-child conversations, family challenges and a hands-on compound growth activity.", href: "https://idontcry.com/family-playbook" },
+      { label: "Family Playbook", line: "What-would-you-do situations, questions for grandparents, money math and family projects.", href: "https://idontcry.com/family-playbook" },
     ],
     aboutLine:
       "Personal development, athletic performance, sports and family entertainment.",
@@ -289,6 +289,8 @@ export const products: Product[] = [
       { label: "⚡ Lock In", href: "https://idontcry.com/athlete" },
       { label: "Family Playbook", href: "https://idontcry.com/family-playbook" },
       { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
+      { label: "🕹️ Family Arcade", href: "https://idontcry.com/games" },
+      { label: "😂 Jokes", href: "https://idontcry.com/jokes" },
       { label: "🔀 CircuitSwitchGame", href: "https://idontcry.com/games/circuit" },
       { label: "🏈 Football", href: "https://idontcry.com/games/football" },
       { label: "⚾ Baseball", href: "https://idontcry.com/games/baseball" },
