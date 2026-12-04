@@ -1067,8 +1067,10 @@ test("every website tile has a short line and two or three features on its own d
   assert.match(card, /const hasMore = !lead && extra\.length > 0/, "'more' holds only what isn't shown");
   // CrossHeartPray's tile leads, wide, with every link open.
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
-  assert.match(page, /const lead = sites\.find\(\(p\) => p\.status === "foundation"\)/);
-  assert.match(page, /<ProductCard key=\{lead\.name\} p=\{lead\} doorKey=\{siteKey\(lead\)\} lead \/>/);
+  // Dec 4 2026: the sites show in their registry groups; the Foundation leads its group.
+  assert.match(page, /const groups = homeSections\(\);/);
+  assert.match(page, /lead=\{p\.status === "foundation"\}/);
+  assert.equal(homeSections()[0].items[0].status, "foundation", "the first group opens with the Foundation");
   const css = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
   assert.match(css, /\.om-site\.is-lead \{ grid-column: 1 \/ -1;/, "the lead tile spans the row");
   assert.match(css, /@media \(min-width: 360px\) \{ \.om-site-grid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/, "two columns on phones");
@@ -1131,7 +1133,7 @@ test("the About opening is the owner's, and stays free of sales and AI language"
 // linking straight to its own site.
 test("every homepage card is the registry's own card, linking straight to its site", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
-  assert.match(page, /<ProductCard key=\{p\.name\} p=\{p\} doorKey=\{siteKey\(p\)\} \/>/, "every app uses the share-enabled card");
+  assert.match(page, /<ProductCard key=\{p\.name\} p=\{p\} doorKey=\{siteKey\(p\)\} lead=\{p\.status === "foundation"\} \/>/, "every app uses the share-enabled card");
   assert.doesNotMatch(page, /doorProducts|Where do you want to start\?/);
   for (const s of homeSections()) for (const p of s.items) assert.match(p.href, /^https:\/\//, `${p.name} links to a live site`);
 });

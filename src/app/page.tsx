@@ -50,11 +50,11 @@ const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Worki
 // pitch; no slogans, rhetorical questions or explanations of what's below.
 // Classes in globals.css ("Homepage, Nov 28 2026, late").
 export default function OpenMirrorHub() {
-  const sites = homeSections().flatMap((s) => s.items);
-  // The Foundation leads, as it always has; picked by the registry's own
-  // status, never by name.
-  const lead = sites.find((p) => p.status === "foundation");
-  const rest = sites.filter((p) => p !== lead);
+  // Dec 4 2026 (owner: "make it obvious what each brand does and which
+  // complement one another"): the sites show in their registry groups, each
+  // under a short label. The Foundation still leads its group, picked by the
+  // registry's own status, never by name.
+  const groups = homeSections();
   const developing = inDevelopmentProducts();
   const paths = featuredPaths();
   
@@ -76,10 +76,14 @@ export default function OpenMirrorHub() {
         <section id="websites" className="om-block om-anchor" aria-labelledby="websites-title">
           <h2 id="websites-title" className="om-block-title">Websites</h2>
           <DoorMeasure />
-          <ul className="om-site-grid">
-            {lead ? <ProductCard key={lead.name} p={lead} doorKey={siteKey(lead)} lead /> : null}
-            {rest.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} />)}
-          </ul>
+          {groups.map((g) => (
+            <div key={g.key} className="om-site-group">
+              <h3 id={`group-${g.key}`} className="om-group-title">{g.label}</h3>
+              <ul className="om-site-grid" aria-labelledby={`group-${g.key}`}>
+                {g.items.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} lead={p.status === "foundation"} />)}
+              </ul>
+            </div>
+          ))}
         </section>
 
         {developing.length > 0 && (
@@ -106,7 +110,10 @@ export default function OpenMirrorHub() {
           <h2 id="learning-title" className="om-block-title">Learning</h2>
           <p className="om-block-sub">What would you like to learn? Step-by-step paths link to courses, books and videos on other sites.</p>
 
-          <AskOpenMirror />
+          <details className="om-ask-fold">
+            <summary>Find a path for your situation</summary>
+            <AskOpenMirror />
+          </details>
 
           <ContinueLearning where="home" />
 

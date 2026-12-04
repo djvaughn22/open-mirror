@@ -2584,3 +2584,19 @@ html[data-om-theme="light"] .om-learn-links a { color: #0369a1; }
 /* Work with us and About headings sit on the same line (Nov 30 2026): the
    later "+ .om-block" spacing no longer applies inside the two-column close. */
 .om-close > .om-block, .om-close > .om-block + .om-block { margin: 0; padding: 0; border: 0; }
+
+/* ── Homepage site groups (Dec 4 2026) ──────────────────────────────────
+   The registry's four groups, each under a quiet label. On a wide screen the
+   Foundation tile shares its row with the other faith site. */
+.om-site-group + .om-site-group { margin-top: 26px; }
+.om-group-title { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--om-sub); }
+@media (min-width: 960px) {
+  .om-site-group .om-site.is-lead { grid-column: span 2; }
+  .om-site-group .om-site.is-lead .om-site-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.om-ask-fold { margin: 4px 0 14px; border: 1px solid var(--om-border); border-radius: 12px; padding: 0 14px; }
+.om-ask-fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.om-ask-fold[open] { padding-bottom: 14px; }
+.om-ask-fold > summary::-webkit-details-marker { display: none; }
+.om-ask-fold > summary::after { content: "▾"; margin-left: auto; color: var(--om-sub); }
+.om-ask-fold[open] > summary::after { content: "▴"; }
