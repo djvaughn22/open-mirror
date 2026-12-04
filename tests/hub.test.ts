@@ -578,7 +578,10 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
   ],
   // 2026-09-30: Sports Desk (iDontCry's lead product) and Dream Shop added;
   // both returned 200 live before this lock changed.
+  // 2026-12-04: Start here and Lock In lead (both 200 live after the iDontCry release).
   iDontCry: [
+    "https://idontcry.com/start",
+    "https://idontcry.com/athlete",
     "https://idontcry.com/sports",
     "https://idontcry.com/games/circuit",
     "https://idontcry.com/games/football",
@@ -1024,7 +1027,7 @@ const EXPECTED_SHOWCASE: Record<string, string[]> = {
   WhyHaiku: ["https://whyhaiku.com/read", "https://whyhaiku.com/write", "https://whyhaiku.com/communicate"],
   CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials"],
   TheDJCares: ["https://thedjcares.com/digital-dj", "https://thedjcares.com/#listen", "https://thedjcares.com/#watch"],
-  iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/games", "https://idontcry.com/jokes"],
+  iDontCry: ["https://idontcry.com/start", "https://idontcry.com/sports", "https://idontcry.com/games"],
   OpenDoku: ["https://opendoku.com/face-regions/", "https://opendoku.com/face-slide/", "https://opendoku.com/picture-sudoku/"],
   WatchedNotWatched: ["https://watchednotwatched.com/search", "https://watchednotwatched.com/top", "https://watchednotwatched.com/foryou"],
   PleaseBeReady: ["https://pleasebeready.com/household-plan", "https://pleasebeready.com/kits", "https://pleasebeready.com/today"],

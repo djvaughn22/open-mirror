@@ -261,18 +261,18 @@ export const products: Product[] = [
   {
     name: "iDontCry",
     emoji: "😂",
-    // 2026-11-14: iDontCry leads with sports, then games and jokes (its own new tagline).
+    // 2026-12-04: iDontCry leads with personal development (Lock In), then sports, games and jokes.
     description:
-      "Local high school scores, college and pro teams, games you can play right in the browser, and jokes worth sending.",
-    short: "Local sports scores, browser games and dad jokes.",
+      "Personal development, athletic performance, sports and family entertainment. Set goals, track daily habits and training, record personal bests, and follow local teams.",
+    short: "Daily habits, training records, sports and family games.",
     mark: "/sites/idontcry.webp",
     features: [
+      { label: "Lock In", line: "Daily habits, workouts, personal records and milestones, stored on your device.", href: "https://idontcry.com/start" },
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
       { label: "Family Arcade", line: "Football, baseball, skiing, track and more, played in the browser.", href: "https://idontcry.com/games" },
-      { label: "Jokes", line: "Family-friendly dad jokes, easy to send to somebody.", href: "https://idontcry.com/jokes" },
     ],
     aboutLine:
-      "Family entertainment: local high-school scores, dad jokes, and games.",
+      "Personal development, athletic performance, sports and family entertainment.",
     aboutAction: "Play",
     access: "Free",
     accent: "#38BDF8",
@@ -285,6 +285,8 @@ export const products: Product[] = [
     // would only rebuild the pile of prototypes the platform replaced. The
     // four sports are independent games at their own front doors.
     links: [
+      { label: "🎯 Start here", href: "https://idontcry.com/start" },
+      { label: "⚡ Lock In", href: "https://idontcry.com/athlete" },
       { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
       { label: "🔀 CircuitSwitchGame", href: "https://idontcry.com/games/circuit" },
       { label: "🏈 Football", href: "https://idontcry.com/games/football" },
