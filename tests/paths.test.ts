@@ -252,3 +252,19 @@ test("everyday phrasing lands on a useful start, and broken things aren't job se
   assert.ok(!interpret("I'm in high school and don't know what job I want").places.some((p) => p.item.id === "idc-sports"), "high school alone isn't a sports question");
   assert.ok(interpret("power went out").places.some((p) => p.item.id === "pbr"), "a power outage finds the household planning site");
 });
+
+// Dec 5 2026: each path can point to the real Open Mirror tool to practice with. Links only,
+// only to Open Mirror sites, only for paths that exist.
+test("Practice with Open Mirror links go only to Open Mirror sites and real paths", async () => {
+  const { PRACTICE, OM_HOSTS } = await import("../src/lib/learning/practice.ts");
+  for (const [slug, list] of Object.entries(PRACTICE)) {
+    assert.ok(PATHS.some((p) => p.slug === slug), `practice for unknown path ${slug}`);
+    for (const x of list) {
+      const u = new URL(x.href);
+      assert.equal(u.protocol, "https:");
+      assert.ok((OM_HOSTS as readonly string[]).includes(u.host), `${x.href}: Open Mirror sites only`);
+      assert.doesNotMatch(x.href, /[?&](tag|utm_[a-z]+|ref)=/i);
+    }
+  }
+  for (const slug of ["money-basics", "write-and-share", "build-a-website", "find-work"]) assert.ok(PRACTICE[slug]?.length, `${slug} has a practice link`);
+});

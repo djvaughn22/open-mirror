@@ -7,6 +7,7 @@ import { areaBySlug } from "../../../../lib/learning/areas";
 import { NEED_LABEL, occupationById, onetUrl } from "../../../../lib/learning/careers";
 import { CHECKED_ON } from "../../../../lib/learning/directory";
 import { LEVEL_LABEL, PATHS, pathBySlug } from "../../../../lib/learning/paths";
+import { practiceFor } from "../../../../lib/learning/practice";
 import { COST_LABEL, KIND_LABEL, LICENSE_LABEL, RESOURCES, type Resource } from "../../../../lib/learning/resources";
 import { subjectBySlug } from "../../../../lib/learning/taxonomy";
 import { STUDIO } from "../../../../lib/products";
@@ -165,6 +166,20 @@ export default async function PathPage({ params }: Props) {
           )}
           {p.business && <p className="ol-p-sm"><strong>As a small business:</strong> {p.business}</p>}
           <p className="ol-p-sm"><Link href="/learn/work">More work that lasts</Link></p>
+        </section>
+      )}
+
+      {practiceFor(p.slug).length > 0 && (
+        <section className="ol-section" aria-labelledby="practice-h">
+          <h2 id="practice-h" className="ol-h2">Practice with Open Mirror</h2>
+          <ul className="ol-step-links">
+            {practiceFor(p.slug).map((x) => (
+              <li key={x.href}>
+                <a href={x.href}>{x.label}</a>
+                <span className="ol-meta">{x.what}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
