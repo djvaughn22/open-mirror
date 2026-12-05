@@ -15,7 +15,6 @@ import { join } from "node:path";
 import test from "node:test";
 
 import {
-  bottomPinnedProducts,
   aboutFamilyProducts,
   featuredProduct,
   foundationProduct,
@@ -137,7 +136,7 @@ test("WhatAmIAI is represented honestly — free to use, still building", () => 
 // reflection tools. The hub names both, and never more than the pages do.
 test("WhatAmIAI's hub copy names the reflection tools and family history, without overclaiming", () => {
   const p = byName("WhatAmIAI");
-  for (const line of [p.description, p.aboutLine ?? ""]) {
+  for (const line of [p.description]) {
     assert.match(line, /tools/, "the reflection tools are still there");
     assert.match(line, /family history/i, "family history is named");
     assert.match(line, /likely kept/, "records are where they are likely kept, never promised");
@@ -277,10 +276,8 @@ test("only enabled, labelled, linked destinations render", () => {
   assert.deepEqual(rendered.map((d) => d.label), ["Real"], "disabled and empty destinations stay hidden");
 });
 
-test("About lists PleaseBeReady.com low-key, after every other project", () => {
-  const about = readFileSync(join(repoRoot, "src/app/about-open-mirror/page.tsx"), "utf8");
-  assert.ok(about.indexOf("pinned.map") > about.indexOf("experiments.map"), "PleaseBeReady comes after the betas");
-  assert.doesNotMatch(STUDIO.purpose.join(" "), /PleaseBeReady|prepar/i, "and stays out of the opening");
+test("PleaseBeReady stays out of the About opening", () => {
+  assert.doesNotMatch(STUDIO.purpose.join(" "), /PleaseBeReady|prepar/i);
 });
 
 test("consulting availability is one switch with calm public lines", () => {
@@ -326,23 +323,28 @@ test("About is the plain business page in the owner's structure", () => {
   // Dec 1 2026 (owner): simple About; no belief qualifications, no invitations.
   assert.equal(STUDIO.purpose[0], "Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.");
   assert.match(STUDIO.purpose[1], /^CrossHeartPray is where our journey began\./);
-  assert.equal(STUDIO.purpose[3], "We start from a blank canvas and make it a little better every day.");
+  // Dec 5 2026 (owner): three short paragraphs, normal weight, then a link to the sites.
+  assert.equal(STUDIO.purpose[2], "We start with a blank canvas and make it a little better every day.");
+  assert.equal(STUDIO.purpose.length, 3);
+  assert.match(about, /About Open Mirror LLC/);
+  assert.match(about, /Explore our websites and applications/);
+  assert.match(about, /Have an idea or a question\? Email us at/);
+  assert.doesNotMatch(about, /font-semibold leading-8/, "paragraphs are not bold");
 });
 
-test("About derives every project from the registry", () => {
+// Dec 5 2026 (owner): About says who we are; the directory is the homepage's.
+test("About does not repeat the product directory", () => {
   const about = readFileSync(join(repoRoot, "src/app/about-open-mirror/page.tsx"), "utf8");
-  assert.match(about, /foundationProduct\(\)/, "the CrossHeartPray link must come from the registry");
-  assert.match(about, /aboutFamilyProducts\(\)/, "the family list must come from the registry");
-  assert.match(about, /bottomPinnedProducts\(\)/, "pinned resources must come from the registry");
-  assert.match(about, /featuredProduct\(\)/, "the packaged product must come from the registry");
+  assert.doesNotMatch(about, /aboutFamilyProducts|bottomPinnedProducts|featuredProduct|Betas and experiments|>Also<|>Projects</);
   for (const p of products) {
     if (p.name === "CrossHeartPray") continue; // named in the owner's copy
-    assert.doesNotMatch(
-      about,
-      new RegExp(`["']${p.name}["']`),
-      `${p.name} must not be hard-coded on About`
-    );
+    assert.doesNotMatch(about, new RegExp(`["']${p.name}["']`), `${p.name} must not be hard-coded on About`);
   }
+  // The employment-independence disclaimer stays word for word.
+  assert.match(about, /independently owned and operated\. They are\s+not affiliated with, sponsored by, or endorsed by the owner&apos;s current or former employers or their affiliates,\s+and the projects and any views in them are independent\./);
+  assert.match(about, /href="\/disclaimer"/);
+  assert.match(about, /id="contact"/);
+  assert.match(about, /id="disclaimer"/);
 });
 
 // The haikus left About on 2026-10-08 (owner: "forced"); their words stay
@@ -451,9 +453,9 @@ test("no public product claims to be purchasable without a checkout", () => {
 
 test("StepInTheRing does not promise seven questions", () => {
   const sitr = byName("StepInTheRing");
-  const copy = `${sitr.description} ${sitr.aboutLine ?? ""}`;
+  const copy = `${sitr.description} ${sitr.short ?? ""}`;
   assert.doesNotMatch(copy, /seven question|7 question|fight plan/i);
-  assert.match(copy, /until it's right/i, "SITR should describe its real promise");
+  assert.match(copy, /make it yours/i, "SITR should describe its real promise");
 });
 
 // 2026-11-05 owner brief: Step In The Ring is a workspace for making things with
@@ -473,7 +475,7 @@ test("the StepInTheRing listing carries the site's own promise, and no fight", (
 });
 
 test("the StepInTheRing About line keeps the About page's rule", () => {
-  assert.doesNotMatch(byName("StepInTheRing").aboutLine ?? "", /\bAI\b|artificial intelligence|\bprompt/i,
+  assert.doesNotMatch(byName("StepInTheRing").short ?? "", /\bAI\b|artificial intelligence|\bprompt/i,
     "About never mentions AI or build tooling");
 });
 
@@ -486,7 +488,7 @@ test("the StepInTheRing links use the names those pages have on that site", () =
 
 test("the hub does not claim StepInTheRing publishes games for visitors", () => {
   const sitr = byName("StepInTheRing");
-  assert.doesNotMatch(`${sitr.description} ${sitr.aboutLine ?? ""}`, /game engine/i);
+  assert.doesNotMatch(`${sitr.description} ${sitr.short ?? ""}`, /game engine/i);
 });
 
 // ── Links ──────────────────────────────────────────────────────────────────
@@ -851,16 +853,23 @@ test("hub copy that names the rescue project says DontCloneMeTom.com", () => {
 // layout (two doors, status sections, PleaseBeReady pinned last).
 test("the homepage groups every public site once, by what a visitor comes to do", () => {
   const sections = homeSections();
+  // Dec 5 2026 (owner): six groups in priority order; iDontCry has its own.
   assert.deepEqual(sections.map((s) => s.label), [
-    "Faith and encouragement",
-    "Sports, games and entertainment",
-    "Everyday life",
-    "Create and build",
+    "Faith & Encouragement",
+    "Sports, Family & Personal Development",
+    "Create & Learn",
+    "Games & Entertainment",
+    "Home & Everyday Life",
+    "Personal History & Records",
   ]);
-  assert.deepEqual(sections[0].items.map((p) => p.name), ["CrossHeartPray", "TheDJCares"], "CrossHeartPray leads the page");
-  assert.deepEqual(sections[1].items.map((p) => p.name), ["iDontCry", "OpenDoku", "WatchedNotWatched"]);
-  assert.deepEqual(sections[2].items.map((p) => p.name), ["PleaseBeReady", "DontCloneMeTom.com", "WhatAmIAI"]);
-  assert.deepEqual(sections[3].items.map((p) => p.name), ["StepInTheRing", "WhyHaiku"]);
+  assert.deepEqual(sections.map((s) => s.items.map((p) => p.name)), [
+    ["CrossHeartPray", "TheDJCares"],
+    ["iDontCry"],
+    ["StepInTheRing", "WhyHaiku"],
+    ["OpenDoku", "WatchedNotWatched"],
+    ["PleaseBeReady", "DontCloneMeTom.com"],
+    ["WhatAmIAI", "OpenRecord"],
+  ], "CrossHeartPray leads; OpenRecord sits in its group, not a second listing");
   const shown = sections.flatMap((s) => s.items.map((p) => p.name));
   const publicNames = products.filter((p) => p.showInPortfolio !== false).map((p) => p.name);
   assert.deepEqual([...shown].sort(), [...publicNames].sort(), "every public product appears exactly once");
@@ -875,7 +884,7 @@ test("PleaseBeReady's card leads with the emergency plan, and it stays in the me
   assert.equal(pbr.description, "Make a household emergency plan for outages, storms, and water shutoffs.");
   assert.doesNotMatch(pbr.description, /store|shop|buy/i, "no store-first wording on the card");
   assert.doesNotMatch(pbr.description, /checklists for storms/i, "the old checklist-only line is gone");
-  assert.ok(homeSections().find((s) => s.key === "everyday")?.items.includes(pbr));
+  assert.ok(homeSections().find((s) => s.key === "home")?.items.includes(pbr));
   assert.ok(navProductOrder().some((p) => p.name === "PleaseBeReady"), "and in the family menu");
   assert.doesNotMatch(STUDIO.purpose.join(" "), /PleaseBeReady|prepar/i, "and out of the purpose statement");
 });
@@ -945,15 +954,13 @@ test("the homepage: introduction, websites, Learning, Work with Open Mirror, Abo
 // Nov 28 2026, late (owner): people who want to work with Open Mirror should
 // find what it does, understated: no prices, funnels or promises beyond the
 // work shown, and the existing reach-out-and-discuss email.
-test("Work with Open Mirror is understated: three plain lines and the email", () => {
+test("Work with us is one natural line and the email", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
-  const list = page.slice(page.indexOf("const WORK_WITH"), page.indexOf("const WORK_MAILTO"));
-  for (const line of ["help you build a website or digital product", "teach you to build your own", "help you learn practical technology skills"]) {
-    assert.ok(list.includes(`"${line}"`), line);
-  }
+  assert.match(page, /const WORK_LINE = "Have an idea\? We can help you build it, or help you learn to build it yourself\.";/);
   assert.match(page, /const WORK_MAILTO = `mailto:\$\{SERVICE_EMAIL\}\?subject=\$\{encodeURIComponent\("Working with Open Mirror"\)\}`/);
   const work = page.slice(page.indexOf('id="work"'), page.indexOf('id="about"'));
-  assert.doesNotMatch(work + list, /\$\d|\bprices?\b|pricing|\brates?\b|packages?|guarantee|limited|spots left|book a call|schedule|consultation|hire us|today!/i, "no prices, packages, urgency or promises");
+  assert.match(work, /Contact: <a href=\{WORK_MAILTO\}>\{SERVICE_EMAIL\}<\/a>/);
+  assert.doesNotMatch(work, /\$\d|\bprices?\b|pricing|\brates?\b|packages?|guarantee|limited|spots left|book a call|schedule|consultation|hire us|today!/i, "no prices, packages, urgency or promises");
   assert.doesNotMatch(work, /<form|<input/, "no lead form; the way in is an email");
 });
 
@@ -1009,7 +1016,7 @@ test("homepage copy follows the editorial standards: no slogans, pitches or rhet
 // AI-generated icons." Each tile shows the site's own icon (its home-screen
 // icon, copied from the live site) and the site's own accent.
 test("every homepage tile shows the site's own icon, not a stand-in", () => {
-  for (const p of homeSections().flatMap((s) => s.items)) {
+  for (const p of homeSections().flatMap((s) => s.items).filter((x) => !x.inDevelopment)) {
     assert.ok(p.mark, `${p.name} has its own mark`);
     assert.match(p.mark!, /^\/(sites\/[a-z]+\.webp|crossheartpray-icon\.svg)$/, `${p.name}: a file the hub serves`);
     assert.ok(existsSync(join(repoRoot, "public", p.mark!)), `${p.name}: ${p.mark} exists in public/`);
@@ -1043,11 +1050,11 @@ const EXPECTED_SHOWCASE: Record<string, string[]> = {
 };
 
 test("every website tile has a short line and two or three features on its own domain", () => {
-  const shown = homeSections().flatMap((s) => s.items);
+  const shown = homeSections().flatMap((s) => s.items).filter((p) => !p.inDevelopment);
   assert.equal(shown.length, 10, "all ten websites");
   assert.deepEqual(shown.map((p) => p.name).sort(), Object.keys(EXPECTED_SHOWCASE).sort());
   for (const p of shown) {
-    assert.ok(p.short && p.short.length <= 60, `${p.name}: one short line that fits a phone tile`);
+    assert.ok(p.short && p.short.length <= 75, `${p.name}: one short line that fits a phone tile`);
     const f = p.features ?? [];
     assert.ok(f.length >= 2 && f.length <= 3, `${p.name}: two or three features`);
     assert.deepEqual(f.map((x) => x.href), EXPECTED_SHOWCASE[p.name],
@@ -1137,7 +1144,10 @@ test("every homepage card is the registry's own card, linking straight to its si
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   assert.match(page, /<ProductCard key=\{p\.name\} p=\{p\} doorKey=\{siteKey\(p\)\} lead=\{p\.status === "foundation"\} \/>/, "every app uses the share-enabled card");
   assert.doesNotMatch(page, /doorProducts|Where do you want to start\?/);
-  for (const s of homeSections()) for (const p of s.items) assert.match(p.href, /^https:\/\//, `${p.name} links to a live site`);
+  for (const s of homeSections()) for (const p of s.items) {
+    if (p.inDevelopment) assert.match(p.href, /^\/[a-z]+$/, `${p.name} links to its overview on the hub`);
+    else assert.match(p.href, /^https:\/\//, `${p.name} links to a live site`);
+  }
 });
 
 test("every site card on the hub shows its real .com name, matching its own link", () => {
@@ -1150,8 +1160,6 @@ test("every site card on the hub shows its real .com name, matching its own link
     assert.equal(`${base}${dot}`.toLowerCase(), new URL(p.href).hostname.replace(/^www\./, ""),
       `${p.name}'s shown name must be its verified domain`);
   }
-  const about = readFileSync(join(repoRoot, "src/app/about-open-mirror/page.tsx"), "utf8");
-  assert.match(about, /siteName\(product\)\.dot/, "About's project names carry the .com too");
 });
 
 test("CrossHeartPray leads the homepage and sits nowhere near a conversion path", () => {

@@ -2286,6 +2286,8 @@ button.om-ask-go { align-self: flex-start; min-height: 44px; min-width: 120px; }
 .om-site-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; margin: 0; font-size: inherit; container-type: inline-size; }
 .om-site-name { font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: anywhere; color: var(--om-text); }
 .om-site-badge { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+/* Light theme: the site accents are too pale for small text on white (Dec 5 2026), so status labels use the body ink. */
+html[data-om-theme="light"] .om-site-badge { color: #475569 !important; }
 .om-site-line { font-size: 13px; line-height: 1.4; color: var(--om-sub); }
 .om-site.is-lead .om-site-link { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding-right: 30px; }
 .om-site.is-lead .om-site-mark { grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 12px; }

@@ -47,7 +47,7 @@ export const ACCESS_TONE: Record<AccessLabel, string> = {
 export type Product = {
   name: string;
   emoji: string;
-  /** short factual description — homepage card */
+  /** longer factual description (search text, the nav menu, older surfaces) */
   description: string;
   /**
    * The homepage tile's one short line (owner direction, Nov 28 2026, late:
@@ -55,7 +55,7 @@ export type Product = {
    * two-column phone tile reads in two or three lines. Falls back to
    * `description`.
    */
-  short?: string;
+  short?: string; // Dec 5 2026: the owner's one-line description, used everywhere a product is described in one line
   /**
    * The site's own icon, as the site itself ships it (its home-screen
    * apple-touch-icon, copied from the live site on Nov 28 2026 and resized
@@ -72,10 +72,6 @@ export type Product = {
    * the rest of `links` stays under the tile's "more" control.
    */
   features?: { label: string; line: string; href: string }[];
-  /** one short sentence — the compact About entry. Falls back to `description`. */
-  aboutLine?: string;
-  /** what the visitor does next from the About entry */
-  aboutAction?: string;
   /** what this IS to a visitor — never the internal `status` */
   access: AccessLabel;
   /** optional qualifier on the access chip, e.g. "First Build", "Preparing for Release" */
@@ -180,12 +176,13 @@ export const STUDIO = {
    * Nov 30 2026, final (owner): this is the owner's exact About text. Faith
    * is said plainly and as welcome, never as an eligibility test. See
    * docs/strategy/COMPANY-PRINCIPLES.md ("Permanent messaging standard").
+   * Dec 5 2026 (owner): shortened to three paragraphs; the product list left
+   * the About page (the homepage is the directory).
    */
   purpose: [
     "Open Mirror LLC is an independent, Christian-owned company. Everyone is welcome.",
-    "CrossHeartPray is where our journey began. Since then, we have built websites, applications, games and learning resources. Each has its own name, audience and purpose.",
-    "We enjoy creating things, exploring ideas and learning together.",
-    "We start from a blank canvas and make it a little better every day.",
+    "CrossHeartPray is where our journey began. We enjoy creating things, exploring ideas and learning together.",
+    "We start with a blank canvas and make it a little better every day.",
   ],
   missionShort:
     "Creating useful, original products across\nfaith, family, creativity, and play.",
@@ -206,7 +203,7 @@ export const products: Product[] = [
     emoji: "✝️",
     description:
       "Daily Bible reading and prayer: Daily Hope, a Bible reading plan, Gene Getz's Life Essentials, and Bible Bingo 7.",
-    short: "Daily Bible reading and prayer.",
+    short: "Daily Bible reading, prayer and encouragement.",
     // Its own header mark (✝️ ❤️ 🙏), already in public/ from its brand work.
     mark: "/crossheartpray-icon.svg",
     // In the owner's order from the description; Bible Bingo 7 stays under More.
@@ -215,9 +212,6 @@ export const products: Product[] = [
       { label: "Bible Reading Plan", line: "Read through the Bible in a year and keep track of where you are.", href: "https://crossheartpray.com/bible-reading-plan" },
       { label: "Life Essentials", line: "Gene Getz's Life Essentials, with his video teaching.", href: "https://crossheartpray.com/life-essentials" },
     ],
-    aboutLine:
-      "Daily Bible reading and prayer: Daily Hope, a Bible reading plan, Life Essentials, and Bible Bingo.",
-    aboutAction: "Open CrossHeartPray",
     access: "Foundation",
     accessNote: "First Build",
     accent: "#C4B5FD",
@@ -236,7 +230,7 @@ export const products: Product[] = [
     emoji: "🎵",
     description:
       "Hand-picked music, sermons, podcasts, and encouragement — Gospel first.",
-    short: "Christian music, sermons, and podcasts, picked by hand.",
+    short: "Christian music, sermons and podcasts, picked by hand.",
     mark: "/sites/thedjcares.webp",
     // Listen and Watch are sections of the home page (#listen, #watch), checked Nov 28.
     features: [
@@ -244,9 +238,6 @@ export const products: Product[] = [
       { label: "Listen", line: "Playlists and podcasts you can play right there.", href: "https://thedjcares.com/#listen" },
       { label: "Watch", line: "Music videos and sermons from official channels.", href: "https://thedjcares.com/#watch" },
     ],
-    aboutLine:
-      "Christian music, sermons, and podcasts, picked by hand.",
-    aboutAction: "Listen",
     access: "Free",
     accent: "#A78BFA",
     href: "https://thedjcares.com",
@@ -264,16 +255,13 @@ export const products: Product[] = [
     // 2026-12-05: iDontCry's five areas, in its own order.
     description:
       "Sports, athletic development and family entertainment in five areas: Sports Desk for local scores, Lock In for training and personal records, Play for games and jokes, Family for real-life talks and challenges, and Learn & Create.",
-    short: "Sports Desk, Lock In, Play, Family, and Learn & Create.",
+    short: "Sports, athletic development, family entertainment and personal growth.",
     mark: "/sites/idontcry.webp",
     features: [
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
       { label: "Lock In", line: "Habits, workouts, milestones and records for 100+ sport and life metrics, on your device.", href: "https://idontcry.com/start" },
       { label: "Family Playbook", line: "What-would-you-do situations, questions for grandparents, money math and family projects.", href: "https://idontcry.com/family-playbook" },
     ],
-    aboutLine:
-      "Personal development, athletic performance, sports and family entertainment.",
-    aboutAction: "Play",
     access: "Free",
     accent: "#38BDF8",
     href: "https://idontcry.com",
@@ -312,16 +300,13 @@ export const products: Product[] = [
     // The About page never mentions AI, prompts or build tooling (owner copy
     // rule, 2026-07-19), so this line says what you can do and stops there.
     // 2026-11-14: updated to the website starter the site now leads with.
-    short: "A website builder for small businesses.",
+    short: "Turn your ideas into websites and other useful products.",
     mark: "/sites/stepinthering.webp",
     features: [
       { label: "Website starter", line: "Pick the example closest to your business, add your details, and download the files.", href: "https://stepinthering.com/start" },
       { label: "Examples", line: "Example sites, from food trucks and potters to walking clubs and family reunions.", href: "https://stepinthering.com/examples" },
       { label: "Tools", line: "Cut an idea down, plan a work session, and test it with a real person.", href: "https://stepinthering.com/tools" },
     ],
-    aboutLine:
-      "A website starter for small businesses: start from an example, keep changing it until it's right, and download the files.",
-    aboutAction: "Make something",
     access: "Free",
     accent: "#60A5FA",
     href: "https://stepinthering.com",
@@ -345,15 +330,13 @@ export const products: Product[] = [
     emoji: "🖋️",
     description:
       "Read, write and share haiku. Seventeen syllables to slow down, think and communicate.",
-    short: "Read, write and share haiku.",
+    short: "Read, write and communicate through haiku.",
     mark: "/sites/whyhaiku.webp",
     features: [
       { label: "Read", line: "Haiku by Bashō, Buson, Issa and their circles, in public-domain translations.", href: "https://whyhaiku.com/read" },
       { label: "Write", line: "Three lines with live syllable counts, kept on your device.", href: "https://whyhaiku.com/write" },
       { label: "Communicate", line: "Prompts for saying something to someone in seventeen syllables.", href: "https://whyhaiku.com/communicate" },
     ],
-    aboutLine: "Read, write and share haiku. Seventeen syllables to slow down, think and communicate.",
-    aboutAction: "Write a haiku",
     access: "Free",
     accent: "#E07A6E",
     href: "https://whyhaiku.com",
@@ -374,10 +357,7 @@ export const products: Product[] = [
     emoji: "🗂️",
     description:
       "Keep your records. Find what matters. Organize and export your own messages, conversations and documents.",
-    short: "Organize and export your own messages and documents.",
-    aboutLine:
-      "Keep your records. Find what matters. Organize and export your own messages, conversations and documents. In development; not available yet.",
-    aboutAction: "Read the overview",
+    short: "Organize, search and export your own messages and documents.",
     access: "Exploring",
     accessNote: "In development",
     accent: "#A5B4FC",
@@ -385,9 +365,8 @@ export const products: Product[] = [
     status: "building",
     category: "family",
     showInNav: false,
-    // Not a website: kept out of the homepage's website grid and listed
-    // under "In development" there instead (and on About with its chip).
-    showInPortfolio: false,
+    // Dec 5 2026 (owner): listed inside its homepage group with an
+    // "In development" label, linking to its overview on the hub.
     inDevelopment: true,
   },
   {
@@ -395,7 +374,7 @@ export const products: Product[] = [
     emoji: "🐶",
     description:
       "Find real adoptable dogs near your ZIP code. Each one links to the rescue or shelter caring for it.",
-    short: "Find real adoptable dogs near your ZIP code.",
+    short: "Find adoptable dogs waiting for homes.",
     mark: "/sites/dontclonemetom.webp",
     // #find is the ZIP search on the home page (checked Nov 28).
     features: [
@@ -405,9 +384,6 @@ export const products: Product[] = [
     ],
     // Rescue-first, inspired by the cloned-dog headline. NOT "a dog named Tom" —
     // the name speaks for the rescue dog: "Don't clone me, Tom. I'm already here."
-    aboutLine:
-      "Shows real adoptable dogs that are waiting for homes.",
-    aboutAction: "Meet the dogs",
     access: "Free",
     accent: "#2DD4BF",
     href: "https://dontclonemetom.com",
@@ -428,16 +404,13 @@ export const products: Product[] = [
       // 2026-10-17 (owner): the photo puzzles lead after OpenDoku's redesign;
       // the five original games follow in OpenDoku's own order.
       "Puzzles starring your people: add a photo and a name, then play Face Regions or Face Slide. The original puzzle games are there too: Picture Sudoku, Mega Slide, SlopeDoku, SurfDoku, and MineDoku.",
-    short: "Photo puzzles and Sudoku-style games.",
+    short: "Photo puzzles and original puzzle games.",
     mark: "/sites/opendoku.webp",
     features: [
       { label: "Face Regions", line: "Add someone's photo, then place them once in every row, column and color.", href: "https://opendoku.com/face-regions/" },
       { label: "Face Slide", line: "Slide the tiles until their picture is whole again.", href: "https://opendoku.com/face-slide/" },
       { label: "Picture Sudoku", line: "Sudoku with pictures instead of numbers, from 4×4 to 6×6.", href: "https://opendoku.com/picture-sudoku/" },
     ],
-    aboutLine:
-      "Photo puzzles made from your own pictures, Face Regions and Face Slide, plus the original puzzle games: Picture Sudoku, Mega Slide, SlopeDoku, SurfDoku, and MineDoku.",
-    aboutAction: "Play",
     access: "Free",
     accent: "#7DD3FC",
     href: "https://opendoku.com",
@@ -463,16 +436,13 @@ export const products: Product[] = [
     // read "Thumb movies and shows or , sort…".
     description:
       "Mark the movies and shows you've seen, browse the Top 222 by decade or genre, and get picks based on what you liked. Your list is saved on your device.",
-    short: "Track the movies, shows and books you've finished.",
+    short: "Keep track of movies, shows and books.",
     mark: "/sites/watchednotwatched.webp",
     features: [
       { label: "Search & Track", line: "Search movies, shows and books, and mark what you've watched or read.", href: "https://watchednotwatched.com/search" },
       { label: "Top 222", line: "The top movies and shows of all time, by decade and by genre.", href: "https://watchednotwatched.com/top" },
       { label: "For You", line: "Picks based on what you watched, skipped and liked.", href: "https://watchednotwatched.com/foryou" },
     ],
-    aboutLine:
-      "Keep track of the movies and shows you've watched and get picks based on what you liked. No account needed.",
-    aboutAction: "Start a list",
     access: "Free",
     accent: "#22D3EE",
     href: "https://watchednotwatched.com",
@@ -497,16 +467,13 @@ export const products: Product[] = [
     // stay in the browser; family history pages carry no analytics.
     description:
       "Short tap-to-answer tools for a decision, your money or a habit. For family history, see where an ancestor's records are likely kept and build a tree that shows its sources. Everything is saved on your device.",
-    short: "Family history, plus tools for decisions, money and habits.",
+    short: "Discover your family history and learn more about yourself.",
     mark: "/sites/whatamiai.webp",
     features: [
       { label: "Discover", line: "Type a name, a rough year and a place to see which records fit that person.", href: "https://whatamiai.com/discover" },
       { label: "My Family", line: "Build your family tree with the evidence showing.", href: "https://whatamiai.com/family" },
       { label: "Ask a relative", line: "Questions that bring out a relative's stories, ready to print.", href: "https://whatamiai.com/ask" },
     ],
-    aboutLine:
-      "Short tools for thinking through decisions and habits. For family history, see where an ancestor's records are likely kept and build a tree that shows its sources.",
-    aboutAction: "Take a look",
     // Free to use today, still being polished — the qualifier says so plainly.
     access: "Free",
     accessNote: "Building",
@@ -530,7 +497,7 @@ export const products: Product[] = [
     // 2026-11-21 (owner): the directory card leads with the emergency plan, not the store.
     description:
       "Make a household emergency plan for outages, storms, and water shutoffs.",
-    short: "A household plan for outages, storms and water shutoffs.",
+    short: "Prepare your household for emergencies.",
     mark: "/sites/pleasebeready.webp",
     // The plan leads (owner, Nov 21); the shopping pages follow it.
     features: [
@@ -538,9 +505,6 @@ export const products: Product[] = [
       { label: "Ready-made kits", line: "Kits with amounts for your group: outages, winter storms, a new puppy and more.", href: "https://pleasebeready.com/kits" },
       { label: "Daily Readiness Check", line: "A 60-second test of your kit, new each day.", href: "https://pleasebeready.com/today" },
     ],
-    aboutLine:
-      "Make a household emergency plan for outages, storms, and water shutoffs.",
-    aboutAction: "Get ready",
     access: "Free",
     // Its own brand color (the live site's --om-accent and icon, orange since
     // Nov 2026), so the hub tile matches the site it opens.
@@ -568,8 +532,6 @@ export const products: Product[] = [
     emoji: "🪞",
     description:
       "A quiet minute — one honest prompt, then a few things to sit with.",
-    aboutLine: "The five-second version. One prompt, a little clarity.",
-    aboutAction: "Take a minute",
     access: "Free",
     accent: "#93C5FD",
     href: "/reflect",
@@ -593,7 +555,8 @@ export const products: Product[] = [
 // sit in one compact grid), but the groups still set the tiles' order.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type HomeSectionKey = "faith" | "play" | "everyday" | "build";
+// Dec 5 2026 (owner): six groups in priority order; CrossHeartPray first.
+export type HomeSectionKey = "faith" | "sports" | "create" | "games" | "home" | "records";
 
 /** "DontCloneMeTom.com" → "dontclonemetom": the short key a homepage card click is counted under. */
 export function siteKey(p: Pick<Product, "name">): string {
@@ -601,10 +564,12 @@ export function siteKey(p: Pick<Product, "name">): string {
 }
 
 export const HOME_SECTIONS: { key: HomeSectionKey; label: string; names: string[] }[] = [
-  { key: "faith", label: "Faith and encouragement", names: ["CrossHeartPray", "TheDJCares"] },
-  { key: "play", label: "Sports, games and entertainment", names: ["iDontCry", "OpenDoku", "WatchedNotWatched"] },
-  { key: "everyday", label: "Everyday life", names: ["PleaseBeReady", "DontCloneMeTom.com", "WhatAmIAI"] },
-  { key: "build", label: "Create and build", names: ["StepInTheRing", "WhyHaiku"] },
+  { key: "faith", label: "Faith & Encouragement", names: ["CrossHeartPray", "TheDJCares"] },
+  { key: "sports", label: "Sports, Family & Personal Development", names: ["iDontCry"] },
+  { key: "create", label: "Create & Learn", names: ["StepInTheRing", "WhyHaiku"] },
+  { key: "games", label: "Games & Entertainment", names: ["OpenDoku", "WatchedNotWatched"] },
+  { key: "home", label: "Home & Everyday Life", names: ["PleaseBeReady", "DontCloneMeTom.com"] },
+  { key: "records", label: "Personal History & Records", names: ["WhatAmIAI", "OpenRecord"] },
 ];
 
 /** Which homepage group a product belongs to, or undefined when it is kept off the homepage. */

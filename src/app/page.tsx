@@ -7,7 +7,7 @@ import ContinueLearning from "../components/learning/ContinueLearning";
 import CourseRow from "../components/learning/CourseRow";
 import { PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
 import { subjectCount } from "../lib/learning/directory";
-import { homeSections, inDevelopmentProducts, siteKey, STUDIO } from "../lib/products";
+import { homeSections, siteKey, STUDIO } from "../lib/products";
 import { CONTACT_MAILTO, SERVICE_EMAIL } from "../lib/services";
 
 export const metadata: Metadata = {
@@ -24,26 +24,20 @@ function featuredPaths(): LearningPath[] {
   return HOME_PATHS.map((slug) => pathBySlug(slug)).filter((p): p is LearningPath => Boolean(p));
 }
 
-// What Open Mirror does with people directly (the owner's list, Nov 28 2026,
-// late). Understated on purpose: no prices, no promises beyond what the
-// websites above already show, and the way in is the existing email.
-const WORK_WITH = [
-  "help you build a website or digital product",
-  "teach you to build your own",
-  "help you learn practical technology skills",
-];
-const WORK_WELCOME = "We work with individuals, families, creatives and businesses of all sizes.";
+// Work with us (owner, Dec 5 2026): one natural line and the email.
+const WORK_LINE = "Have an idea? We can help you build it, or help you learn to build it yourself.";
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
 // The homepage (owner direction, Nov 28 2026, late; replaces the hero-first
 // layout of the same evening). The products establish the identity:
 //   1. A short introduction: the name, one plain line, and links to the
 //      sections below.
-//   2. The websites: every public site as a compact tile, CrossHeartPray as
-//      the wide lead tile, then the rest in the registry's order.
+//   2. Websites and applications: six registry groups in the owner's priority
+//      order (Dec 5 2026), CrossHeartPray first; OpenRecord sits in its group
+//      with an "In development" label instead of a separate row.
 //   3. Learning: the path finder, the featured paths, Find work, and the
 //      subject areas.
-//   4. Work with Open Mirror: what Open Mirror does with people, and the email.
+//   4. Work with us: one line and the email.
 //   5. About: one plain line on what the company does; the Christian ownership
 //      and the CrossHeartPray origin live on the About page (owner, Dec 2 2026).
 // Copy follows the editorial standards in docs/MESSAGING.md: describe, don't
@@ -55,7 +49,6 @@ export default function OpenMirrorHub() {
   // under a short label. The Foundation still leads its group, picked by the
   // registry's own status, never by name.
   const groups = homeSections();
-  const developing = inDevelopmentProducts();
   const paths = featuredPaths();
   
   return (
@@ -66,7 +59,6 @@ export default function OpenMirrorHub() {
           <p className="om-intro-line">{STUDIO.intro}</p>
           <nav className="om-jump" aria-label="On this page">
             <a href="#websites">Websites</a>
-            <a href="#in-development">In development</a>
             <a href="#learning">Learning</a>
             <a href="#work">Work with us</a>
             <a href="#about">About</a>
@@ -74,7 +66,7 @@ export default function OpenMirrorHub() {
         </header>
 
         <section id="websites" className="om-block om-anchor" aria-labelledby="websites-title">
-          <h2 id="websites-title" className="om-block-title">Websites</h2>
+          <h2 id="websites-title" className="om-block-title">Websites and applications</h2>
           <DoorMeasure />
           {groups.map((g) => (
             <div key={g.key} className="om-site-group">
@@ -85,26 +77,6 @@ export default function OpenMirrorHub() {
             </div>
           ))}
         </section>
-
-        {developing.length > 0 && (
-          <section id="in-development" className="om-block om-anchor" aria-labelledby="in-development-title">
-            <h2 id="in-development-title" className="om-block-title">In development</h2>
-            <ul className="om-dev-grid">
-              {developing.map((p) => (
-                <li key={p.name} className="om-dev" style={{ "--site-accent": p.accent } as React.CSSProperties}>
-                  <Link className="om-dev-link" href={p.href}>
-                    <span className="om-site-mark om-site-emoji om-dev-mark" aria-hidden>{p.emoji}</span>
-                    <span className="om-dev-body">
-                      <span className="om-dev-name">{p.name} <span className="om-site-badge" style={{ color: p.accent }}>In development</span></span>
-                      <span className="om-dev-line">{p.short ?? p.description}</span>
-                    </span>
-                    <span aria-hidden className="om-arrow">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <section id="learning" className="om-block om-anchor" aria-labelledby="learning-title">
           <h2 id="learning-title" className="om-block-title">Learning</h2>
@@ -135,13 +107,9 @@ export default function OpenMirrorHub() {
         <div className="om-close">
           <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
             <h2 id="work-title" className="om-block-title">Work with us</h2>
-            <p className="om-block-text">Open Mirror LLC can:</p>
-            <ul className="om-work-list">
-              {WORK_WITH.map((line) => <li key={line}>{line}</li>)}
-            </ul>
-            <p className="om-block-text">{WORK_WELCOME}</p>
+            <p className="om-block-text">{WORK_LINE}</p>
             <p className="om-block-text">
-              Email <a href={WORK_MAILTO}>{SERVICE_EMAIL}</a> to talk it over.
+              Contact: <a href={WORK_MAILTO}>{SERVICE_EMAIL}</a>
             </p>
           </section>
 

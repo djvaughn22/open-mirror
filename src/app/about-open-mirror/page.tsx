@@ -1,15 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ACCESS_TONE,
-  aboutFamilyProducts,
-  bottomPinnedProducts,
-  featuredProduct,
-  foundationProduct,
-  siteName,
-  STUDIO,
-  type Product,
-} from "../../lib/products";
+import { STUDIO } from "../../lib/products";
 import { MAILTO_SUBJECT, SERVICE_EMAIL } from "../../lib/services";
 
 // Nov 28 2026, late (owner's editorial standards): plain facts, no pitch.
@@ -22,169 +13,48 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about-open-mirror" },
 };
 
-// Plain, warm, direct (owner, 2026-10-08, second pass). The opening is the
-// owner's direction, kept in the registry (`STUDIO.purpose`); every project
-// line is a short factual description from the registry. No slogans, no
-// sentimental reminders, no haiku sequence, no repeated taglines.
-
-const PROJECTS_INTRO = "Each name links to the project's own website, or to an overview while it is in development.";
-
-const WORK_WITH = [
-  "Questions, corrections, or a project or business idea you would like to talk about? Send an email.",
-];
+// Dec 5 2026 (owner): the About page says who we are and stops. The product
+// directory lives on the homepage only (no Projects list, no "Betas and
+// experiments", no "Also"). The opening is the owner's text, kept in the
+// registry (`STUDIO.purpose`). Normal paragraph weight; nothing bold for show.
 
 const heading2 = "text-2xl font-black tracking-tight";
-const body = "mt-3 text-pretty text-base font-semibold leading-8 text-[#94a3b8]";
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7dd3fc]";
-
-/** A project's name as a link — external sites open in a new tab. */
-function ProductName({ product }: { product: Product }) {
-  const cls = `font-black text-[#e8edf5] underline decoration-[#26324c] underline-offset-4 transition hover:decoration-[#7dd3fc] ${focusRing}`;
-  return product.href.startsWith("/") ? (
-    <Link href={product.href} className={cls}>
-      {product.name}
-    </Link>
-  ) : (
-    <a href={product.href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {/* The site's canonical ".com" brand name (owner, 2026-10-08). */}
-      {siteName(product).base}
-      <span style={{ color: product.accent }}>{siteName(product).dot}</span>
-    </a>
-  );
-}
-
-/** Small status chip — only for projects still being built, tested, or prepared. */
-function StatusChip({ product }: { product: Product }) {
-  if (product.experiment && product.status === "live") {
-    return (
-      <span
-        className="rounded-full border border-[#26324c] px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.08em]"
-        style={{ color: ACCESS_TONE.Exploring }}
-      >
-        Beta
-      </span>
-    );
-  }
-  const label =
-    product.accessNote ?? (product.access === "Exploring" ? "Exploring" : undefined);
-  if (!label || product.status === "live" || product.status === "foundation") return null;
-  return (
-    <span
-      className="rounded-full border border-[#26324c] px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.08em]"
-      style={{ color: ACCESS_TONE[product.access] }}
-    >
-      {label}
-    </span>
-  );
-}
-
-function ProjectCard({ product, note }: { product: Product; note?: string }) {
-  return (
-    <div className="rounded-2xl border border-[#26324c] bg-[#141d2e] p-5">
-      {note && (
-        <p className="mb-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#34D399]">
-          {note}
-        </p>
-      )}
-      <p className="flex flex-wrap items-center gap-2 text-base leading-6">
-        <span aria-hidden>{product.emoji}</span>
-        <ProductName product={product} />
-        <StatusChip product={product} />
-      </p>
-      <p className="mt-2 text-sm font-semibold leading-6 text-[#94a3b8]">
-        {product.aboutLine ?? product.description}
-      </p>
-    </div>
-  );
-}
+const body = "mt-4 text-pretty text-base leading-8 text-[#94a3b8]";
+const linkCls =
+  "font-semibold text-[#7dd3fc] underline decoration-[#26324c] underline-offset-4 transition hover:decoration-[#7dd3fc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7dd3fc]";
 
 export default function AboutOpenMirror() {
-  const foundation = foundationProduct();
-  const allFamily = aboutFamilyProducts().filter((p) => p.pinBottom !== true);
-  // PleaseBeReady.com is listed, low-key, after everything else — never part
-  // of the opening.
-  const family = allFamily.filter((p) => !p.experiment);
-  const experiments = allFamily.filter((p) => p.experiment);
-  const pinned = bottomPinnedProducts();
-  const featured = featuredProduct();
-
+  const mailto = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent(MAILTO_SUBJECT)}`;
   return (
     <main className="min-h-screen bg-[#0b1220] text-[#e8edf5]">
       <div className="mx-auto max-w-2xl px-5 py-10 sm:py-14">
-
-        <p className="mb-2 text-xs font-black uppercase tracking-[0.2em] text-[#7dd3fc]">
-          About
-        </p>
-
         <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">
-          Open Mirror LLC
+          About Open Mirror LLC
         </h1>
 
-        {/* Nov 28 2026, late (owner): the short "Christian-owned. Everyone is
-            welcome here." line that sat here is gone; the opening below says
-            Christian-owned once, plainly, as part of what the company is. */}
         {STUDIO.purpose.map((line) => (
-          <p key={line} className="mt-4 text-pretty text-base font-semibold leading-8 text-[#94a3b8]">
+          <p key={line} className={body}>
             {line}
           </p>
         ))}
 
-        <section className="mt-10" aria-label="Projects">
-          <h2 className={heading2}>Projects</h2>
-          <p className={body}>{PROJECTS_INTRO}</p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {foundation && <ProjectCard product={foundation} />}
-            {family.map((p) => (
-              <ProjectCard key={p.name} product={p} />
-            ))}
-          </div>
-          {(experiments.length > 0 || featured) && (
-            <>
-              <h3 className="mt-8 text-lg font-black tracking-tight">Betas and experiments</h3>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {experiments.map((p) => (
-                  <ProjectCard key={p.name} product={p} />
-                ))}
-              </div>
-              <div className="mt-3 grid gap-3">
-                {featured && <ProjectCard product={featured} />}
-              </div>
-            </>
-          )}
-          {pinned.length > 0 && (
-            <>
-              <h3 className="mt-8 text-lg font-black tracking-tight">Also</h3>
-              <div className="mt-3 grid gap-3">
-                {pinned.map((p) => (
-                  <ProjectCard key={p.name} product={p} />
-                ))}
-              </div>
-            </>
-          )}
-        </section>
+        <p className={body}>
+          <Link href="/#websites" className={linkCls}>
+            Explore our websites and applications
+          </Link>
+          .
+        </p>
 
         {/* The footer's Contact and Disclaimer links land on these two
-            sections (family standard, 2026-08-02). No services offered —
-            just the one way to reach the owner. */}
+            sections (family standard, 2026-08-02). */}
         <section id="contact" className="mt-10 scroll-mt-24">
           <h2 className={heading2}>Contact</h2>
-          {WORK_WITH.map((line) => (
-            <p key={line} className={body}>
-              {line}
-            </p>
-          ))}
-          <p className="mt-5">
-            <a
-              href={`mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent(MAILTO_SUBJECT)}`}
-              className={`inline-block rounded-full px-7 py-3.5 text-sm font-black transition hover:opacity-90 ${focusRing}`}
-              style={{ background: "var(--om-accent)", color: "var(--om-ink)" }}
-            >
-              Email me
+          <p className={body}>
+            Have an idea or a question? Email us at{" "}
+            <a href={mailto} className={linkCls}>
+              {SERVICE_EMAIL}
             </a>
-          </p>
-          <p className="mt-4 text-sm font-semibold leading-7 text-[#94a3b8]">
-            {SERVICE_EMAIL}
+            .
           </p>
         </section>
 
@@ -197,16 +67,12 @@ export default function AboutOpenMirror() {
             and the projects and any views in them are independent.
           </p>
           <p className={body}>
-            <Link
-              href="/disclaimer"
-              className={`font-black text-[#7dd3fc] transition hover:underline ${focusRing}`}
-            >
+            <Link href="/disclaimer" className={linkCls}>
               Read the full disclaimer
             </Link>
             .
           </p>
         </section>
-
       </div>
     </main>
   );

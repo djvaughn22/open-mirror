@@ -60,7 +60,8 @@ export default function ProductCard({ p, doorKey, lead = false }: { p: Product; 
   const dot = nameHasCom || isCom ? ".com" : "";
   // A live experiment reads as a Beta (owner, 2026-10-08); one still being
   // built keeps its honest "Building".
-  const badge = BADGED_STATUSES.has(p.status) ? STATUS_LABEL[p.status] : p.experiment ? STATUS_LABEL.beta : null;
+  // Not released yet (OpenRecord): says so plainly, in its own group.
+  const badge = p.inDevelopment ? "In development" : BADGED_STATUSES.has(p.status) ? STATUS_LABEL[p.status] : p.experiment ? STATUS_LABEL.beta : null;
   // The features listed open; "more" holds the sub-links that aren't already
   // among them, so nothing is listed twice. The lead tile has room for all.
   const features = p.features ?? [];
