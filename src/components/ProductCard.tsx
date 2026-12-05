@@ -13,7 +13,8 @@
 //   - its two or three features, linked by name (no repeated descriptions);
 //   - "N more" for the rest of its direct links, collapsed until asked for;
 //   - one small button that copies the site's address.
-// The lead tile (CrossHeartPray) spans the row and shows every link open.
+// Dec 5 2026: wide cards (the Foundation and the major sites) show each feature's line;
+// every card keeps the rest of its links under "more".
 // Client component (useState for the "more" control and the copy status);
 // src/app/page.tsx stays a server component and maps the registry into these.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -48,6 +49,9 @@ function LinkIcon() {
 }
 
 export default function ProductCard({ p, doorKey, lead = false }: { p: Product; doorKey?: string; lead?: boolean }) {
+  // Dec 5 2026 (owner: "give iDontCry and Step In The Ring appropriate prominence"): a major
+  // site and the Foundation get the wider card, with each feature's line shown.
+  const wide = lead || p.major === true;
   const [open, setOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
   const panelId = useId();
@@ -67,11 +71,11 @@ export default function ProductCard({ p, doorKey, lead = false }: { p: Product; 
   const features = p.features ?? [];
   const shownOpen = new Set(features.map((f) => f.href));
   const extra = (p.links ?? []).filter((l) => !shownOpen.has(l.href));
-  const hasMore = !lead && extra.length > 0;
+  const hasMore = extra.length > 0;
   // The whole name, ".com" included, shrinks to fit the tile's width (never
   // below 13px); if it still can't fit, it wraps only before ".com", never
   // inside the name. 100cqi is the name row's width.
-  const nameSize = `max(13px, min(${lead ? "1.3rem" : "15.5px"}, calc(100cqi / ${((baseName.length + dot.length) * 0.64).toFixed(2)})))`;
+  const nameSize = `max(13px, min(${wide ? "1.3rem" : "16.5px"}, calc(100cqi / ${((baseName.length + dot.length) * 0.64).toFixed(2)})))`;
   const newTab = isCom ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   const clearTimer = useRef<number | undefined>(undefined);
@@ -91,11 +95,11 @@ export default function ProductCard({ p, doorKey, lead = false }: { p: Product; 
   }
 
   return (
-    <li className={lead ? "om-site is-lead" : "om-site"} style={{ "--site-accent": p.accent } as React.CSSProperties}>
+    <li className={`om-site${lead ? " is-lead" : ""}${wide ? " is-wide" : ""}${p.inDevelopment ? " is-dev" : ""}`} style={{ "--site-accent": p.accent } as React.CSSProperties}>
       {/* The site's own icon, name and line are one link to the site. */}
       <a href={p.href} data-door={doorKey} {...newTab} className="om-site-link">
         {p.mark ? (
-          <Image src={p.mark} alt="" width={lead ? 48 : 40} height={lead ? 48 : 40} unoptimized priority={lead} className="om-site-mark" />
+          <Image src={p.mark} alt="" width={wide ? 60 : 52} height={wide ? 60 : 52} unoptimized priority={lead} className="om-site-mark" />
         ) : (
           <span aria-hidden className="om-site-mark om-site-emoji">{p.emoji}</span>
         )}
@@ -121,21 +125,23 @@ export default function ProductCard({ p, doorKey, lead = false }: { p: Product; 
         <LinkIcon />
       </button>
       <p aria-live="polite" className="om-card-share-status">{copyStatus}</p>
-      {features.length > 0 || (lead && extra.length > 0) ? (
+      {features.length > 0 ? (
         <ul className="om-site-feats" aria-label={`On ${baseName}${dot}`}>
           {features.map((f) => (
             <li key={f.href}>
-              <a href={f.href} target="_blank" rel="noopener noreferrer">{f.label}</a>
+              <a href={f.href} target="_blank" rel="noopener noreferrer">
+                <span className="om-feat-label">{f.label}</span>
+                <span className="om-feat-line">{f.line}</span>
+              </a>
             </li>
           ))}
-          {lead
-            ? extra.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">{stripEmoji(l.label)}</a>
-                </li>
-              ))
-            : null}
         </ul>
+      ) : null}
+      {p.inDevelopment ? (
+        <p className="om-site-dev">
+          <span>{p.description}</span>{" "}
+          <a href={p.href}>Read the overview</a>
+        </p>
       ) : null}
       {hasMore ? (
         <>

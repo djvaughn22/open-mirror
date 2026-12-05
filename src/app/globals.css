@@ -2602,3 +2602,155 @@ html[data-om-theme="light"] .om-learn-links a { color: #0369a1; }
 .om-ask-fold > summary::-webkit-details-marker { display: none; }
 .om-ask-fold > summary::after { content: "▾"; margin-left: auto; color: var(--om-sub); }
 .om-ask-fold[open] > summary::after { content: "▴"; }
+
+/* ── Homepage composition, Dec 5 2026 (owner: "use available desktop width
+   intelligently", "layouts responsive to the actual number of products",
+   "balanced two-column layouts where there are two products"). Later rules
+   override the blocks above on purpose. Each card lays out by its own width
+   (container queries), so the same card works full-row, half-row or on a phone. */
+.om-home-body { max-width: 1240px; }
+body:has(.om-home) .om-bar > div { max-width: 1240px; }
+
+.om-site-group + .om-site-group { margin-top: 30px; }
+.om-site-grid, .om-site-grid.is-one { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 720px) {
+  .om-site-grid.is-even { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (min-width: 1024px) {
+  .om-site-grid.is-even { gap: 22px; }
+  .om-site-grid.is-lead-first { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px; }
+  .om-site-grid.is-lead-second { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 22px; }
+}
+.om-site-group .om-site.is-lead { grid-column: auto; }
+
+.om-site { container-type: inline-size; padding: 20px 20px 12px; }
+.om-site.is-lead { padding: 20px 20px 12px; }
+.om-site .om-site-link, .om-site.is-lead .om-site-link { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding-right: 36px; align-items: center; }
+.om-site .om-site-mark, .om-site.is-lead .om-site-mark { grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 12px; }
+.om-site .om-site-id { align-self: end; }
+.om-site .om-site-line, .om-site.is-lead .om-site-line { align-self: start; font-size: 15px; }
+.om-site.is-wide .om-site-link { grid-template-columns: 60px minmax(0, 1fr); }
+.om-site.is-wide .om-site-mark { width: 60px; height: 60px; border-radius: 14px; }
+.om-site.is-wide .om-site-line { font-size: 16px; }
+
+/* Features: label and the line that says what it does. One column in a narrow
+   card; three across when a standard card has the room; wide cards two or three. */
+.om-site-feats, .om-site.is-lead .om-site-feats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 22px; margin-top: 14px; padding-top: 6px; }
+.om-site-feats > li { min-width: 0; }
+.om-site-feats a { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 44px; padding: 8px 0; }
+.om-site-feats a::after { content: none; }
+.om-feat-label { font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--om-text); }
+.om-feat-label::after { content: " →"; content: " →" / ""; color: var(--om-sub); font-weight: 400; }
+.om-feat-line { font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--om-sub); }
+.om-site-feats a:hover { text-decoration: none; }
+.om-site-feats a:hover .om-feat-label { text-decoration: underline; text-underline-offset: 3px; }
+@container (min-width: 620px) {
+  .om-site-feats, .om-site.is-lead .om-site-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 520px) {
+  .om-site.is-wide .om-site-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 900px) {
+  .om-site.is-wide .om-site-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* On a phone the names carry it; the lines would triple the page. */
+@container (max-width: 419px) {
+  .om-feat-line { display: none; }
+  .om-site-feats a { min-height: 40px; padding: 6px 0; justify-content: center; }
+}
+
+.om-site .om-expand-btn { margin-top: auto; padding-top: 6px; }
+.om-site-extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 22px; }
+@container (min-width: 420px) { .om-site-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 760px) { .om-site-extra { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.om-site-extra a { min-height: 38px; padding: 4px 0; }
+
+/* A site still in development: its line and the overview, nothing more. */
+.om-site.is-dev { padding-bottom: 18px; }
+.om-site-dev { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--om-border); font-size: 15px; line-height: 1.55; color: var(--om-sub); }
+.om-site-dev a { font-weight: 700; color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+html[data-om-theme="light"] .om-site-dev a { color: #0369a1; }
+
+/* Learning preview: three ways in and the goals. The depth lives on /learn. */
+.om-learn-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+.om-learn-open { font-size: 16px; font-weight: 700; color: #7dd3fc; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.om-learn-open::after { content: " →"; content: " →" / ""; white-space: pre; }
+html[data-om-theme="light"] .om-learn-open { color: #0369a1; }
+.om-learn-ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 720px) { .om-learn-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.om-learn-ways a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--om-border); border-top: 3px solid #38bdf8; border-radius: 14px; background: var(--om-surface); color: var(--om-text); text-decoration: none; }
+html[data-om-theme="light"] .om-learn-ways a { border-top-color: #0369a1; }
+.om-learn-ways a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.om-learn-ways a:focus-visible, .om-learn-goals a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.om-learn-ways b { font-size: 17px; font-weight: 800; }
+.om-learn-ways span { font-size: 14.5px; line-height: 1.45; color: var(--om-sub); }
+.om-learn-goals-title { margin: 22px 0 10px; }
+.om-learn-goals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 520px) { .om-learn-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .om-learn-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; } }
+.om-learn-goals a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--om-border); border-radius: 12px; background: var(--om-surface); color: var(--om-text); font-size: 15.5px; font-weight: 700; text-decoration: none; }
+.om-learn-goals a:hover { border-color: #38bdf8; }
+.om-learn-goals a > span { font-size: 18px; }
+
+/* About alone: one readable column, no empty second column. */
+.om-close.is-single { display: block; max-width: 760px; }
+
+/* ── Learning landing, Dec 5 2026 (owner: "a polished, coherent learning
+   experience"; subjects, guided paths and practice told apart). Wider than the
+   other Learning pages so the lists sit in columns instead of one long column. */
+.ol-page.ol-landing { max-width: 1240px; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 640px) { .ol-page.ol-landing { padding-left: 28px; padding-right: 28px; } }
+.ol-landing .ol-head { max-width: 760px; }
+.ol-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 22px 0 8px; }
+@media (min-width: 860px) { .ol-ways { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.ol-page .ol-ways a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--om-border); border-top: 3px solid #38bdf8; border-radius: 14px; background: var(--om-surface); color: var(--om-text); text-decoration: none; }
+.ol-page .ol-ways a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ol-ways b { font-size: 16.5px; font-weight: 800; }
+.ol-ways span { font-size: 14px; color: var(--om-sub); }
+html[data-om-theme="light"] .ol-page .ol-ways a { color: var(--om-text); border-top-color: #0369a1; }
+
+.ol-landing .om-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; border: 0; background: none; border-radius: 0; overflow: visible; }
+@media (min-width: 720px) { .ol-landing .om-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ol-landing .om-items { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.ol-landing .om-items > li + li { border-top: 0; }
+.ol-landing .om-items > li { display: flex; }
+.ol-landing .om-items .om-item { width: 100%; border: 1px solid var(--om-border); border-radius: 12px; background: var(--om-surface); }
+.ol-landing .om-items .om-item:hover { border-color: #38bdf8; }
+.ol-landing .ol-first .om-ask-fold { margin-top: 14px; max-width: 760px; }
+
+.ol-goals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .ol-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ol-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.ol-goal { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--om-border); border-radius: 14px; background: var(--om-surface); scroll-margin-top: 80px; }
+.ol-goal-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.ol-goal-line { margin: 4px 0 8px; font-size: 14.5px; line-height: 1.45; color: var(--om-sub); }
+.ol-goal-paths { list-style: none; margin: 0; padding: 0; }
+.ol-goal-paths li { padding: 5px 0; font-size: 15px; }
+.ol-goal-paths a { font-weight: 700; }
+.ol-goal-try { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--om-border); font-size: 14px; color: var(--om-sub); }
+.ol-goal-paths + .ol-goal-try { margin-top: 10px; }
+.ol-goal:target { border-color: #38bdf8; }
+
+.ol-practice { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 720px) { .ol-practice { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ol-practice { gap: 14px 18px; } }
+.ol-practice li { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 1px solid var(--om-border); border-radius: 12px; background: var(--om-surface); }
+.ol-practice li > a:first-child { font-size: 15.5px; font-weight: 800; }
+.ol-practice-what { font-size: 14px; line-height: 1.45; color: var(--om-sub); }
+.ol-page .ol-practice-path { margin-top: auto; padding-top: 6px; font-size: 13.5px; }
+.ol-landing .ol-why-list, .ol-landing .ol-about { max-width: 880px; }
+.ol-landing .ol-section:has(> .om-items > li:only-child) .om-items { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+@media (max-width: 519px) {
+  .om-learn-ways a { flex-direction: row; align-items: baseline; padding: 12px 16px; }
+  .om-learn-ways span { display: none; }
+  .om-learn-ways b::after { content: " →"; content: " →" / ""; color: var(--om-sub); font-weight: 400; }
+}
+body:has(.ol-landing) .om-bar > div { max-width: 1240px; }
+@media (min-width: 1024px) { body:has(.ol-landing) .om-bar > div { padding-left: 28px; padding-right: 28px; } }
+/* Narrow cards (small phones): a smaller icon beside the name, the line under both. */
+@container (max-width: 379px) {
+  .om-site .om-site-link, .om-site.is-lead .om-site-link, .om-site.is-wide .om-site-link { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; }
+  .om-site .om-site-mark, .om-site.is-lead .om-site-mark, .om-site.is-wide .om-site-mark { grid-row: 1; width: 40px; height: 40px; border-radius: 10px; }
+  .om-site .om-site-id, .om-site.is-lead .om-site-id { align-self: center; }
+  .om-site .om-site-line, .om-site.is-wide .om-site-line, .om-site.is-lead .om-site-line { grid-column: 1 / -1; font-size: 14.5px; }
+}

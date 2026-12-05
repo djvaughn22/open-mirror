@@ -268,3 +268,14 @@ test("Practice with Open Mirror links go only to Open Mirror sites and real path
   }
   for (const slug of ["money-basics", "write-and-share", "build-a-website", "find-work"]) assert.ok(PRACTICE[slug]?.length, `${slug} has a practice link`);
 });
+
+// Dec 5 2026 (owner): learning organized around what someone wants to accomplish.
+test("every guided path sits under a goal, and goals name only real paths", async () => {
+  const { GOALS, pathsWithoutGoal, FIRST_STEPS, practiceLinks } = await import("../src/lib/learning/goals.ts");
+  assert.deepEqual(pathsWithoutGoal(), []);
+  const slugs = new Set(PATHS.map((p) => p.slug));
+  for (const g of GOALS) { for (const s of g.paths) assert.ok(slugs.has(s), `${g.id}: ${s}`); assert.ok(g.paths.includes(g.start)); assert.doesNotMatch(g.title, /\?/); }
+  for (const s of FIRST_STEPS) assert.equal(PATHS.find((p) => p.slug === s)?.steps[0].level, "beginner", `${s} starts at the beginning`);
+  const links = practiceLinks();
+  assert.equal(new Set(links.map((l) => l.href)).size, links.length, "each practice destination once");
+});

@@ -107,6 +107,8 @@ export type Product = {
    * the homepage's "In development" row, linking to its overview on the hub.
    */
   inDevelopment?: boolean;
+  /** Dec 5 2026 (owner): a major site (iDontCry, StepInTheRing) gets a wide card with up to six features. */
+  major?: boolean;
   /** pulled out of the status groups and pinned to the very bottom of the homepage and About page */
   pinBottom?: boolean;
   /**
@@ -211,6 +213,7 @@ export const products: Product[] = [
       { label: "Daily Hope", line: "A daily prayer and Scripture routine.", href: "https://crossheartpray.com/daily-hope" },
       { label: "Bible Reading Plan", line: "Read through the Bible in a year and keep track of where you are.", href: "https://crossheartpray.com/bible-reading-plan" },
       { label: "Life Essentials", line: "Gene Getz's Life Essentials, with his video teaching.", href: "https://crossheartpray.com/life-essentials" },
+      { label: "Bible Bingo 7", line: "Seven Scripture cards for the week, each opening its chapter.", href: "https://crossheartpray.com/explorebible" },
     ],
     access: "Foundation",
     accessNote: "First Build",
@@ -235,8 +238,8 @@ export const products: Product[] = [
     // Listen and Watch are sections of the home page (#listen, #watch), checked Nov 28.
     features: [
       { label: "Digital DJ", line: "Say how much time you have and what you need, and get a song, sermon, podcast or video.", href: "https://thedjcares.com/digital-dj" },
-      { label: "Listen", line: "Playlists and podcasts you can play right there.", href: "https://thedjcares.com/#listen" },
-      { label: "Watch", line: "Music videos and sermons from official channels.", href: "https://thedjcares.com/#watch" },
+      { label: "Listen to playlists", line: "Playlists and podcasts you can play right there.", href: "https://thedjcares.com/#listen" },
+      { label: "Watch sermons and videos", line: "Music videos and sermons from official channels.", href: "https://thedjcares.com/#watch" },
     ],
     access: "Free",
     accent: "#A78BFA",
@@ -258,10 +261,14 @@ export const products: Product[] = [
     short: "Sports, athletic development, family entertainment and personal growth.",
     mark: "/sites/idontcry.webp",
     features: [
-      { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
-      { label: "Lock In", line: "Habits, workouts, test days and lifetime records for 150+ metrics, on your device.", href: "https://idontcry.com/start" },
-      { label: "Family Playbook", line: "A family scoreboard, what-would-you-do situations, questions for grandparents and money math.", href: "https://idontcry.com/family-playbook" },
+      { label: "Follow local teams", line: "Today's high school, college and pro games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
+      { label: "Train with Lock In", line: "Habits, workouts, test days and lifetime records for 150+ metrics, on your device.", href: "https://idontcry.com/athlete" },
+      { label: "Things I Wish I Knew", line: "Life lessons and three-moment stories a family plays through and talks about.", href: "https://idontcry.com/family-playbook#wish" },
+      { label: "Family Scoreboard", line: "Challenges and game nights scored at home, kept on your device.", href: "https://idontcry.com/family-playbook#scoreboard" },
+      { label: "Play in the Family Arcade", line: "Football, baseball, skiing, track, puzzles and Circuit Switch in the browser.", href: "https://idontcry.com/games" },
+      { label: "Learn and create", line: "Piano lessons, a kid-friendly search and the Dream Lab for ideas.", href: "https://idontcry.com/learn" },
     ],
+    major: true,
     access: "Free",
     accent: "#38BDF8",
     href: "https://idontcry.com",
@@ -275,6 +282,7 @@ export const products: Product[] = [
     links: [
       { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
       { label: "🎯 Start here", href: "https://idontcry.com/start" },
+      { label: "➕ Add a team", href: "https://idontcry.com/sports/follow" },
       { label: "⚡ Lock In", href: "https://idontcry.com/athlete" },
       { label: "🎮 Play", href: "https://idontcry.com/games" },
       { label: "Family Playbook", href: "https://idontcry.com/family-playbook" },
@@ -286,7 +294,6 @@ export const products: Product[] = [
       { label: "🎿 Skiing", href: "https://idontcry.com/games/skiing" },
       { label: "🤸 Track & Field", href: "https://idontcry.com/games/track-and-field" },
       { label: "🎹 Piano Corner", href: "https://idontcry.com/piano" },
-      { label: "🛎️ Digital Front Desk (demo)", href: "https://idontcry.com/digital-front-desk" },
     ],
   },
   {
@@ -303,10 +310,14 @@ export const products: Product[] = [
     short: "Turn your ideas into websites and other useful products.",
     mark: "/sites/stepinthering.webp",
     features: [
-      { label: "Website starter", line: "Pick the example closest to your business, add your details, and download the files.", href: "https://stepinthering.com/start" },
-      { label: "Examples", line: "Example sites, from food trucks and potters to walking clubs and family reunions.", href: "https://stepinthering.com/examples" },
-      { label: "Tools", line: "Cut an idea down, plan a work session, and test it with a real person.", href: "https://stepinthering.com/tools" },
+      { label: "Build a website", line: "Start from an example, make it yours, preview it on a phone and download the files.", href: "https://stepinthering.com/start" },
+      { label: "Browse example sites", line: "Portfolios, bands, writers, recipe books, clubs and small businesses.", href: "https://stepinthering.com/examples" },
+      { label: "Make something with AI", line: "Say what you want in your own words and get the first message to give an AI.", href: "https://stepinthering.com/make" },
+      { label: "Plan it step by step", line: "Guided engines for writing, design, music, apps and plans.", href: "https://stepinthering.com/engines" },
+      { label: "Test it before you share", line: "Cut an idea down, try it with one real person and run the launch checklist.", href: "https://stepinthering.com/tools" },
+      { label: "Pick up your projects", line: "Everything you started, kept in this browser with no account.", href: "https://stepinthering.com/library" },
     ],
+    major: true,
     access: "Free",
     accent: "#60A5FA",
     href: "https://stepinthering.com",
@@ -319,6 +330,7 @@ export const products: Product[] = [
     links: [
       { label: "🧱 Website starter", href: "https://stepinthering.com/start" },
       { label: "🖼️ Examples", href: "https://stepinthering.com/examples" },
+      { label: "💡 How it works", href: "https://stepinthering.com/how" },
       { label: "🏗️ Made here", href: "https://stepinthering.com/builds" },
       { label: "🧰 Tools", href: "https://stepinthering.com/tools" },
       { label: "📋 What Works Today", href: "https://stepinthering.com/whats-built" },
@@ -333,9 +345,9 @@ export const products: Product[] = [
     short: "Read, write and communicate through haiku.",
     mark: "/sites/whyhaiku.webp",
     features: [
-      { label: "Read", line: "Haiku by Bashō, Buson, Issa and their circles, in public-domain translations.", href: "https://whyhaiku.com/read" },
-      { label: "Write", line: "Three lines with live syllable counts, kept on your device.", href: "https://whyhaiku.com/write" },
-      { label: "Communicate", line: "Prompts for saying something to someone in seventeen syllables.", href: "https://whyhaiku.com/communicate" },
+      { label: "Read classic haiku", line: "Haiku by Bashō, Buson, Issa and their circles, in public-domain translations.", href: "https://whyhaiku.com/read" },
+      { label: "Write your own", line: "Three lines with live syllable counts, kept on your device.", href: "https://whyhaiku.com/write" },
+      { label: "Say it in 17 syllables", line: "Prompts for saying something to someone in seventeen syllables.", href: "https://whyhaiku.com/communicate" },
     ],
     access: "Free",
     accent: "#E07A6E",
@@ -378,8 +390,8 @@ export const products: Product[] = [
     mark: "/sites/dontclonemetom.webp",
     // #find is the ZIP search on the home page (checked Nov 28).
     features: [
-      { label: "Dogs near you", line: "Enter your ZIP code to see adoptable dogs, each linked to its rescue.", href: "https://dontclonemetom.com/#find" },
-      { label: "Dog of the Day", line: "One adoptable dog to meet each day.", href: "https://dontclonemetom.com/today" },
+      { label: "Find dogs near you", line: "Enter your ZIP code to see adoptable dogs, each linked to its rescue.", href: "https://dontclonemetom.com/#find" },
+      { label: "Meet the Dog of the Day", line: "One adoptable dog to meet each day.", href: "https://dontclonemetom.com/today" },
       { label: "Make a Dog Card", line: "Add your dog's photo and make a trading card to share.", href: "https://dontclonemetom.com/cards" },
     ],
     // Rescue-first, inspired by the cloned-dog headline. NOT "a dog named Tom" —
@@ -407,8 +419,8 @@ export const products: Product[] = [
     short: "Photo puzzles and original puzzle games.",
     mark: "/sites/opendoku.webp",
     features: [
-      { label: "Face Regions", line: "Add someone's photo, then place them once in every row, column and color.", href: "https://opendoku.com/face-regions/" },
-      { label: "Face Slide", line: "Slide the tiles until their picture is whole again.", href: "https://opendoku.com/face-slide/" },
+      { label: "Face Regions puzzle", line: "Add someone's photo, then place them once in every row, column and color.", href: "https://opendoku.com/face-regions/" },
+      { label: "Face Slide puzzle", line: "Slide the tiles until their picture is whole again.", href: "https://opendoku.com/face-slide/" },
       { label: "Picture Sudoku", line: "Sudoku with pictures instead of numbers, from 4×4 to 6×6.", href: "https://opendoku.com/picture-sudoku/" },
     ],
     access: "Free",
@@ -439,9 +451,9 @@ export const products: Product[] = [
     short: "Keep track of movies, shows and books.",
     mark: "/sites/watchednotwatched.webp",
     features: [
-      { label: "Search & Track", line: "Search movies, shows and books, and mark what you've watched or read.", href: "https://watchednotwatched.com/search" },
-      { label: "Top 222", line: "The top movies and shows of all time, by decade and by genre.", href: "https://watchednotwatched.com/top" },
-      { label: "For You", line: "Picks based on what you watched, skipped and liked.", href: "https://watchednotwatched.com/foryou" },
+      { label: "Track what you watch", line: "Search movies, shows and books, and mark what you've watched or read.", href: "https://watchednotwatched.com/search" },
+      { label: "The Top 222 list", line: "The top movies and shows of all time, by decade and by genre.", href: "https://watchednotwatched.com/top" },
+      { label: "Picks for you", line: "Picks based on what you watched, skipped and liked.", href: "https://watchednotwatched.com/foryou" },
     ],
     access: "Free",
     accent: "#22D3EE",
@@ -470,9 +482,9 @@ export const products: Product[] = [
     short: "Discover your family history and learn more about yourself.",
     mark: "/sites/whatamiai.webp",
     features: [
-      { label: "Discover", line: "Type a name, a rough year and a place to see which records fit that person.", href: "https://whatamiai.com/discover" },
-      { label: "My Family", line: "Build your family tree with the evidence showing.", href: "https://whatamiai.com/family" },
-      { label: "Ask a relative", line: "Questions that bring out a relative's stories, ready to print.", href: "https://whatamiai.com/ask" },
+      { label: "Look up an ancestor", line: "Type a name, a rough year and a place to see which records fit that person.", href: "https://whatamiai.com/discover" },
+      { label: "Build your family tree", line: "Build your family tree with the evidence showing.", href: "https://whatamiai.com/family" },
+      { label: "Interview a relative", line: "Questions that bring out a relative's stories, ready to print.", href: "https://whatamiai.com/ask" },
     ],
     // Free to use today, still being polished — the qualifier says so plainly.
     access: "Free",
@@ -502,7 +514,7 @@ export const products: Product[] = [
     // The plan leads (owner, Nov 21); the shopping pages follow it.
     features: [
       { label: "Household emergency plan", line: "Who to call, where to meet, and key medical details, on one printed page.", href: "https://pleasebeready.com/household-plan" },
-      { label: "Ready-made kits", line: "Kits with amounts for your group: outages, winter storms, a new puppy and more.", href: "https://pleasebeready.com/kits" },
+      { label: "Food and water amounts", line: "How much your household needs, by people and days.", href: "https://pleasebeready.com/food-water" },
       { label: "Daily Readiness Check", line: "A 60-second test of your kit, new each day.", href: "https://pleasebeready.com/today" },
     ],
     access: "Free",
@@ -519,10 +531,10 @@ export const products: Product[] = [
     // 2026-08-11: verified real, public, distinct route beyond the checklist
     // homepage itself.
     links: [
-      { label: "🧰 Kits", href: "https://pleasebeready.com/kits" },
-      { label: "💧 Food & Water", href: "https://pleasebeready.com/food-water" },
-      { label: "👟 Compare shoes and boots", href: "https://pleasebeready.com/footwear" },
-      { label: "✅ Daily Readiness Check", href: "https://pleasebeready.com/today" },
+      { label: "✅ Emergency checklist", href: "https://pleasebeready.com/checklist" },
+      { label: "📋 My Ready Lists", href: "https://pleasebeready.com/lists" },
+      { label: "📘 Guides", href: "https://pleasebeready.com/guides" },
+      { label: "📚 Preparedness bookshelf", href: "https://pleasebeready.com/books" },
     ],
   },
   {

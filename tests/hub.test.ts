@@ -587,6 +587,7 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
   iDontCry: [
     "https://idontcry.com/sports",
     "https://idontcry.com/start",
+    "https://idontcry.com/sports/follow",
     "https://idontcry.com/athlete",
     "https://idontcry.com/games",
     "https://idontcry.com/family-playbook",
@@ -598,12 +599,14 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
     "https://idontcry.com/games/skiing",
     "https://idontcry.com/games/track-and-field",
     "https://idontcry.com/piano",
-    "https://idontcry.com/digital-front-desk",
   ],
+  // Dec 5 2026: the Digital Front Desk demo left the hub card (an educational demo, not a
+  // headline feature); Add a team (200 live) joined.
   // 2026-11-14: the website starter leads, as it does on the site; all five 200 live.
   StepInTheRing: [
     "https://stepinthering.com/start",
     "https://stepinthering.com/examples",
+    "https://stepinthering.com/how",
     "https://stepinthering.com/builds",
     "https://stepinthering.com/tools",
     "https://stepinthering.com/whats-built",
@@ -925,10 +928,12 @@ test("the homepage introduction is the name and one plain line, with no mission 
 test("the homepage: introduction, websites, Learning, Work with Open Mirror, About", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const ask = readFileSync(join(repoRoot, "src/components/AskOpenMirror.tsx"), "utf8");
+  // Dec 5 2026 (owner): the situation search moved to the Learning landing page.
+  assert.match(readFileSync(join(repoRoot, "src/app/learn/page.tsx"), "utf8"), /<AskOpenMirror \/>/);
   const css = readFileSync(join(repoRoot, "src/app/globals.css"), "utf8");
   const at = (re: RegExp) => { const i = page.search(re); assert.ok(i >= 0, `missing ${re}`); return i; };
-  const order = [at(/className="om-intro"/), at(/id="websites"/), at(/<ProductCard /), at(/id="learning"/), at(/<AskOpenMirror \/>/), at(/id="home-paths"/), at(/href="\/learn\/work"/), at(/id="work"/), at(/id="about"/)];
-  assert.deepEqual([...order].sort((a, b) => a - b), order, "intro, websites, Learning (search, popular paths, links), work, About");
+  const order = [at(/className="om-intro"/), at(/id="websites"/), at(/<ProductCard /), at(/id="learning"/), at(/href="\/learn\/paths"/), at(/href=\{`\/learn#goal-/), at(/id="work"/), at(/id="about"/)];
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "intro, websites, Learning (ways in, goals), work, About");
   // The section links under the name land on real sections.
   for (const id of ["websites", "learning", "work", "about"]) {
     assert.match(page, new RegExp(`<a href="#${id}">`), `the introduction links to #${id}`);
@@ -1032,7 +1037,7 @@ test("every homepage tile shows the site's own icon, not a stand-in", () => {
   }
   assert.equal(byName("PleaseBeReady").accent, "#F97316", "PleaseBeReady's tile uses the site's own orange");
   const card = readFileSync(join(repoRoot, "src/components/ProductCard.tsx"), "utf8");
-  assert.match(card, /<Image src=\{p\.mark\} alt="" width=\{lead \? 48 : 40\} height=\{lead \? 48 : 40\} unoptimized/, "decorative (the name follows), sized, served as is");
+  assert.match(card, /<Image src=\{p\.mark\} alt="" width=\{wide \? 60 : 52\} height=\{wide \? 60 : 52\} unoptimized/, "decorative (the name follows), sized, served as is");
 });
 
 // Nov 28 2026, evening (owner): "For every site, show its name, a short
@@ -1043,15 +1048,16 @@ test("every homepage tile shows the site's own icon, not a stand-in", () => {
 const EXPECTED_SHOWCASE: Record<string, string[]> = {
   // Nov 30 2026: WhyHaiku, each page 200 live on whyhaiku.com before it was added.
   WhyHaiku: ["https://whyhaiku.com/read", "https://whyhaiku.com/write", "https://whyhaiku.com/communicate"],
-  CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials"],
+  CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials", "https://crossheartpray.com/explorebible"],
   TheDJCares: ["https://thedjcares.com/digital-dj", "https://thedjcares.com/#listen", "https://thedjcares.com/#watch"],
-  iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/start", "https://idontcry.com/family-playbook"],
+  // Dec 5 2026: the major sites show six features, each 200 live (anchors on /family-playbook).
+  iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/athlete", "https://idontcry.com/family-playbook#wish", "https://idontcry.com/family-playbook#scoreboard", "https://idontcry.com/games", "https://idontcry.com/learn"],
   OpenDoku: ["https://opendoku.com/face-regions/", "https://opendoku.com/face-slide/", "https://opendoku.com/picture-sudoku/"],
   WatchedNotWatched: ["https://watchednotwatched.com/search", "https://watchednotwatched.com/top", "https://watchednotwatched.com/foryou"],
-  PleaseBeReady: ["https://pleasebeready.com/household-plan", "https://pleasebeready.com/kits", "https://pleasebeready.com/today"],
+  PleaseBeReady: ["https://pleasebeready.com/household-plan", "https://pleasebeready.com/food-water", "https://pleasebeready.com/today"],
   "DontCloneMeTom.com": ["https://dontclonemetom.com/#find", "https://dontclonemetom.com/today", "https://dontclonemetom.com/cards"],
   WhatAmIAI: ["https://whatamiai.com/discover", "https://whatamiai.com/family", "https://whatamiai.com/ask"],
-  StepInTheRing: ["https://stepinthering.com/start", "https://stepinthering.com/examples", "https://stepinthering.com/tools"],
+  StepInTheRing: ["https://stepinthering.com/start", "https://stepinthering.com/examples", "https://stepinthering.com/make", "https://stepinthering.com/engines", "https://stepinthering.com/tools", "https://stepinthering.com/library"],
 };
 
 test("every website tile has a short line and two or three features on its own domain", () => {
@@ -1061,7 +1067,9 @@ test("every website tile has a short line and two or three features on its own d
   for (const p of shown) {
     assert.ok(p.short && p.short.length <= 75, `${p.name}: one short line that fits a phone tile`);
     const f = p.features ?? [];
-    assert.ok(f.length >= 2 && f.length <= 3, `${p.name}: two or three features`);
+    // Dec 5 2026 (owner): the Foundation shows four; the major sites (iDontCry, StepInTheRing) six.
+    const max = p.major ? 6 : p.status === "foundation" ? 4 : 3;
+    assert.ok(f.length >= 2 && f.length <= max, `${p.name}: two to ${max} features`);
     assert.deepEqual(f.map((x) => x.href), EXPECTED_SHOWCASE[p.name],
       `${p.name}'s features changed: open the new page live and confirm it's real and public before updating this lock`);
     const host = new URL(p.href).hostname;
@@ -1073,12 +1081,14 @@ test("every website tile has a short line and two or three features on its own d
   }
   // PleaseBeReady keeps the plan first (owner, Nov 21).
   assert.match(byName("PleaseBeReady").features?.[0].label ?? "", /emergency plan/);
-  // The tile lists features by name (no repeated descriptions), then "more" for the rest.
+  // Dec 5 2026 (owner: "meaningful direct links"): each feature shows its name and the line
+  // that says what it does (hidden on a phone), then "more" for the rest.
   const card = readFileSync(join(repoRoot, "src/components/ProductCard.tsx"), "utf8");
   assert.match(card, /\{p\.short \?\? p\.description\}/);
-  assert.match(card, /features\.map\(\(f\) => \([\s\S]*?href=\{f\.href\}[^>]*>\{f\.label\}<\/a>/, "features by name");
-  assert.doesNotMatch(card, /\{f\.line\}/, "no feature descriptions repeated on the homepage");
-  assert.match(card, /const hasMore = !lead && extra\.length > 0/, "'more' holds only what isn't shown");
+  assert.match(card, /features\.map\(\(f\) => \([\s\S]*?href=\{f\.href\}[\s\S]*?<span className="om-feat-label">\{f\.label\}<\/span>[\s\S]*?<span className="om-feat-line">\{f\.line\}<\/span>/, "features by name and line");
+  // The Nov 28 concern (thousands of pixels of descriptions on a phone) still holds: lines hide in narrow cards.
+  assert.match(readFileSync(join(repoRoot, "src/app/globals.css"), "utf8"), /@container \(max-width: 419px\) \{\n  \.om-feat-line \{ display: none; \}/);
+  assert.match(card, /const hasMore = extra\.length > 0/, "'more' holds only what isn't shown");
   // CrossHeartPray's tile leads, wide, with every link open.
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   // Dec 4 2026: the sites show in their registry groups; the Foundation leads its group.
@@ -1189,24 +1199,27 @@ test("registry copy carries no unproven claims, and no AI positioning outside St
 // links to the full catalog with totals taken from the catalog itself.
 // Nov 28, late ("information density", "eliminate unnecessary copy"): the
 // featured paths are one compact list, a row per path.
-test("homepage Learning: featured paths with real step counts, Find work, and the full catalog", () => {
+// Dec 5 2026 (owner): "Keep the homepage Learning preview concise"; counts computed, never typed.
+test("homepage Learning: three ways in with computed counts, goals, and the full catalog on /learn", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
   const row = visibleSource("src/components/learning/CourseRow.tsx");
-  assert.match(page, /const HOME_PATHS = \["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", FIND_WORK\]/, "a compact selection of popular paths");
-  assert.match(page, /All \{PATHS\.length\} paths/);
-  assert.match(page, /All \{subjectCount\(\)\} subjects/);
+  assert.match(page, /\{PATHS\.length\} guided paths/);
+  assert.match(page, /\{subjectCount\(\)\} subjects/);
+  assert.match(page, /\{practice\} ways to practice/);
   assert.match(page, /href="\/learn\/paths"/);
   assert.match(page, /href="\/learn#subjects"/);
-  assert.match(page, /href="\/learn\/work">Find work</, "Find work stays on the homepage");
-  assert.match(page, /const FIND_WORK = "find-work"/);
-  assert.doesNotMatch(page, /All 18|102 subjects|18 paths|nine areas/i, "no totals typed in by hand");
+  assert.match(page, /href="\/learn#practice"/);
+  assert.match(page, /GOALS\.map/);
+  assert.doesNotMatch(page, /popular/i, "nothing is called popular without usage data");
+  assert.doesNotMatch(page, /All 18|102 subjects|18 paths|20 paths|nine areas/i, "no totals typed in by hand");
   assert.match(row, /\{p\.steps\.length\} steps/, "the real step count");
   assert.match(row, /levelSpan\(p\)/, "the level range comes from the path's own steps");
   assert.doesNotMatch(row, /p\.line|p\.about|Start path/, "the title says what it is; no extra sentence or label");
   assert.match(row, /href=\{`\/learn\/paths\/\$\{p\.slug\}`\}/, "the row opens the path itself");
-  // The owner's examples are all featured, in that order.
-  const examples = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business"]; // the catalog's own list keeps them all
+  // The owner's examples are all featured on /learn, in that order.
+  const examples = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business"];
   assert.deepEqual(FEATURED_PATHS.filter((s) => examples.includes(s)), examples);
+  assert.match(readFileSync(join(repoRoot, "src/app/learn/page.tsx"), "utf8"), /href="\/learn\/work"/, "Find work stays one click from Learning");
 });
 
 test("homepage card clicks are counted by site key only, and never from Do Not Track browsers", () => {

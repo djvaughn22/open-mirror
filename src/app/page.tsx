@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AskOpenMirror from "../components/AskOpenMirror";
 import DoorMeasure from "../components/DoorMeasure";
 import ProductCard from "../components/ProductCard";
 import ContinueLearning from "../components/learning/ContinueLearning";
-import CourseRow from "../components/learning/CourseRow";
-import { PATHS, pathBySlug, type LearningPath } from "../lib/learning/paths";
+import { PATHS } from "../lib/learning/paths";
 import { subjectCount } from "../lib/learning/directory";
+import { AREAS } from "../lib/learning/areas";
+import { GOALS, practiceLinks } from "../lib/learning/goals";
 import { homeSections, siteKey, STUDIO } from "../lib/products";
 import { CONTACT_MAILTO, SERVICE_EMAIL } from "../lib/services";
 
@@ -15,14 +15,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Compact selection of popular paths on the homepage (owner, Nov 30 2026: the
-// Learning block was too long). Everything else lives under /learn.
-const FIND_WORK = "find-work";
-const HOME_PATHS = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", FIND_WORK];
-
-function featuredPaths(): LearningPath[] {
-  return HOME_PATHS.map((slug) => pathBySlug(slug)).filter((p): p is LearningPath => Boolean(p));
-}
+// A card's weight sets its share of a two-card row: the Foundation and major sites are
+// wider, a site still in development narrower. Equal weights share the row evenly.
+const weight = (p: { status: string; major?: boolean; inDevelopment?: boolean }) =>
+  p.inDevelopment ? 0 : p.status === "foundation" || p.major ? 2 : 1;
 
 // Work with us (owner, Dec 5 2026): one natural line and the email.
 // Dec 5 2026 (owner): "Work with us" (offering to build for others) is paused pending review.
@@ -52,8 +48,8 @@ export default function OpenMirrorHub() {
   // under a short label. The Foundation still leads its group, picked by the
   // registry's own status, never by name.
   const groups = homeSections();
-  const paths = featuredPaths();
-  
+  const practice = practiceLinks().length;
+
   return (
     <main className="om-home">
       <div className="om-home-body">
@@ -71,43 +67,44 @@ export default function OpenMirrorHub() {
         <section id="websites" className="om-block om-anchor" aria-labelledby="websites-title">
           <h2 id="websites-title" className="om-block-title">Websites and applications</h2>
           <DoorMeasure />
-          {groups.map((g) => (
-            <div key={g.key} className="om-site-group">
-              <h3 id={`group-${g.key}`} className="om-group-title">{g.label}</h3>
-              <ul className="om-site-grid" aria-labelledby={`group-${g.key}`}>
-                {g.items.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} lead={p.status === "foundation"} />)}
-              </ul>
-            </div>
-          ))}
+          {groups.map((g) => {
+            // Dec 5 2026 (owner): the layout follows the number of sites in the group. One
+            // site fills the row; two share it, the heavier one wider (first card first).
+            const [x, y] = g.items.map(weight);
+            const layout = g.items.length === 1 ? "is-one" : x === y ? "is-even" : x > y ? "is-lead-first" : "is-lead-second";
+            return (
+              <div key={g.key} className="om-site-group">
+                <h3 id={`group-${g.key}`} className="om-group-title">{g.label}</h3>
+                <ul className={`om-site-grid ${layout}`} aria-labelledby={`group-${g.key}`}>
+                  {g.items.map((p) => <ProductCard key={p.name} p={p} doorKey={siteKey(p)} lead={p.status === "foundation"} />)}
+                </ul>
+              </div>
+            );
+          })}
         </section>
 
         <section id="learning" className="om-block om-anchor" aria-labelledby="learning-title">
-          <h2 id="learning-title" className="om-block-title">Learning</h2>
-          <p className="om-block-sub">What would you like to learn? Step-by-step paths link to courses, books and videos on other sites.</p>
+          <div className="om-learn-head">
+            <h2 id="learning-title" className="om-block-title">Open Mirror Learning</h2>
+            <Link href="/learn" className="om-learn-open">Open Learning</Link>
+          </div>
+          <p className="om-block-sub">Free courses, books and videos from trusted sources, in an order that makes sense, with practice on our own websites.</p>
 
-          <details className="om-ask-fold">
-            <summary>Find a path for your situation</summary>
-            <AskOpenMirror />
-          </details>
+          <ul className="om-learn-ways">
+            <li><Link href="/learn/paths"><b>{PATHS.length} guided paths</b><span>Step by step, from where you are to what you want to do.</span></Link></li>
+            <li><Link href="/learn#subjects"><b>{subjectCount()} subjects</b><span>In {AREAS.length} areas, from trades and repair to faith and the arts.</span></Link></li>
+            <li><Link href="/learn#practice"><b>{practice} ways to practice</b><span>Use what you learned on Open Mirror websites.</span></Link></li>
+          </ul>
+
+          <h3 className="om-sec-title om-learn-goals-title">Start from a goal</h3>
+          <ul className="om-learn-goals">
+            {GOALS.map((g) => <li key={g.id}><Link href={`/learn#goal-${g.id}`}><span aria-hidden>{g.icon}</span>{g.title}</Link></li>)}
+          </ul>
 
           <ContinueLearning where="home" />
-
-          <section className="om-sec" aria-labelledby="home-paths">
-            <h3 id="home-paths" className="om-sec-title">Popular paths</h3>
-            <ul className="om-items om-path-grid">
-              {paths.map((p) => <CourseRow key={p.slug} p={p} />)}
-            </ul>
-          </section>
-
-          <p className="om-learn-links">
-            <Link href="/learn/paths">All {PATHS.length} paths</Link>
-            <Link href="/learn#subjects">All {subjectCount()} subjects</Link>
-            <Link href="/learn/work">Find work</Link>
-            <Link href="/learn">Learning home</Link>
-          </p>
         </section>
 
-        <div className="om-close">
+        <div className={WORK_WITH_US_OPEN ? "om-close" : "om-close is-single"}>
           {WORK_WITH_US_OPEN && <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
             <h2 id="work-title" className="om-block-title">Work with us</h2>
             <p className="om-block-text">{WORK_LINE}</p>

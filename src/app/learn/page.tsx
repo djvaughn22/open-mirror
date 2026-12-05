@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import AskOpenMirror from "../../components/AskOpenMirror";
 import ContinueLearning from "../../components/learning/ContinueLearning";
 import LearnSearch from "../../components/learning/LearnSearch";
 import PathRow from "../../components/learning/PathRow";
@@ -8,6 +9,8 @@ import { COST_LABEL, PATHWAYS } from "../../lib/learning/resources";
 import { FEATURED_PATHS, PATHS, pathBySlug } from "../../lib/learning/paths";
 import { CHECKED_ON, resourcesForPath, subjectCount } from "../../lib/learning/directory";
 import { STUDIO } from "../../lib/products";
+import { FIRST_STEPS, GOALS, goalPaths, practiceLinks } from "../../lib/learning/goals";
+import { practiceFor } from "../../lib/learning/practice";
 
 // Open Mirror Learning (owner direction, Nov 26-28 2026; working title "Open
 // Mirror University", public name "Open Mirror Learning" until the naming
@@ -25,9 +28,12 @@ export const metadata: Metadata = {
 
 export default function LearnPage() {
   const featured = FEATURED_PATHS.map((s) => pathBySlug(s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const first = FIRST_STEPS.map((s) => pathBySlug(s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const practice = practiceLinks();
+  const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
   return (
-    <main className="ol-page">
+    <main className="ol-page ol-landing">
       <header className="ol-head">
         <h1 className="ol-title">Open Mirror Learning</h1>
         <p className="ol-sub">Free courses, books and videos from trusted sources, in an order that makes sense.</p>
@@ -35,6 +41,46 @@ export default function LearnPage() {
       </header>
 
       <ContinueLearning where="learn" />
+
+      {/* Dec 5 2026 (owner): three ways in, named plainly: guided paths, subjects, practice. */}
+      <nav className="ol-ways" aria-label="Ways to learn">
+        <a href="#goals"><b>Start from a goal</b><span>{GOALS.length} goals, each with its paths</span></a>
+        <a href="#paths"><b>Guided paths</b><span>{PATHS.length} paths, step by step</span></a>
+        <a href="#subjects"><b>Subjects</b><span>{subjectCount()} subjects in {AREAS.length} areas</span></a>
+        <a href="#practice"><b>Practice</b><span>{practice.length} ways on Open Mirror websites</span></a>
+      </nav>
+
+      <section aria-labelledby="ol-first" className="ol-section ol-first" id="start">
+        <h2 id="ol-first" className="om-sec-title">Not sure where to begin</h2>
+        <p className="ol-p-sm">Pick one of these. Each starts with a step you can finish today, and nothing needs an account.</p>
+        <ul className="om-items">
+          {first.map((p) => <PathRow key={p.slug} p={p} />)}
+        </ul>
+        <details className="om-ask-fold">
+          <summary>Or describe your situation</summary>
+          <AskOpenMirror />
+        </details>
+      </section>
+
+      <section aria-labelledby="ol-goals" className="ol-section" id="goals">
+        <h2 id="ol-goals" className="om-sec-title">Start from a goal</h2>
+        <ul className="ol-goals">
+          {GOALS.map((g) => {
+            const paths = goalPaths(g);
+            const tries = paths.flatMap((p) => practiceFor(p.slug)).filter((t, i, all) => all.findIndex((x) => x.href === t.href) === i).slice(0, 2);
+            return (
+              <li key={g.id} id={`goal-${g.id}`} className="ol-goal">
+                <h3 className="ol-goal-title"><span aria-hidden>{g.icon}</span> {g.title}</h3>
+                <p className="ol-goal-line">{g.line}</p>
+                <ul className="ol-goal-paths" aria-label={`Paths for ${g.title}`}>
+                  {paths.map((p) => <li key={p.slug}><Link href={`/learn/paths/${p.slug}`}>{p.title}</Link> <span className="ol-meta">{p.steps.length} steps</span></li>)}
+                </ul>
+                {tries.length > 0 && <p className="ol-goal-try">Practice: {tries.map((t, i) => <span key={t.href}>{i > 0 && " · "}<a href={t.href} target="_blank" rel="noopener noreferrer">{t.label}</a></span>)}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section aria-labelledby="ol-paths" className="ol-section" id="paths">
         <div className="om-sec-head">
@@ -62,6 +108,21 @@ export default function LearnPage() {
                 </span>
                 <span className="om-item-meta"><span className="om-item-steps">{areaSubjectCount(a)}</span></span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="ol-practice" className="ol-section" id="practice">
+        <h2 id="ol-practice" className="om-sec-title">Practice with Open Mirror</h2>
+        <p className="ol-p-sm">Use what you learned on our own websites. Each opens the real thing; nothing to sign up for.</p>
+        <ul className="ol-practice">
+          {practice.map((t) => (
+            <li key={t.href}>
+              <a href={t.href} target="_blank" rel="noopener noreferrer">{t.label}</a>
+              <span className="ol-meta">{host(t.href)}</span>
+              <span className="ol-practice-what">{t.what.replace(/^[A-Za-z]+: (.)/, (_m, c: string) => c.toUpperCase())}</span>
+              <Link href={`/learn/paths/${t.slug}`} className="ol-practice-path">From the path: {pathBySlug(t.slug)?.title}</Link>
             </li>
           ))}
         </ul>

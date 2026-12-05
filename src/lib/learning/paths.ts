@@ -701,4 +701,4 @@ export function pathsInArea(area: string): LearningPath[] {
 }
 
 /** The paths shown first on the homepage and at the top of Learning. */
-export const FEATURED_PATHS = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business", "find-work", "electricity"];
+export const FEATURED_PATHS = ["restore-old-computer", "build-a-website", "grow-food", "car-repair", "piano", "start-small-business", "find-work", "electricity", "money-basics"];
