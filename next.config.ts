@@ -47,6 +47,9 @@ const nextConfig: NextConfig = {
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
 
     return [
+      // Dec 5 2026 (owner): the Marketplace concept is paused pending review: no sourcing,
+      // selling or merchant intake. Temporary, so it can return; the page stays in git.
+      { source: "/marketplace", destination: "/", permanent: false },
       { source: "/home", destination: "/", permanent: true },
       { source: "/welcome", destination: "/", permanent: true },
       { source: "/open-mirror-platform", destination: "/", permanent: true },

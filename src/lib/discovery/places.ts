@@ -55,11 +55,6 @@ export const PLACES: Place[] = [
   { id: "learn", title: "Open Mirror Learning", href: "/learn", line: "Free courses, books and videos from trusted sources, on almost any subject.", site: "Open Mirror", kind: "learn", terms: ["learn", "study", "class", "course", "lesson", "school", "skill", "teach me", "how to", "education", "homeschool"] },
   { id: "work", title: "Work that lasts", href: "/learn/work", line: "Jobs that meet lasting needs, with official pay and training information.", site: "Open Mirror", kind: "learn", terms: ["job", "career", "find work", "looking for work", "hire", "hired", "employment", "apprenticeship", "apprentice", "trade", "future", "lasting", "ai proof", "laid off"] },
 
-  // ── Marketplace (doors open when someone is buying, selling, hunting or restoring) ──
-  { id: "market-buy", title: "Marketplace: Buy", href: "/marketplace#buy", line: "Exceptional items from participating merchants. None are listed yet.", site: "Open Mirror", kind: "market", terms: [] },
-  { id: "market-sell", title: "Marketplace: Sell", href: "/marketplace#sell", line: "Tell us what you have. Email the owner for more details.", site: "Open Mirror", kind: "market", terms: [] },
-  { id: "market-find", title: "Marketplace: Find", href: "/marketplace#find", line: "Describe something you're looking for.", site: "Open Mirror", kind: "market", terms: [] },
-  { id: "market-restore", title: "Marketplace: Restore", href: "/marketplace#restore", line: "Find experienced craftspeople through their professional directories.", site: "Open Mirror", kind: "market", terms: [] },
 ];
 
 export function placeById(id: string): Place | undefined {

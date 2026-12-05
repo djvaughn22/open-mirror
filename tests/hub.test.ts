@@ -1249,3 +1249,12 @@ test("the shared sync never writes into CrossHeartPray unless the owner opts in"
   assert.match(chpCopy![1], /SYNC_CROSSHEARTPRAY:-0\}" = "1"/, "and that condition is an explicit opt-in");
 });
 
+
+// Dec 5 2026 (owner): the Marketplace concept is paused pending review. No public door to it.
+test("marketplace stays paused: redirected, not in the menu, sitemap or search", async () => {
+  const { readFileSync } = await import("node:fs");
+  const config = readFileSync("next.config.ts", "utf8");
+  assert.match(config, /\{ source: "\/marketplace", destination: "\/", permanent: false \}/);
+  for (const f of ["src/components/OpenMirrorNav.tsx", "src/app/sitemap.ts", "src/lib/discovery/places.ts"])
+    assert.doesNotMatch(readFileSync(f, "utf8"), /\/marketplace/, f);
+});

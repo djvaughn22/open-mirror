@@ -10,7 +10,7 @@ import { AREAS } from "../lib/learning/areas";
 // Nov 26-27 2026: Open Mirror Learning (every subject page) and the Marketplace.
 // Nov 28 2026: learning paths and the nine subject areas.
 const PAGES = [
-  "", "/about-open-mirror", "/contact", "/disclaimer", "/learn", "/learn/work", "/learn/paths", "/marketplace", "/openrecord",
+  "", "/about-open-mirror", "/contact", "/disclaimer", "/learn", "/learn/work", "/learn/paths", "/openrecord",
   ...AREAS.map((a) => `/learn/area/${a.slug}`),
   ...PATHS.map((p) => `/learn/paths/${p.slug}`),
   ...SUBJECTS.map((s) => `/learn/${s.slug}`),
