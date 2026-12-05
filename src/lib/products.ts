@@ -261,14 +261,14 @@ export const products: Product[] = [
   {
     name: "iDontCry",
     emoji: "😂",
-    // 2026-12-04: iDontCry leads with personal development (Lock In), then sports, games and jokes.
+    // 2026-12-05: iDontCry's five areas, in its own order.
     description:
-      "Personal development, athletic performance, sports and family entertainment. Follow local teams, play arcade games and clean jokes on the homepage, build daily habits, track personal records and try practical challenges together.",
-    short: "Daily habits, training records, sports and family games.",
+      "Sports, athletic development and family entertainment in five areas: Sports Desk for local scores, Lock In for training and personal records, Play for games and jokes, Family for real-life talks and challenges, and Learn & Create.",
+    short: "Sports Desk, Lock In, Play, Family, and Learn & Create.",
     mark: "/sites/idontcry.webp",
     features: [
-      { label: "Lock In", line: "Habits, workouts, milestones and records for 100+ sport and life metrics, on your device.", href: "https://idontcry.com/start" },
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
+      { label: "Lock In", line: "Habits, workouts, milestones and records for 100+ sport and life metrics, on your device.", href: "https://idontcry.com/start" },
       { label: "Family Playbook", line: "What-would-you-do situations, questions for grandparents, money math and family projects.", href: "https://idontcry.com/family-playbook" },
     ],
     aboutLine:
@@ -285,11 +285,12 @@ export const products: Product[] = [
     // would only rebuild the pile of prototypes the platform replaced. The
     // four sports are independent games at their own front doors.
     links: [
+      { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
       { label: "🎯 Start here", href: "https://idontcry.com/start" },
       { label: "⚡ Lock In", href: "https://idontcry.com/athlete" },
+      { label: "🎮 Play", href: "https://idontcry.com/games" },
       { label: "Family Playbook", href: "https://idontcry.com/family-playbook" },
-      { label: "🏟️ Sports Desk", href: "https://idontcry.com/sports" },
-      { label: "🕹️ Family Arcade", href: "https://idontcry.com/games" },
+      { label: "📚 Learn & Create", href: "https://idontcry.com/learn" },
       { label: "😂 Jokes", href: "https://idontcry.com/jokes" },
       { label: "🔀 Circuit Switch", href: "https://idontcry.com/games/circuit" },
       { label: "🏈 Football", href: "https://idontcry.com/games/football" },
@@ -297,7 +298,6 @@ export const products: Product[] = [
       { label: "🎿 Skiing", href: "https://idontcry.com/games/skiing" },
       { label: "🤸 Track & Field", href: "https://idontcry.com/games/track-and-field" },
       { label: "🎹 Piano Corner", href: "https://idontcry.com/piano" },
-      { label: "🛍️ Dream Shop", href: "https://idontcry.com/dream-shop" },
       { label: "🛎️ Digital Front Desk (demo)", href: "https://idontcry.com/digital-front-desk" },
     ],
   },

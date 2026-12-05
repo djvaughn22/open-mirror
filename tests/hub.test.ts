@@ -580,12 +580,15 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
   // both returned 200 live before this lock changed.
   // 2026-12-04: Start here and Lock In lead (both 200 live after the iDontCry release).
   // 2026-12-04 (Clubhouse R4): Family Arcade (/games) and Jokes (/jokes), both 200 live.
+  // 2026-12-05: iDontCry's five areas lead (Learn & Create /learn 200 live); Dream Shop
+  // (family-password page) taken off the public listing; the page and its gate stay.
   iDontCry: [
+    "https://idontcry.com/sports",
     "https://idontcry.com/start",
     "https://idontcry.com/athlete",
-    "https://idontcry.com/family-playbook",
-    "https://idontcry.com/sports",
     "https://idontcry.com/games",
+    "https://idontcry.com/family-playbook",
+    "https://idontcry.com/learn",
     "https://idontcry.com/jokes",
     "https://idontcry.com/games/circuit",
     "https://idontcry.com/games/football",
@@ -593,7 +596,6 @@ const EXPECTED_FEATURE_LINKS: Record<string, string[]> = {
     "https://idontcry.com/games/skiing",
     "https://idontcry.com/games/track-and-field",
     "https://idontcry.com/piano",
-    "https://idontcry.com/dream-shop",
     "https://idontcry.com/digital-front-desk",
   ],
   // 2026-11-14: the website starter leads, as it does on the site; all five 200 live.
@@ -1031,7 +1033,7 @@ const EXPECTED_SHOWCASE: Record<string, string[]> = {
   WhyHaiku: ["https://whyhaiku.com/read", "https://whyhaiku.com/write", "https://whyhaiku.com/communicate"],
   CrossHeartPray: ["https://crossheartpray.com/daily-hope", "https://crossheartpray.com/bible-reading-plan", "https://crossheartpray.com/life-essentials"],
   TheDJCares: ["https://thedjcares.com/digital-dj", "https://thedjcares.com/#listen", "https://thedjcares.com/#watch"],
-  iDontCry: ["https://idontcry.com/start", "https://idontcry.com/sports", "https://idontcry.com/family-playbook"],
+  iDontCry: ["https://idontcry.com/sports", "https://idontcry.com/start", "https://idontcry.com/family-playbook"],
   OpenDoku: ["https://opendoku.com/face-regions/", "https://opendoku.com/face-slide/", "https://opendoku.com/picture-sudoku/"],
   WatchedNotWatched: ["https://watchednotwatched.com/search", "https://watchednotwatched.com/top", "https://watchednotwatched.com/foryou"],
   PleaseBeReady: ["https://pleasebeready.com/household-plan", "https://pleasebeready.com/kits", "https://pleasebeready.com/today"],
