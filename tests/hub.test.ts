@@ -695,7 +695,8 @@ test("Contact is the simple email-me page", () => {
   const services = readFileSync(join(repoRoot, "src/lib/services.ts"), "utf8");
   const contact = readFileSync(join(repoRoot, "src/app/contact/page.tsx"), "utf8");
   assert.match(services, /Contact Open Mirror/, "the plain headline");
-  assert.match(services, /Questions or corrections about one of the sites, or a personal, family, creative or independent business project/, "the one-line message");
+  assert.match(services, /Questions, ideas or corrections about one of the sites\? Email me\./, "the one-line message (project offers paused Dec 5 2026)");
+  assert.doesNotMatch(services, /business project/, "no project solicitation while Work with us is paused");
   assert.match(services, /EMAIL_BUTTON = "Email me"/, "the plain button label");
   // Retired 2026-07-20 (owner: too much, too personal-salesy). Never restore.
   const retired = [
@@ -956,6 +957,10 @@ test("the homepage: introduction, websites, Learning, Work with Open Mirror, Abo
 // work shown, and the existing reach-out-and-discuss email.
 test("Work with us is one natural line and the email", () => {
   const page = readFileSync(join(repoRoot, "src/app/page.tsx"), "utf8");
+  // Dec 5 2026 (owner): paused pending review. Nothing renders while the switch is off.
+  assert.match(page, /const WORK_WITH_US_OPEN = false;/);
+  assert.match(page, /\{WORK_WITH_US_OPEN && <a href="#work">/);
+  assert.match(page, /\{WORK_WITH_US_OPEN && <section id="work"/);
   assert.match(page, /const WORK_LINE = "Have an idea\? We can help you build it, or help you learn to build it yourself\.";/);
   assert.match(page, /const WORK_MAILTO = `mailto:\$\{SERVICE_EMAIL\}\?subject=\$\{encodeURIComponent\("Working with Open Mirror"\)\}`/);
   const work = page.slice(page.indexOf('id="work"'), page.indexOf('id="about"'));

@@ -25,6 +25,9 @@ function featuredPaths(): LearningPath[] {
 }
 
 // Work with us (owner, Dec 5 2026): one natural line and the email.
+// Dec 5 2026 (owner): "Work with us" (offering to build for others) is paused pending review.
+// The line and email stay here for the record; WORK_WITH_US_OPEN keeps them off the page.
+const WORK_WITH_US_OPEN = false;
 const WORK_LINE = "Have an idea? We can help you build it, or help you learn to build it yourself.";
 const WORK_MAILTO = `mailto:${SERVICE_EMAIL}?subject=${encodeURIComponent("Working with Open Mirror")}`;
 
@@ -60,7 +63,7 @@ export default function OpenMirrorHub() {
           <nav className="om-jump" aria-label="On this page">
             <a href="#websites">Websites</a>
             <a href="#learning">Learning</a>
-            <a href="#work">Work with us</a>
+            {WORK_WITH_US_OPEN && <a href="#work">Work with us</a>}
             <a href="#about">About</a>
           </nav>
         </header>
@@ -105,13 +108,13 @@ export default function OpenMirrorHub() {
         </section>
 
         <div className="om-close">
-          <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
+          {WORK_WITH_US_OPEN && <section id="work" className="om-block om-anchor" aria-labelledby="work-title">
             <h2 id="work-title" className="om-block-title">Work with us</h2>
             <p className="om-block-text">{WORK_LINE}</p>
             <p className="om-block-text">
               Contact: <a href={WORK_MAILTO}>{SERVICE_EMAIL}</a>
             </p>
-          </section>
+          </section>}
 
           <section id="about" className="om-block om-anchor" aria-labelledby="about-title">
             <h2 id="about-title" className="om-block-title">About</h2>

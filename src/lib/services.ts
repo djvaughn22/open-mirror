@@ -23,7 +23,7 @@ export const META_DESCRIPTION =
 
 /** The whole message. One line. */
 export const BODY_LINE =
-  "Questions or corrections about one of the sites, or a personal, family, creative or independent business project you would like to talk about? Email me.";
+  "Questions, ideas or corrections about one of the sites? Email me."; // Dec 5 2026: project offers paused pending review
 
 export const EMAIL_BUTTON = "Email me";
 
