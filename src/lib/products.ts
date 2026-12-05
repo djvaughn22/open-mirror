@@ -259,8 +259,8 @@ export const products: Product[] = [
     mark: "/sites/idontcry.webp",
     features: [
       { label: "Sports Desk", line: "Today's local games, what's next, and verified final scores.", href: "https://idontcry.com/sports" },
-      { label: "Lock In", line: "Habits, workouts, milestones and records for 100+ sport and life metrics, on your device.", href: "https://idontcry.com/start" },
-      { label: "Family Playbook", line: "What-would-you-do situations, questions for grandparents, money math and family projects.", href: "https://idontcry.com/family-playbook" },
+      { label: "Lock In", line: "Habits, workouts, test days and lifetime records for 150+ metrics, on your device.", href: "https://idontcry.com/start" },
+      { label: "Family Playbook", line: "A family scoreboard, what-would-you-do situations, questions for grandparents and money math.", href: "https://idontcry.com/family-playbook" },
     ],
     access: "Free",
     accent: "#38BDF8",
